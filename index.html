@@ -2191,6 +2191,8 @@ function kkNeed(keys,retry){
 }
 /* ================= Helpers ================= */
 function norm(s){return (s==null?"":String(s)).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/\s+/g," ").trim();}
+/* Chuẩn hóa MÃ vật tư cho đối chiếu trùng: giữ nguyên chữ/số (kể cả chữ có dấu), bỏ khoảng trắng và ký tự phân tách. Mã hiển thị/code gốc không bị đổi. */
+function normCode(code){return String(code==null?"":code).trim().toUpperCase().replace(/[\s_\-.\/\\|]+/g,"");}
 /* Tìm kiếm thống nhất: stok() tách từ khoá đã bỏ dấu; smatch(chuỗi đã norm, từ khoá) đúng khi MỌI từ đều có mặt (một phần, không phụ thuộc thứ tự) */
 function stok(q){var n=norm(q);return n?n.split(" "):[];}
 function smatch(h,t){for(var i=0;i<t.length;i++)if(h.indexOf(t[i])<0)return false;return true;}
@@ -2574,12 +2576,19 @@ function colName(i){var s="";i++;while(i>0){s=String.fromCharCode(65+((i-1)%26))
 
 /* Kiểm tra dữ liệu nguồn (KHÔNG tự sửa): mã trống/trùng trong cùng kho, thiếu ĐVT, số âm, tồn cuối lệch công thức */
 function validateItems(items){
-  var errs=[],seen={},EPS=0.0001;
+  var errs=[],seenAbs={},seenNc={},EPS=0.0001;
   items.forEach(function(it,i){
     var ref="#"+(i+1)+" · "+(it.code||"(không mã)")+" · "+String(it.name||"").slice(0,40);
-    var code=String(it.code||"").trim().toLowerCase();
+    var code=String(it.code||"").trim();
     if(!code)errs.push({k:"Thiếu mã",t:ref});
-    else{var key=(it.branch||"")+"|"+code;if(seen[key]!==undefined)errs.push({k:"Mã trùng trong cùng kho",t:ref+" (trùng dòng #"+(seen[key]+1)+")"});else seen[key]=i;}
+    else{
+      /* P1-1: phát hiện cả trùng tuyệt đối và trùng theo mã chuẩn hóa (vd "VT 001" ≡ "VT-001") */
+      var nc=it.ncode||normCode(code),keyAbs=(it.branch||"")+"|"+code,keyNc=(it.branch||"")+"|"+nc;
+      if(seenAbs[keyAbs]!==undefined)errs.push({k:"Mã trùng trong cùng kho",t:ref+" (trùng dòng #"+(seenAbs[keyAbs]+1)+")"});
+      else if(seenNc[keyNc]!==undefined){var j=seenNc[keyNc];errs.push({k:"Mã cùng chuẩn hóa (khác cách viết)",t:ref+" · dòng #"+(j+1)+" dùng mã "+(items[j].code||"")+" — kiểm tra có phải cùng vật tư không"});}
+      if(seenAbs[keyAbs]===undefined)seenAbs[keyAbs]=i;
+      seenNc[keyNc]=i;
+    }
     if(!String(it.unit||"").trim())errs.push({k:"Thiếu đơn vị tính",t:ref});
     ["open","in","out","close"].forEach(function(f){var v=it[f];if(typeof v!=="number"||!isFinite(v)||v<0)errs.push({k:"Số lượng không hợp lệ ("+f+")",t:ref});});
     if([it.open,it["in"],it.out,it.close].every(function(v){return typeof v==="number"&&isFinite(v);})&&Math.abs(it.open+it["in"]-it.out-it.close)>EPS)
@@ -2610,11 +2619,12 @@ function buildItems(rows,start,map,branchManual,hsd){
     var inn=parseNum(get(row,"in"));
     var outn=parseNum(get(row,"out"));
     var close=map.close!==undefined?parseNum(get(row,"close")):open+inn-outn;
-    var branch=(map.branch!==undefined?String(get(row,"branch")==null?"":get(row,"branch")).trim():"")||branchManual.trim()||"Kho chính";
+    /* Đợt 1 chống sai số liệu: file thiếu cột kho và nhiều chi nhánh thì bắt chọn thủ công; chỉ tự điền khi app có đúng 1 chi nhánh. Không còn gộp mặc định vào "Kho chính". */
+    var branch=(map.branch!==undefined?String(get(row,"branch")==null?"":get(row,"branch")).trim():"")||String(branchManual||"").trim()||(db.folders.length===1?db.folders[0]:"");
     var reg=hsd[normKey(branch,code,name)];
-    
+
     out.push({
-      id:"i"+r+"_"+out.length,branch:branch,code:code,name:name,
+      id:"i"+r+"_"+out.length,branch:branch,code:code,ncode:normCode(code),name:name,
       unit:String(get(row,"unit")==null?"":get(row,"unit")).trim(),
       open:open,"in":inn,out:outn,close:close,
       counted:false,countQty:null,note:"",
@@ -5494,7 +5504,10 @@ function renderUpload(){
   var headers=(UP.rows[UP.hr]||[]).map(function(x){return String(x);});
   var built=buildItems(UP.rows,UP.start,UP.map,UP.branchManual,db.hsd);
   var inherited=built.filter(function(i){return i.batches.length>0;}).length;
-  var canCreate=UP.map.name!==undefined&&built.length>0&&!!UP.folder;
+  /* Đợt 1: nhiều chi nhánh mà file không có cột kho thì phải chọn chi nhánh thủ công */
+  var needBranch=UP.map.branch===undefined;
+  var branchOk=!needBranch||!!(UP.branchManual&&(db.folders.length<=1||db.folders.indexOf(UP.branchManual)>=0));
+  var canCreate=UP.map.name!==undefined&&built.length>0&&!!UP.folder&&branchOk;
   UP._built=built;
 
   h+='<div class="wrap" style="padding-top:16px;padding-bottom:40px">';
@@ -5521,8 +5534,14 @@ function renderUpload(){
     h+='</select></div>';
   });
   if(UP.map.branch===undefined){
-    h+='<label class="lbl" style="margin-top:12px">Chi nhánh (file không có cột kho)</label>'+
-      '<input class="inp" placeholder="VD: Cát Linh" value="'+esc(UP.branchManual)+'" onchange="A.upBranch(this.value)">';
+    if(db.folders.length>1){
+      h+='<label class="lbl" style="margin-top:12px">Chi nhánh cho mọi dòng <span style="color:var(--red)">*</span> (file không có cột kho)</label>'
+        +'<select class="inp" style="margin-bottom:6px" onchange="A.upBranch(this.value)"><option value="">— Chọn chi nhánh —</option>';
+      db.folders.forEach(function(f){h+='<option value="'+esc(f)+'"'+(UP.branchManual===f?' selected':'')+'>'+esc(f)+'</option>';});
+      h+='</select><div style="font-size:12px;color:var(--mut2);line-height:1.45">Dữ liệu này sẽ gán vào chi nhánh đã chọn. Bỏ trống thì chưa tạo được kỳ.</div>';
+    }else{
+      h+='<div style="font-size:12px;color:var(--mut2);margin-top:10px">Chỉ có 1 chi nhánh — gán tự động: <b>'+esc(db.folders[0]||"(chưa tạo thư mục chi nhánh)")+'</b>.</div>';
+    }
   }
   if(UP.map.close===undefined){
     h+='<div style="font-size:12px;color:var(--mut2);margin-top:6px">Chưa chọn cột Tồn cuối → tự tính = Đầu + Nhập − Xuất.</div>';
@@ -5542,7 +5561,7 @@ function renderUpload(){
   h+='</tbody></table></div>';
 
   h+='<button class="btn btn-primary mt20" '+(canCreate?"":"disabled ")+'onclick="A.createPeriod()">Tạo kỳ kiểm kê ('+built.length+' mã VT)</button>';
-  if(!canCreate)h+='<div class="hint-red" style="text-align:center">'+(!UP.folder?'Chọn thư mục chi nhánh để lưu kỳ kiểm kê. ':'')+'Cần chọn đúng cột "Tên vật tư" và có ít nhất 1 dòng dữ liệu.</div>';
+  if(!canCreate)h+='<div class="hint-red" style="text-align:center">'+(!UP.folder?'Chọn thư mục chi nhánh để lưu kỳ kiểm kê. ':(needBranch&&!branchOk?'Chọn chi nhánh cho dữ liệu không có cột kho. ':'Cần chọn đúng cột "Tên vật tư" và có ít nhất 1 dòng dữ liệu.'))+'</div>';
   h+='</div>';
   document.getElementById("app").innerHTML=h;
 }
@@ -6435,7 +6454,7 @@ function renderMgmtOld(){
   var R=null;try{R=rcCompute();}catch(e){klog("mgmt rcCompute",e);}
   if(!R||!R.dt||!R.dt.length)h+='<div style="color:var(--mut)">Chưa có dữ liệu doanh thu/xuất kho. Nạp ở mục Đối chiếu DT – xuất kho để hiện đủ 3 chiều.</div>';
   else{var C={};R.dt.forEach(function(c){var k=norm(c.cs||'');if(!C[k])C[k]={n:c.cs||'(không rõ)',dt:0,xk:0,v:0,bad:0};if(!c.none&&c.first!==false)C[k].dt++;});
-    (R.xk||[]).forEach(function(x){var k=norm(x.cs||'');if(!C[k])C[k]={n:x.cs||'(không rõ)',dt:0,xk:0,v:0,bad:0};C[k].xk++;C[k].v+=(x.val||0);if(x.need)C[k].bad++;});
+    (R.xk||[]).forEach(function(x){var k=norm(x.cs||'');if(!C[k])C[k]={n:x.cs||'(không rõ)',dt:0,xk:0,v:0,bad:0};C[k].xk++;if(x.skip)return;C[k].v+=(x.val||0);if(x.need)C[k].bad++;});
     h+=T(['Cơ sở','Dòng DT','Dòng xuất','Giá trị xuất (ĐM)','Cần xử lý','Lệch kiểm kê'].slice(0,S1?6:5),Object.keys(C).map(function(k){var c=C[k],b=D.br.filter(function(o){var nb=norm(o.n);return nb&&k&&(nb===k||nb.indexOf(k)>=0||k.indexOf(nb)>=0);})[0];
       return [esc(c.n),c.dt,c.xk,fmt(Math.round(c.v)),c.bad?'<b style="color:var(--red)">'+c.bad+'</b>':'0',b?(b.nLech?'<b style="color:var(--red)">'+b.nLech+' mã</b>':'0'):'<span style="color:var(--mut)">chưa khớp tên kho</span>'].slice(0,S1?6:5);}));
     if(S1)h+='<div style="font-size:12px;color:var(--mut)">Cột kiểm kê khớp theo tên cơ sở với tên chi nhánh/kho trong kỳ kiểm kê.</div>';}
@@ -8045,6 +8064,7 @@ var A={
     if(!items.length){toast("Kỳ nguồn không có vật tư");return;}
     var p={id:Date.now().toString(36),name:(UP.pname||"").trim()||"Kỳ kiểm kê",createdAt:Date.now(),items:items,folder:UP.folder||'',by:((db.profile&&db.profile.ten)||'')};
     if(!UP.folder){toast("Chọn thư mục chi nhánh trước");return;}
+    if(!UP.src&&UP.map.branch===undefined&&!(UP.branchManual&&(db.folders.length<=1||db.folders.indexOf(UP.branchManual)>=0))){toast("Chọn chi nhánh cho dữ liệu không có cột kho");return;}
     if(!UP.df||!UP.dt||UP.df>UP.dt){toast("Chọn đúng khoảng ngày lấy số liệu (từ ngày không được sau đến ngày)");return;}
     p.month=UP.mo;p.year=UP.yr;p.from=UP.df;p.to=UP.dt;
     if(!UP.src){var ve=validateItems(items);if(ve.length&&!confirm("Dữ liệu nguồn còn "+ve.length+" vấn đề (mã trùng, thiếu ĐVT, tồn cuối lệch công thức…).\n\nApp KHÔNG tự sửa. Vẫn tạo kỳ kiểm kê với dữ liệu hiện tại?"))return;
@@ -9563,13 +9583,13 @@ var RC_TABS=[["sum","Tổng quan"],["list","Ca lệch"],["chk","Kiểm tra DL"],
 var RC_KEYS=["cs","th","q","side","only","mode","map","yr","ap"];
 /* V5: bỏ "nhóm vật tư". Cấu hình chính = bảng cfg (dịch vụ → vật tư xuất + định mức + mã/tên thay thế). dm = định mức theo từ khóa (ghi đè SL cần). cs = chuẩn hóa cơ sở */
 var RC_MAPS={cfg:["Định mức dịch vụ → vật tư xuất"],dm:["Định mức theo từ khóa (ghi đè SL cần)","Từ khóa dịch vụ","Số lượng"],cs:["Chuẩn hóa cơ sở","Tên gốc","Tên chuẩn"]};
-var RC_CF=[["dv","Dịch vụ (tên đầy đủ hoặc từ khóa)"],["ma","Mã vật tư xuất"],["ten","Tên vật tư xuất"],["dm","Định mức (SL / 1 dịch vụ)"],["alt","Mã / tên thay thế (cách nhau bằng ;)"],["gia","Đơn giá VND (tuỳ chọn)"]];
+var RC_CF=[["dv","Dịch vụ (tên đầy đủ hoặc từ khóa)"],["ma","Mã vật tư xuất"],["ten","Tên vật tư xuất"],["dm","Định mức (SL / 1 dịch vụ)"],["alt","Mã / tên thay thế (cách nhau bằng ;)"],["gia","Đơn giá VND (tuỳ chọn)"],["tol","Dung sai SL (số tuyệt đối, vd 0.5; hoặc %, vd 5%)"]];
 /* tiêu đề cột nhận diện khi nhập file (đã bỏ dấu, chữ thường) */
 var RC_HD={
   dt:{cs:["co so","chi nhanh","don vi"],pid:["ma kh","ma khach hang","pid","ma kh (pid)","ma benh nhan"],kh:["khach hang","ten khach hang","ten kh","benh nhan"],bs:["bac si"],ngay:["ngay dv","ngay dich vu","ngay","ngay thuc hien"],dv:["dich vu","ten dich vu"],mvt:["ma vat tu"],sl:["sl dich vu","so luong dich vu","so luong","sl"],dt:["doanh thu","doanh thu (vnd)","gia tri dt","gia tri doanh thu","thanh tien"]},
   xk:{cs:["co so","chi nhanh","don vi","kho"],pid:["ma kh","ma khach hang","pid","ma kh (pid)"],ma:["ma vat tu","ma hang","ma vt"],ten:["ten vat tu","ten hang","ten vt"],ngay:["ngay xuat","ngay hach toan","ngay"],so:["so ct","so chung tu","so phieu"],dg:["dien giai","dien giai chung","noi dung"],dvt:["dvt","don vi tinh"],ct:["loai ct","loai chung tu"],sl:["sl xuat","so luong xuat","so luong","sl"]}
 };
-var RC={mf:1,mlim:60,mq:"",mx:"",tab:0,cs:"Tất cả",th:"Tất cả",q:"",lim:40,side:0,only:1,mode:"replace",map:"cfg",co:{},cfgG:[],apxK:[],yr:"Tất cả",ap:"mat"};
+var RC={mf:1,mlim:60,mq:"",mx:"",tab:0,cs:"Tất cả",th:"Tất cả",q:"",lim:40,side:0,only:1,mode:"update",map:"cfg",co:{},cfgG:[],apxK:[],yr:"Tất cả",ap:"mat"};
 var RC_RES=null;
 /* ----- Dữ liệu & cấu hình ----- */
 function rcSeedCfg(M){
@@ -9592,6 +9612,9 @@ function rcDb(){
   if(!r.opt||typeof r.opt!=="object")r.opt={cs:0,th:0};
   if(!Array.isArray(r.maps.dm))r.maps.dm=JSON.parse(JSON.stringify(RC_SEED.dm));
   if(!Array.isArray(r.maps.cs))r.maps.cs=JSON.parse(JSON.stringify(RC_SEED.cs));
+  /* Đợt 1 P1-4: nhớ chế độ nhập; mặc định an toàn là Bổ sung / điều chỉnh (update), không tự thay thế dữ liệu cũ */
+  if(!r.opt.mode||typeof RC_MODE!=="undefined"&&!RC_MODE[r.opt.mode])r.opt.mode="update";
+  RC.mode=r.opt.mode;
   return r;
 }
 function rcK(s){return String(s==null?"":s).trim().toLowerCase();}
@@ -9613,6 +9636,8 @@ function rcVid(c){return norm(c.ma)||norm(c.ten);}
 function rcTok(c){var o={},a=[c.ma,c.ten];String(c.alt||"").split(/[;\n|]/).forEach(function(s){a.push(s);});a.forEach(function(s){var k=norm(s);if(k)o[k]=1;});return o;}
 function rcHit(a,b){for(var k in b)if(a[k])return true;return false;}
 function rcDm(c){var v=c.dm;return (v===""||v==null||isNaN(+v))?1:+v;}
+/* Đợt 1 P1-2: dung sai theo dòng cấu hình: số tuyệt đối (0.5) hoặc phần trăm (5% của SL cần); trống = 0 */
+function rcTolAmt(g){var t=String(g&&g.tol||"").trim();if(!t)return 0;if(/%$/.test(t)){var p=parseFloat(t)/100;return Math.abs(g&&g.need||0)*(isNaN(p)?0:p);}var v=rcNum(t);return isNaN(v)?0:Math.abs(v);}
 /* ----- Bộ máy đối chiếu V5 -----
    Khớp khi: đúng mã KH (PID) + đúng vật tư xuất (mã/tên theo cấu hình, gồm cả mã/tên thay thế) + đúng số lượng.
    SL cần = định mức × SL dịch vụ (hoặc số ở bảng "định mức theo từ khóa" nếu dịch vụ chứa từ khóa đó). */
@@ -9661,7 +9686,7 @@ function rcCompute(){
       var need=q>1?q:rcDm(rule)*sl;
       var gk=(O.cs?rcK(cs):"")+"|"+pid+"|"+vid+"|"+(O.th?mo:"");
       var g=gmap[gk];
-      if(!g){g=gmap[gk]={k:gk,cs:cs,pid:pid,mo:mo,vid:vid,ten:vidName[vid]||rule.ten||rule.ma,ri:x.ci,need:0,n:0,got:0,cum:0,tok:{},price:vidPrice[vid]||(+rule.gia)||0,head:null,xs:[]};(gby[pid]=gby[pid]||[]).push(g);}
+      if(!g){g=gmap[gk]={k:gk,cs:cs,pid:pid,mo:mo,vid:vid,ten:vidName[vid]||rule.ten||rule.ma,ri:x.ci,need:0,n:0,got:0,cum:0,tok:{},price:vidPrice[vid]||(+rule.gia)||0,tol:String(rule.tol||"").trim(),head:null,xs:[]};(gby[pid]=gby[pid]||[]).push(g);}
       if(!vidName[vid])vidName[vid]=rule.ten||rule.ma;
       for(var t in rcTok(rule))g.tok[t]=1;
       g.need+=need;g.n++;
@@ -9703,9 +9728,15 @@ function rcCompute(){
     if(s===0&&(xbyPid[g.pid]||[]).length)(xbyPid[g.pid]).forEach(function(x){
       if(x.g||!okOpt(g,x))return;x.inWrong=1;var k=norm(x.ma)+"|"+norm(x.ten);if(sw[k])return;sw[k]=1;wrong.push({ma:x.ma,ten:x.ten,sl:x.sl,so:x.r.so});});
     c.O=g.need;c.P=s;c.Q=Q;c.R=Q*g.price;c.wrong=wrong.slice(0,5);
-    c.T=s===0?(wrong.length?"XUẤT SAI VẬT TƯ":"CHƯA XUẤT KHO"):Math.abs(Q)<eps?"KHỚP":Q>0?"XUẤT SAI SỐ LƯỢNG (THỪA)":"XUẤT SAI SỐ LƯỢNG (THIẾU)";
-    c.bad=c.T!=="KHỚP";c.ok=c.bad&&appr(c.nid);c.need=c.bad&&!c.ok?1:0;
-    c.fin=c.T==="KHỚP"?"Khớp":c.ok?"Hợp lệ (đã duyệt)":"Chưa khớp";
+    var absQ=Math.abs(Q),tol=rcTolAmt(g);
+    /* Đợt 1 P1-2: nằm trong dung sai cấu hình → GẦN KHỚP, không chặn, vẫn giữ số chênh để truy vết */
+    c.near=(s>0&&absQ>eps&&absQ<=tol)?1:0;
+    c.T=s===0?(wrong.length?"XUẤT SAI VẬT TƯ":"CHƯA XUẤT KHO")
+      :absQ<eps?"KHỚP"
+      :c.near?"GẦN KHỚP (DUNG SAI)"
+      :Q>0?"XUẤT SAI SỐ LƯỢNG (THỪA)":"XUẤT SAI SỐ LƯỢNG (THIẾU)";
+    c.bad=(c.T!=="KHỚP"&&!c.near);c.ok=c.bad&&appr(c.nid);c.need=c.bad&&!c.ok?1:0;
+    c.fin=c.T==="KHỚP"?"Khớp":c.near?"Gần khớp (trong dung sai)":c.ok?"Hợp lệ (đã duyệt)":"Chưa khớp";
   });
   xk.forEach(function(x){
     var anyHit=false;
@@ -9734,9 +9765,12 @@ function rcCompute(){
 function rcIn(o){return (RC.cs==="Tất cả"||o.cs===RC.cs)&&(RC.th==="Tất cả"||o.mo===+RC.th);}
 function rcCsList(){var a=[],Z=RC_RES;function add(c){if(c&&a.indexOf(c)<0)a.push(c);}Z.M.cs.forEach(function(r){add(r[1]);});Z.dt.forEach(function(o){add(o.cs);});Z.xk.forEach(function(x){add(x.cs);});return a;}
 function rcSum(){
-  var Z=RC_RES,s={F:Z.dt.filter(function(o){return o.first&&rcIn(o);}),X:Z.xk.filter(rcIn),rev:0,val:0};
-  Z.rows.filter(rcIn).forEach(function(o){s.rev+=rcNum(o.r.dt);});s.X.forEach(function(x){s.val+=x.val;});
+  var Z=RC_RES,s={F:Z.dt.filter(function(o){return o.first&&rcIn(o);}),X:Z.xk.filter(rcIn),rev:0,val:0,skipN:0,skipVal:0,near:0};
+  Z.rows.filter(rcIn).forEach(function(o){s.rev+=rcNum(o.r.dt);});
+  /* Đợt 1 P1-1: phiếu chuyển kho / hủy / không tính không được cộng vào giá trị xuất kho; tách riêng để truy vết */
+  s.X.forEach(function(x){if(x.skip){s.skipN++;s.skipVal+=x.val||0;}else s.val+=x.val||0;});
   s.ok=s.F.filter(function(o){return o.T==="KHỚP";}).length;
+  s.near=s.F.filter(function(o){return o.near;}).length;
   s.needD=s.F.filter(function(o){return o.need;});s.needX=s.X.filter(function(x){return x.need;});
   s.apprD=s.F.filter(function(o){return o.ok;}).length;s.badVt=s.X.filter(function(x){return x.P==="XUẤT SAI VẬT TƯ";}).length;
   return s;
@@ -9760,7 +9794,7 @@ function rcFilter(mode){
     +(ex?'<div class="rcscope-s">Các file Excel, biên bản và phụ lục bên dưới chỉ gồm dữ liệu của <b>'+esc(t.cs)+'</b> · <b>'+esc(t.th)+'</b>.</div>'+(t.all?'<div class="rcscope-w">Đang chọn tất cả cơ sở. Chọn một cơ sở ở trên nếu chỉ muốn xuất riêng cơ sở đó.</div>':''):'')
     +'</div>';
 }
-function rcBadge(t){var c=/KHỚP|OK|✓|Hợp lệ|Khớp/.test(t)?"green":/CHƯA|THIẾU|✗|TRÙNG|THỪA|SAI/.test(t)?"red":"amber";return '<span class="rcb rcb-'+c+'">'+esc(t)+'</span>';}
+function rcBadge(t){var c=/GẦN KHỚP|DUNG SAI/.test(t)?"amber":/KHỚP|OK|✓|Hợp lệ|Khớp/.test(t)?"green":/CHƯA|THIẾU|✗|TRÙNG|THỪA|SAI/.test(t)?"red":"amber";return '<span class="rcb rcb-'+c+'">'+esc(t)+'</span>';}
 /* ===== V8 · Đối chiếu 2 bên ===== */
 var RC_GRP=[["Tổng quan",[0]],["Đối chiếu",[1,6]],["Dữ liệu",[4,2]],["Báo cáo",[5]],["Cấu hình",[3]]];
 var RC_SUBN={1:"Ca lệch",6:"Map DT ↔ xuất kho",4:"Nhập / Xuất file",2:"Kiểm tra dữ liệu"};
@@ -9980,7 +10014,7 @@ function rcKyBadge(st,stale){return '<span class="rcb rcb-'+(KY_BADGE[st]||'gray
 function rcKyStat(cs,mo){
   var Z=RC_RES,F=Z.dt.filter(function(o){return o.first&&o.cs===cs&&o.mo===mo;}),X=Z.xk.filter(function(x){return x.cs===cs&&x.mo===mo;});
   var nd=F.filter(function(o){return o.need;}).length,nx=X.filter(function(x){return x.need;}).length,rev=0,val=0;
-  Z.rows.forEach(function(o){if(o.cs===cs&&o.mo===mo)rev+=rcNum(o.r.dt);});X.forEach(function(x){val+=x.val;});
+  Z.rows.forEach(function(o){if(o.cs===cs&&o.mo===mo)rev+=rcNum(o.r.dt);});X.forEach(function(x){if(!x.skip)val+=x.val;});
   return {n:F.length,x:X.length,need:nd+nx,nd:nd,nx:nx,rev:rev,val:val,sig:[F.length,X.length,nd+nx,Math.round(rev),Math.round(val)].join('/')};
 }
 function rcKyGet(cs,mo){
@@ -10040,12 +10074,14 @@ function rcViewSum(){
     +(need?'<button class="pxst rcgo" onclick="A.rcGoList('+(nd?0:1)+')"><span><b>Xử lý '+need+' ca lệch</b><br><span>'+nd+' ca doanh thu · '+nx+' phiếu xuất</span></span><i>›</i></button>'
           :'<button class="pxst rcgo" onclick="A.rcTab(5)"><span><b>✓ Đã xử lý hết — lập Phụ lục 01</b><br><span>Bước tiếp theo: xuất báo cáo đối chiếu</span></span><i>›</i></button>')+'</section>';
   h+=rcKyCard()+rcKyTable();
-  h+='<div class="rck-g">'+kp("Tổng doanh thu (VND)",rcF(s.rev),"","","0,2,''")+kp("Giá trị xuất kho (VND)",rcF(s.val),s.rev?'Bằng '+fp(s.val/s.rev*100)+'% doanh thu':'',"","1,2,''")+'</div>'
+  h+='<div class="rck-g">'+kp("Tổng doanh thu (VND)",rcF(s.rev),"","","0,2,''")+kp("Giá trị xuất kho (VND)",rcF(s.val),s.rev?'Bằng '+fp(s.val/s.rev*100)+'% doanh thu':'',"","1,2,''")
+    +(s.skipN?kp("Phiếu nội bộ / hủy (bỏ qua)",s.skipN+" phiếu","Không tính DT: "+rcF(s.skipVal)+" đ","mut",""):'')+'</div>'
     +'<div class="rck-g q">'+kp("Ca cần xử lý (DT)",nd,"",nd?"red":"green","0,1,''")+kp("Phiếu xuất cần xử lý",nx,"",nx?"red":"green","1,1,''")
-    +kp("Phiếu xuất SAI VẬT TƯ",s.badVt,"",s.badVt?"red":"green","1,0,'XUẤT SAI VẬT TƯ'")+kp("Ca đã duyệt – hợp lệ",s.apprD,"","","0,4,''")+'</div>';
+    +kp("Phiếu xuất SAI VẬT TƯ",s.badVt,"",s.badVt?"red":"green","1,0,'XUẤT SAI VẬT TƯ'")+kp("Ca đã duyệt – hợp lệ",s.apprD,"","","0,4,''")
+    +(s.near?kp("Gần khớp (trong dung sai)",s.near,"Chênh trong ngưỡng cấu hình, không chặn","amber",""):'')+'</div>';
   function cnt(a,f){return a.filter(f).length;}
-  var st=[["KHỚP","DT"],["CHƯA XUẤT KHO","DT"],["XUẤT SAI VẬT TƯ","DT"],["XUẤT SAI SỐ LƯỢNG (THIẾU)","DT"],["XUẤT SAI SỐ LƯỢNG (THỪA)","DT"],["XUẤT CHƯA CÓ DOANH THU","XK"],["XUẤT SAI VẬT TƯ","XK"],["TRÙNG/THỪA XUẤT","XK"],["THIẾU MÃ KH","XK"]];
-  h+=rcAcc("sum1","Phân loại trạng thái",rcTbl(["Trạng thái","Nguồn","Số lượt"],st.map(function(t){var c=t[1]==="DT"?cnt(s.F,function(o){return o.T===t[0];}):cnt(s.X,function(x){return x.P.indexOf(t[0])===0;});return [rcBadge(t[0]),t[1],c];}),2),1);
+  var st=[["KHỚP","DT"],["GẦN KHỚP (DUNG SAI)","DT"],["CHƯA XUẤT KHO","DT"],["XUẤT SAI VẬT TƯ","DT"],["XUẤT SAI SỐ LƯỢNG (THIẾU)","DT"],["XUẤT SAI SỐ LƯỢNG (THỪA)","DT"],["XUẤT CHƯA CÓ DOANH THU","XK"],["XUẤT SAI VẬT TƯ","XK"],["TRÙNG/THỪA XUẤT","XK"],["THIẾU MÃ KH","XK"]];
+  h+=rcAcc("sum1","Phân loại trạng thái",rcTbl(["Trạng thái","Nguồn","Số lượt"],st.map(function(t){var c=t[1]==="DT"?(t[0]==="GẦN KHỚP (DUNG SAI)"?s.near:cnt(s.F,function(o){return o.T===t[0];})):cnt(s.X,function(x){return x.P.indexOf(t[0])===0;});return [rcBadge(t[0]),t[1],c];}),2),1);
   h+=rcAcc("sum2","Theo cơ sở",rcTbl(["Cơ sở","Khớp","Lệch","Xuất chưa DT","Giá trị lệch"],rcCsList().map(function(c){var F=s.F.filter(function(o){return o.cs===c;}),v=0;F.forEach(function(o){v+=o.R;});return [esc(c),cnt(F,function(o){return o.T==="KHỚP";}),cnt(F,function(o){return o.bad;}),cnt(s.X,function(x){return x.cs===c&&x.P==="XUẤT CHƯA CÓ DOANH THU";}),rcF(v)];}),1),1);
   var vr=[];
   Z.vids.forEach(function(g){
@@ -10055,8 +10091,9 @@ function rcViewSum(){
     vr.push([esc(g.ten),F.length,cnt(F,function(o){return o.T==="KHỚP";}),cnt(F,function(o){return o.T==="CHƯA XUẤT KHO";}),cnt(F,function(o){return o.T==="XUẤT SAI VẬT TƯ";}),cnt(F,function(o){return o.T.indexOf("SAI SỐ")===0;}),xc,q,q<0?"THIẾU":q>0?"THỪA":"—"]);
   });
   h+=rcAcc("sum3","Theo vật tư",rcTbl(["Vật tư","Tổng ca","Khớp","Chưa xuất","Sai VT","Sai SL","Xuất chưa DT","Chênh SL","Đánh giá"],vr,1),0);
-  var mo=[];for(var m=1;m<=12;m++){var X=Z.xk.filter(function(x){return x.mo===m;}),v=0;X.forEach(function(x){v+=x.val;});if(X.length)mo.push(["Tháng "+m,X.length,rcF(v)]);}
-  h+=rcAcc("sum4","Xuất kho theo tháng (toàn kỳ)",rcTbl(["Tháng","Số phiếu","Giá trị xuất (VND)"],mo,1),0);
+  var mo=[],skN=0,skV=0;for(var m=1;m<=12;m++){var X=Z.xk.filter(function(x){return x.mo===m;}),v=0,act=0;X.forEach(function(x){if(x.skip){skN++;skV+=x.val||0;}else{v+=x.val;act++;}});if(X.length)mo.push(["Tháng "+m,act,rcF(v)]);}
+  if(skN)mo.push(["Phiếu nội bộ / hủy (bỏ qua, không tính DT)",skN,rcF(skV)]);
+  h+=rcAcc("sum4","Xuất kho theo tháng (toàn kỳ)",rcTbl(["Tháng","Số phiếu tính DT","Giá trị xuất (VND)"],mo,1),0);
   return h;
 }
 function rcSelN(side,j,k,opts,cur){return '<select class="inp" onchange="A.rcNote('+side+','+j+','+k+',this.value)">'+opts.map(function(o,i){return '<option value="'+(i?esc(o):'')+'"'+(o===cur?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';}
@@ -10143,9 +10180,9 @@ function rcViewCfg(){
   /* form thêm */
   h+='<div style="font-weight:700;font-size:13px;margin-bottom:6px">Thêm dòng cấu hình</div>';
   h+='<div class="rcgrid" style="margin-bottom:10px">';
-  [[0,2],[2,2],[1,1],[3,1],[4,2],[5,1]].forEach(function(o){
+  [[0,2],[2,2],[1,1],[3,1],[4,2],[5,1],[6,1]].forEach(function(o){
     var i=o[0],f=RC_CF[i];
-    h+='<div class="rcf" style="grid-column:span '+o[1]+'"><div class="l">'+esc(f[1])+'</div><input id="rcm'+i+'" style="padding:8px 10px;font-size:13px"'+(f[0]==="dm"?' inputmode="decimal" placeholder="1"':f[0]==="gia"?' inputmode="decimal"':'')+(f[0]==="dv"?' list="rcdl-dv"':f[0]==="ten"?' list="rcdl-vt"':'')+'></div>';
+    h+='<div class="rcf" style="grid-column:span '+o[1]+'"><div class="l">'+esc(f[1])+'</div><input id="rcm'+i+'" style="padding:8px 10px;font-size:13px"'+(f[0]==="dm"?' inputmode="decimal" placeholder="1"':f[0]==="gia"?' inputmode="decimal"':f[0]==="tol"?' placeholder="vd 0.5 hoặc 5%"':'')+(f[0]==="dv"?' list="rcdl-dv"':f[0]==="ten"?' list="rcdl-vt"':'')+'></div>';
   });
   h+='</div>';
   h+='<datalist id="rcdl-dv">'+Z.svcMiss.slice(0,60).map(function(m){return '<option value="'+esc(m[0])+'">';}).join('')+'</datalist><datalist id="rcdl-vt">'+rcNames().map(function(n){return '<option value="'+esc(n)+'">';}).join('')+'</datalist>';
@@ -10173,7 +10210,7 @@ function rcViewCfg(){
     g.ix.forEach(function(i,n){
       h+='<div class="rcg-vt"><div class="rcg-vh">Vật tư xuất '+(n+1)+'/'+g.ix.length+'</div><div class="rcgrid">'
         +fld(i,"ten","Tên vật tư xuất",2,'','font-weight:700')+fld(i,"ma","Mã vật tư",1)+fld(i,"dm","Định mức (SL / 1 dịch vụ)",1,'inputmode="decimal"')
-        +fld(i,"alt","Mã / tên thay thế (cách nhau bằng ;)",2)+fld(i,"gia","Đơn giá (tuỳ chọn)",1,'inputmode="decimal"')
+        +fld(i,"alt","Mã / tên thay thế (cách nhau bằng ;)",2)+fld(i,"gia","Đơn giá (tuỳ chọn)",1,'inputmode="decimal"')+fld(i,"tol","Dung sai SL (0.5 tuyệt đối hoặc 5%)",1,'placeholder="vd 0.5 hoặc 5%"')
         +'<div style="display:flex;align-items:flex-end;justify-content:flex-end"><a onclick="A.rcCfgDel('+i+')" style="color:var(--red);font-size:12px;padding:6px 0">Xóa vật tư này</a></div></div></div>';
     });
     h+='<div class="rcg-act"><button onclick="A.rcCfgAddIn('+gi+')">+ Thêm vật tư</button><button onclick="A.rcCfgRen('+gi+')">✎ Đổi tên</button><button style="color:var(--red)" onclick="A.rcCfgDelG('+gi+')">Xóa dịch vụ</button></div></div></details>';
@@ -10351,8 +10388,8 @@ function rcSnap(){
   var F=Z.dt.filter(function(o){return o.first;}),rev=0,val=0,ok=0;
   F.forEach(function(o){if(o.T==="KHỚP")ok++;});
   Z.rows.forEach(function(o){rev+=rcNum(o.r.dt);});
-  Z.xk.forEach(function(x){val+=x.val||0;});
-  s.k={n:F.length,ok:ok,rate:F.length?ok/F.length*100:null,needD:F.filter(function(o){return o.need;}).length,needX:Z.xk.filter(function(x){return x.need;}).length,rev:rev,val:val};
+  Z.xk.forEach(function(x){if(!x.skip)val+=x.val||0;});
+  s.k={n:F.length,ok:ok,rate:F.length?ok/F.length*100:null,needD:F.filter(function(o){return o.need;}).length,needX:Z.xk.filter(function(x){return x.need;}).length,rev:rev,val:val,skipN:Z.xk.filter(function(x){return x.skip;}).length};
   return s;
 }
 function rcImpReport(b,a,res,src){
@@ -10474,7 +10511,7 @@ Object.assign(A,{
   rcTab:function(i){RC.tab=i;RC.lim=40;RC.q="";RC.from=0;renderRecon();window.scrollTo(0,0);},
   rcTile:function(side,only,q){RC.tab=1;RC.side=side;RC.only=only;RC.q=q||"";RC.lim=40;RC.from=1;renderRecon();window.scrollTo(0,0);},
   rcBackSum:function(){RC.tab=0;RC.from=0;RC.q="";renderRecon();window.scrollTo(0,0);},
-  rcS:function(k,v){RC[RC_KEYS[k]]=(k===3||k===4)?+v:v;RC.lim=40;if(k===6)RC.q="";renderRecon();},
+  rcS:function(k,v){RC[RC_KEYS[k]]=(k===3||k===4)?+v:v;RC.lim=40;if(k===6)RC.q="";if(k===5){var R=rcDb();R.opt.mode=v;saveSoon();}renderRecon();},
   rcMore:function(){RC.lim+=40;renderRecon();},
   rcMapF:function(v){RC.mf=v;RC.mlim=60;renderRecon();},
   kyGo:function(i){var k=RC_KYL[i];if(!k)return;RC.cs=k.cs;RC.th=String(k.mo);RC.lim=40;renderRecon();},
@@ -10506,6 +10543,13 @@ Object.assign(A,{
     rec.hist.push({st:to,from:g.st,by:who,at:Date.now(),note:note,sig:S.sig});
     if(rec.hist.length>50)rec.hist.splice(0,rec.hist.length-50);
     rec.st=to;rec.by=who;rec.at=Date.now();rec.sig=S.sig;
+    /* Đợt 1 P1-6: chốt kỳ hoàn thành thì lưu snapshot只读 các ca đã khớp/gần khớp và phiếu xuất đã dùng (không tự xóa khi mở lại) */
+    if(to==='Hoàn thành'&&typeof RC_RES!=="undefined"&&RC_RES){
+      var Zs=RC_RES;
+      rec.snap={at:Date.now(),sig:S.sig,
+        dt:Zs.dt.filter(function(o){return o.first&&(o.T==="KHỚP"||o.near||o.ok);}).map(function(o){return {pid:o.pid,dv:o.r.dv,cs:o.cs,O:o.O||0,P:o.P||0,Q:o.Q||0,fin:o.T};}),
+        xk:Zs.xk.filter(function(x){return !x.skip&&(x.g||x.ok);}).map(function(x){return {so:x.r.so,ma:x.ma,ten:x.ten,sl:x.sl,mo:x.mo,P:x.P||""};})};
+    }
     audit('recon-ky',key,g.st,to);saveSoon();renderRecon();
   },
   rcMapMore:function(){RC.mlim=(RC.mlim||60)+60;A.rcMapRe();},
@@ -10540,7 +10584,7 @@ Object.assign(A,{
   rcCfgAdd:function(){
     var R=rcDb(),v=RC_CF.map(function(f,i){return document.getElementById("rcm"+i).value.trim();});
     if(!v[0]){toast("Nhập tên dịch vụ / từ khóa");return;}
-    var row={dv:v[0],ma:v[1],ten:v[2],dm:v[3]===""?1:rcNum(v[3]),alt:v[4],gia:rcNum(v[5])};
+    var row={dv:v[0],ma:v[1],ten:v[2],dm:v[3]===""?1:rcNum(v[3]),alt:v[4],gia:rcNum(v[5]),tol:String(v[6]||"").trim()};
     R.cfg.push(row);RC.co[norm(row.dv)]=true;audit("recon-cfg","add",null,row.dv+" → "+(row.ma||row.ten||"(không dùng vật tư)"));saveSoon();renderRecon();
     toast(row.ma||row.ten?"Đã thêm vào cấu hình":"Đã thêm: dịch vụ này không đối chiếu vật tư");
   },
@@ -10555,8 +10599,8 @@ Object.assign(A,{
   rcCfgTpl:function(){
     if(!kkNeed(["xlsx"],function(){A.rcCfgTpl();}))return;
     var R=rcDb(),wb=XLSX.utils.book_new(),a=[RC_CF.map(function(f){return f[1];})];
-    R.cfg.forEach(function(c){a.push([c.dv,c.ma||"",c.ten||"",rcDm(c),c.alt||"",+c.gia||0]);});
-    if(a.length===1)a.push(["VÍ DỤ: Phẫu thuật cấy ghép Implant (Neodent Neoporos + abutment)","13000170","Trụ Neodent Neoporos",1,"Trụ neodent Neoporos; 13000171",2900000]);
+    R.cfg.forEach(function(c){a.push([c.dv,c.ma||"",c.ten||"",rcDm(c),c.alt||"",+c.gia||0,c.tol||""]);});
+    if(a.length===1)a.push(["VÍ DỤ: Phẫu thuật cấy ghép Implant (Neodent Neoporos + abutment)","13000170","Trụ Neodent Neoporos",1,"Trụ neodent Neoporos; 13000171",2900000,"5%"]);
     var g=[["HƯỚNG DẪN CẤU HÌNH ĐỊNH MỨC DỊCH VỤ → VẬT TƯ XUẤT"],[""],
       ["Mỗi dòng = 1 dịch vụ cần 1 loại vật tư. Dịch vụ cần nhiều vật tư → thêm nhiều dòng cùng tên dịch vụ."],
       ["Cột A – Dịch vụ: tên đầy đủ (ưu tiên cao nhất) HOẶC từ khóa nằm trong tên dịch vụ (từ khóa dài hơn thắng)."],
@@ -10565,9 +10609,10 @@ Object.assign(A,{
       ["Cột D – Định mức: số vật tư cần cho 1 lần dịch vụ (mặc định 1). SL cần = Định mức × SL dịch vụ."],
       ["Cột E – Mã / tên thay thế: các mã/tên khác mà kho có thể xuất cho cùng dịch vụ (cùng loại, chỉ khác tên). Cách nhau bằng dấu ;"],
       ["Cột F – Đơn giá: tuỳ chọn, chỉ dùng để tính giá trị lệch."],
-      [""],["Khớp khi: đúng mã khách hàng (PID) + đúng vật tư (B/C/E) + đúng số lượng."],
+      ["Cột G – Dung sai SL: bỏ trống = khớp tuyệt đối. Số tuyệt đối (vd 0.5) chấp nhận chênh ≤ số đó; số có % (vd 5%) chấp nhận chênh ≤ 5% của SL cần. Trong ngưỡng gọi là GẦN KHỚP, không tính ca cần xử lý."],
+      [""],["Khớp khi: đúng mã khách hàng (PID) + đúng vật tư (B/C/E) + đúng số lượng (hoặc trong dung sai cột G)."],
       ["Dòng có chữ “VÍ DỤ” ở cột A sẽ bị bỏ qua khi nhập."]];
-    XLSX.utils.book_append_sheet(wb,rcWs(a,[58,16,34,14,40,16]),"CAU_HINH");
+    XLSX.utils.book_append_sheet(wb,rcWs(a,[58,16,34,14,40,16,18]),"CAU_HINH");
     XLSX.utils.book_append_sheet(wb,rcWs(g,[120]),"HUONG_DAN");
     rcWbOut(wb,"CauHinh_DinhMuc_DichVu.xlsx");
   },
@@ -10581,7 +10626,7 @@ Object.assign(A,{
         for(i=0;i<Math.min(rows.length,6);i++)if(norm(rows[i][0]).indexOf("dich vu")===0){st=i+1;break;}
         for(i=st;i<rows.length;i++){
           var c=rows[i],dv=String(c[0]||"").trim();if(!dv||/^vi du/.test(norm(dv)))continue;
-          var row={dv:dv,ma:String(c[1]||"").trim(),ten:String(c[2]||"").trim(),dm:(c[3]===""||c[3]==null)?1:rcNum(c[3]),alt:String(c[4]||"").trim(),gia:rcNum(c[5])};
+          var row={dv:dv,ma:String(c[1]||"").trim(),ten:String(c[2]||"").trim(),dm:(c[3]===""||c[3]==null)?1:rcNum(c[3]),alt:String(c[4]||"").trim(),gia:rcNum(c[5]),tol:String(c[6]||"").trim()};
           var k=norm(row.dv)+"|"+norm(row.ma)+"|"+norm(row.ten);if(seen[k])continue;seen[k]=1;out.push(row);
         }
         if(!out.length){toast("Không có dòng cấu hình hợp lệ trong file");inp.value="";return;}
@@ -10697,7 +10742,7 @@ Object.assign(A,{
       var a=[["Cơ sở","Mã KH","Khách hàng","Ngày DV","Dịch vụ","SL dịch vụ","Giá trị DT","Vật tư theo định mức","SL cần (gộp)","SL thực xuất","Chênh","Giá trị lệch","Trạng thái","Kết quả cuối","Vật tư đã xuất khác","Mã lý do","Giải trình","Trạng thái xử lý"]];
       Z.dt.filter(rcIn).forEach(function(o){var n=N[o.nid]||{};a.push([o.cs,o.pid,o.r.kh,o.r.ngay,o.r.dv,rcNum(o.r.sl),o.rowFirst?rcNum(o.r.dt):"",o.ten||"",o.first?o.O:"",o.first?o.P:"",o.first?o.Q:"",o.first?o.R:"",o.none?o.T:(o.first?o.T:"Dòng gộp"),o.none?o.T:(o.first?o.fin:""),(o.wrong||[]).map(function(w){return (w.ten||"")+(w.ma?" ("+w.ma+")":"");}).join("; "),n.r||"",n.g||"",n.st||""]);});
       var b=[["Cơ sở","Mã hàng","Tên vật tư","Ngày xuất","Số CT","Diễn giải","ĐVT","Loại CT","SL xuất","Vật tư theo cấu hình","Mã KH","Giá trị","KIỂM TRA XUẤT","Kết quả cuối","Kiểm tra vật tư","Mã lý do","Giải trình","Trạng thái xử lý"]];
-      Z.xk.filter(rcIn).forEach(function(x){var n=N[x.nid]||{};b.push([x.cs,x.ma,x.ten,x.r.ngay,x.r.so,x.r.dg,x.r.dvt||"",x.r.ct||"",x.sl,x.vname||"",x.pid,x.val,x.P,x.fin,x.vt,n.r||"",n.g||"",n.st||""]);});
+      Z.xk.filter(rcIn).forEach(function(x){var n=N[x.nid]||{};b.push([x.cs,x.ma,x.ten,x.r.ngay,x.r.so,x.r.dg,x.r.dvt||"",x.r.ct||"",x.skip?0:x.sl,x.vname||"",x.pid,x.skip?0:(x.val||0),x.skip?"BỎ QUA – NỘI BỘ / HỦY":x.P,x.skip?"Không tính vào đối chiếu doanh thu":x.fin,x.vt,n.r||"",n.g||"",n.st||""]);});
 
       /* ===== SHEET MAP: doanh thu là mốc tham chiếu, phiếu xuất kho gắn vào bên cạnh ===== */
       var MB=rcMapBuild(Z,O,N),M=MB.M,cnt=MB.cnt,nG=MB.nG,left=MB.left;
@@ -10999,7 +11044,7 @@ function rcApxBuild(){
   });
   /* phiếu xuất không gắn được dịch vụ nào (xuất chưa có DT, trùng/thừa, thiếu PID) */
   Z.xk.forEach(function(x){
-    if(!rcIn(x)||!rcYrOk(x.r.ngay)||!x.bad||(x.P==="XUẤT SAI VẬT TƯ"&&x.inWrong))return;
+    if(!rcIn(x)||!rcYrOk(x.r.ngay)||x.skip||!x.bad||(x.P==="XUẤT SAI VẬT TƯ"&&x.inWrong))return;
     var n=N[x.nid]||{},d=rcDate(x.r.ngay);
     box(x.cs||"(chưa rõ cơ sở)").orph.push({ngay:rcDStr(x.r.ngay)||"",dk:d?d.y*10000+d.m*100+d.d:0,so:String(x.r.so||"").trim(),pid:x.pid||"",vt:x.ten||x.ma||"",ma:x.ma||"",sl:x.sl,
       kq:x.ok?"Hợp lệ (đã duyệt)":(RC_KQX[x.P]||(String(x.P).indexOf("THIẾU MÃ KH")===0?"Thiếu mã KH":x.P)),cls:x.ok?"b":"r",gt:[n.r,n.g].filter(Boolean).join(" – "),i:x.i});
@@ -11513,7 +11558,12 @@ function payZlSet(key,on,st){
   var g=payCompute().filter(function(x){return x.key===key;})[0];
   if(!g){toast("Không tìm thấy NCC này nữa (dữ liệu đã thay đổi)");return false;}
   var P=payDb(),S=P[st],k=payZlKey(g),b=S[k]?JSON.parse(JSON.stringify(S[k])):null;
-  if(on)S[k]={at:Date.now(),sig:payZlSig(g),n:g.short};else delete S[k];
+  if(on){
+    var rec={at:Date.now(),sig:payZlSig(g),n:g.short};
+    /* Đợt 1 P1-5: tích "Đã chốt" lưu snapshot只读 phiếu mua + HĐ MISA tại thời điểm chốt, để truy ngược số liệu đã thống nhất */
+    if(st==="zl"&&Array.isArray(g.mua)&&Array.isArray(g.hd))rec.snap={mua:g.mua.map(function(r){return r.slice();}),hd:g.hd.map(function(h){return h.slice();})};
+    S[k]=rec;
+  }else delete S[k];
   audit(st==="zs"?"pay-zalo-sms":"pay-zalo",g.short,b,S[k]||null);saveSoon();
   return true;
 }
@@ -12091,7 +12141,8 @@ function payStep1Html(){
   return imp+'<div class="card" style="margin-bottom:12px"><div style="font-weight:700;margin-bottom:2px">Dữ liệu đã nạp</div><div style="font-size:13px;color:var(--mut)">File gốc: '+esc(P.file||"File Excel")+'</div><div style="font-size:13px;margin-top:2px"><b>'+L.length+'</b> NCC · <b>'+P.mua.length+'</b> phiếu mua · <b>'+P.hd.length+'</b> HĐ MISA</div>'
     +payMonthTblHtml()
     +payAddHtml(P)
-    +'<button class="btn btn-outline" style="padding:9px;font-size:13px;margin-top:10px" onclick="document.getElementById(\'payin\').click()">'+icon('upload',16)+'Nạp lại TOÀN BỘ file (xóa dữ liệu cũ, có xác nhận)</button>'
+    +'<button class="btn btn-outline" style="padding:9px;font-size:13px;margin-top:10px" onclick="document.getElementById(\'payin\').click()">'+icon('upload',16)+'Nạp lại TOÀN BỘ file (thay dữ liệu cũ, hoàn tác được 1 lần)</button>'
+    +(P.lastFull&&P.undoFull?'<button class="btn btn-outline" style="padding:9px;font-size:13px;margin-top:8px;color:var(--red)" onclick="A.payUndoFull()">Hoàn tác nạp toàn bộ (“'+esc(P.lastFull.file||"")+'”)</button>':'')
     +'<button class="btn btn-outline" style="padding:9px;font-size:13px;margin-top:8px" onclick="A.payTemplate()">'+icon('download',16)+'Tải file Excel mẫu</button></div>'
     +payCfgHtml()+payCsCfgHtml();
 }
@@ -12519,7 +12570,10 @@ Object.assign(A,{
     rd.onload=function(e){
       try{
         var wb=XLSX.read(new Uint8Array(e.target.result),{type:"array"}),o=payParse(wb),P=payDb();
-        if((P.mua.length||P.hd.length)&&!confirm("NẠP LẠI TOÀN BỘ sẽ XÓA "+P.mua.length+" phiếu mua và "+P.hd.length+" HĐ MISA đang có, thay bằng "+o.mua.length+" phiếu mua và "+o.hd.length+" HĐ từ file “"+f.name+"”, và không hoàn tác được.\n\nChỉ thêm tháng mới / sửa tháng cũ thì hãy dùng các nút ở mục “Bổ sung”. Vẫn nạp lại toàn bộ?")){inp.value="";return;}
+        if((P.mua.length||P.hd.length)&&!confirm("NẠP LẠI TOÀN BỘ sẽ thay "+P.mua.length+" phiếu mua và "+P.hd.length+" HĐ MISA đang có bằng "+o.mua.length+" phiếu mua và "+o.hd.length+" HĐ từ file “"+f.name+"”.\n\nApp lưu một bản sao ngay trước khi nạp để bấm “Hoàn tác” được một lần ngay sau đó. Dữ liệu ngoài app (file MISA) vẫn nên sao lưu trước.\n\nChỉ thêm tháng mới / sửa tháng cũ thì hãy dùng các nút ở mục “Bổ sung”. Vẫn nạp lại toàn bộ?")){inp.value="";return;}
+        /* Đợt 1 P1-1: snapshot nguyên trạng trước khi thay toàn bộ, cho hoàn tác 1 lần trong phiên */
+        P.undoFull={mua:P.mua.map(function(r){return r.slice();}),hd:P.hd.map(function(h){return h.slice();}),ncc:P.ncc.map(function(n){return n.slice();}),notes:JSON.parse(JSON.stringify(P.notes||{})),ed:JSON.parse(JSON.stringify(P.ed||{}))};
+        P.lastFull={at:Date.now(),file:f.name,mua:P.mua.length,hd:P.hd.length,ncc:P.ncc.length};
         P.ncc=o.ncc.length?o.ncc:P.ncc;P.mua=o.mua;P.hd=o.hd;P.at=Date.now();P.file=f.name;delete P.undo;delete P.last;
         PAY.sel="";PAY.f="all";PAY.q="";audit("pay-import",f.name,null,o.mua.length+"/"+o.hd.length);
         if(!store.saveVerified())toast("Đã nạp nhưng chưa lưu được vào bộ nhớ app — hãy sao lưu");else toast("Đã nạp "+o.mua.length+" phiếu mua, "+o.hd.length+" HĐ MISA");
@@ -12656,6 +12710,15 @@ Object.assign(A,{
     audit("pay-add-undo",l&&l.file||"",null,"");
     delete P.undo;delete P.last;
     store.saveVerified();toast("Đã hoàn tác lần bổ sung gần nhất");renderPay();
+  },
+  payUndoFull:function(){
+    var P=payDb(),u=P.undoFull,l=P.lastFull;if(!u){toast("Không có bản sao cho lần nạp toàn bộ");return;}
+    if(!confirm("Hoàn tác lần NẠP LẠI TOÀN BỘ “"+(l&&l.file||"")+"”?\nPhiếu mua, HĐ MISA, danh mục NCC, ghi chú và sửa tay sẽ trở về trạng thái trước lần nạp này."))return;
+    P.mua=u.mua;P.hd=u.hd;P.ncc=u.ncc;P.notes=u.notes;P.ed=u.ed;
+    audit("pay-full-undo",l&&l.file||"",null,{mua:u.mua.length,hd:u.hd.length});
+    delete P.undoFull;delete P.lastFull;
+    PAY.sel="";PAY.step=1;
+    store.saveVerified();toast("Đã hoàn tác lần nạp lại toàn bộ");renderPay();
   },
   payFilter:function(f){PAY.f=f;renderPay();},
   payZlTog:function(key,st){
@@ -18901,6 +18964,8 @@ function loadScreen(){
     h+='<div class="pz-undo"><div class="tx"><b>Lần bổ sung gần nhất</b>'+X(l.file||"")+' · +'+l.mua.add+' phiếu mua, +'+l.hd.add+' HĐ MISA'+(l.ncc.add?', +'+l.ncc.add+' NCC':'')+(dup?' · bỏ qua '+dup+' dòng trùng':'')+'</div><button class="pz-btn dng" onclick="A.payUndoAdd()">'+I("undo",17)+'Hoàn tác</button></div>';}
   if(u){any=true;
     h+='<div class="pz-undo"><div class="tx"><b>Lần nạp theo tháng gần nhất'+(u.mon?' ('+("0"+u.mon%100).slice(-2)+'/'+Math.floor(u.mon/100)+')':'')+'</b>'+X(u.file||"")+' · gỡ '+(u.rmM.length+u.rmH.length)+' dòng, nạp '+(u.addM.length+u.addH.length)+' dòng</div><button class="pz-btn dng" onclick="A.payUndoUpd()">'+I("undo",17)+'Hoàn tác</button></div>';}
+  if(P.lastFull&&P.undoFull){any=true;var lf=P.lastFull;
+    h+='<div class="pz-undo"><div class="tx"><b>Lần nạp lại toàn bộ gần nhất</b>'+X(lf.file||"")+' · trước khi nạp: '+lf.mua+' phiếu mua, '+lf.hd+' HĐ MISA</div><button class="pz-btn dng" onclick="A.payUndoFull()">'+I("undo",17)+'Hoàn tác nạp toàn bộ</button></div>';}
   if(!any)h+='<div class="pz-undo off"><div class="tx"><b>Hoàn tác lần bổ sung gần nhất</b>Chưa có lần bổ sung nào để hoàn tác</div></div>';
   /* 6. Nạp lại toàn bộ (nguy hiểm — thu gọn, có xác nhận) */
   h+='<details class="pz-acc dng"><summary><span class="ic">'+I("trash",19)+'</span><span class="tx"><b>Nạp lại toàn bộ dữ liệu</b><small>Xóa dữ liệu cũ, thay bằng file mới</small></span><span class="chv">'+I("chv",18)+'</span></summary><div class="bd"><p class="pz-hint" style="margin:12px 0">Chỉ dùng khi cần làm lại từ đầu. Muốn thêm tháng mới hoặc sửa một tháng, hãy dùng các nút phía trên.</p>'
@@ -18977,8 +19042,8 @@ Object.assign(A,{
   pzReload:function(){
     var P=payDb();
     sheet('<h3>Nạp lại toàn bộ dữ liệu?</h3><p class="sub">Thao tác này thay hẳn dữ liệu đối chiếu đang có.</p>'
-      +'<div class="bx r"><b class="t">Hậu quả</b><ul><li>Xóa <b>'+P.mua.length+' phiếu mua</b> và <b>'+P.hd.length+' HĐ MISA</b> đang có, thay bằng dữ liệu trong file bạn chọn.</li><li>Không có nút Hoàn tác cho thao tác này.</li><li>Chỉnh sửa tay trong app (ngày, số tiền…) sẽ lấy lại theo file mới.</li></ul></div>'
-      +'<div class="bx g"><b class="t">Cách khôi phục nếu nạp nhầm</b>Bấm “Sao lưu ngay” trước khi nạp. Nếu cần quay lại, khôi phục từ bản sao lưu đó trong Cài đặt.<div style="margin-top:10px"><button class="pz-btn" onclick="A.backupNow()">Sao lưu ngay</button></div></div>'
+      +'<div class="bx r"><b class="t">Hậu quả</b><ul><li>Thay <b>'+P.mua.length+' phiếu mua</b> và <b>'+P.hd.length+' HĐ MISA</b> đang có bằng dữ liệu trong file bạn chọn.</li><li>App giữ một bản sao ngay trước lần nạp này để bấm “Hoàn tác nạp toàn bộ” được một lần ngay sau đó; đóng trang thì bản sao trong bộ nhớ này hết tác dụng.</li><li>Chỉnh sửa tay trong app (ngày, số tiền…) sẽ lấy lại theo file mới, trừ khi bấm Hoàn tác.</li></ul></div>'
+      +'<div class="bx g"><b class="t">Khôi phục ngoài phiên làm việc</b>Nếu cần quay lại sau khi đóng app, hãy bấm “Sao lưu ngay” trước khi nạp, rồi khôi phục từ bản sao lưu trong Cài đặt.<div style="margin-top:10px"><button class="pz-btn" onclick="A.backupNow()">Sao lưu ngay</button></div></div>'
       +'<label class="pz-chk"><input type="checkbox" id="pzok" onchange="document.getElementById(\'pzgo\').disabled=!this.checked"><span>Tôi hiểu dữ liệu hiện tại sẽ bị thay thế.</span></label>'
       +'<div class="acts"><button class="pz-btn dng" id="pzgo" disabled onclick="A.pzReloadGo()">Chọn file Excel để nạp lại</button><button class="pz-btn" data-first onclick="A.pzClose()">Hủy, giữ nguyên dữ liệu</button></div>');
   },
