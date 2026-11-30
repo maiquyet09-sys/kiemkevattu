@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="app-notes" content="v2026113005: Báo lỗi nhập liệu – Labo (máy tính, từ 900px): 5 thẻ KPI bấm để lọc (Nghi vấn MISA tách riêng, không tính vào tổng lỗi), bảng có tiêu đề cố định, sắp xếp cột, tìm kiếm, lọc 2 tầng, phân trang, chọn nhiều + thao tác hàng loạt, ẩn/hiện cột, bấm dòng mở ngăn chi tiết bên phải. Điện thoại, dữ liệu và logic cũ không đổi. v2026113004: Đề nghị thanh toán NCC (máy tính, từ 900px): thống kê 3 nhóm + tiến độ, thanh lọc (cơ sở / đối chiếu / rủi ro / Zalo / số tiền), bảng NCC có tiêu đề cố định, sắp xếp cột, phân trang, chọn nhiều NCC + thanh thao tác hàng loạt (Zalo, chốt, in, Excel), 3 nhóm thu gọn được, bấm dòng mở ngăn chi tiết bên phải; khối xuất / in theo nhóm gọn thành mục mở rộng. Điện thoại không đổi; không đổi logic đối chiếu, chốt Zalo, xuất Excel, dữ liệu. v2026113003: Thanh toán NCC (máy tính): danh sách NCC chuyển từ 2 cột ô vuông sang từng hàng ngang (Tên NCC | Tình trạng | Đã nhắn Zalo / Đã chốt | Số tiền). Điện thoại không đổi. v2026113002: Thanh toán NCC (máy tính): thẻ NCC to và rõ hơn — chữ tên / số tiền lớn hơn, nhãn tình trạng đậm hơn, nút Đã nhắn Zalo / Đã chốt xuống dòng riêng có viền rõ, tiêu đề 3 nhóm có đường kẻ. Điện thoại không đổi. v2026113001: Đề nghị thanh toán NCC — màn Xuất / In tách 3 nhóm: Cần xử lý · Đã chốt và xác nhận với NCC · Khớp công nợ chưa xác nhận NCC. Chọn nhóm rồi In phiếu + bảng kê / DS thanh toán / Phiếu hàng loạt / Đối chiếu MISA chỉ gồm NCC của nhóm đó; thêm nút xuất cả 3 nhóm trong 1 file Excel (mỗi nhóm 1 sheet); danh sách NCC cũng chia 3 mục cùng tên. Không đổi logic đối chiếu, chốt Zalo, dữ liệu. v2026112902: Thanh dưới nút Đối chiếu mở thẻ danh mục Giá vốn và mua hàng thay vì vào thẳng màn đối chiếu doanh thu – xuất kho; danh mục bổ sung thẻ Báo lỗi nhập liệu – Labo. v2026112803: Menu gom Kiểm kê, CCDC/TSCĐ, Tồn kho, HSD và điều chuyển vào nhóm Kho; đưa Nguồn dữ liệu MISA về nhóm Mua hàng &amp; đối chiếu; HSD có gợi ý ưu tiên các lô còn hạn gần nhất, chỉ tham khảo và không tự điều chỉnh tồn. v2026112801: Đề nghị thanh toán NCC — giao diện điện thoại mới: đầu trang gọn (một hàng tiêu đề + thanh 3 bước dính, không còn tiêu đề lặp), thanh đầu trang không bị nội dung đè khi cuộn, linh vật nhỏ hơn không chặn thao tác. Nạp dữ liệu: thống kê lên đầu, 1 nút chính Bổ sung từ file Excel, 2 nút phụ, Nạp theo tháng / Nạp lại toàn bộ thu gọn, nạp lại toàn bộ có hộp xác nhận nêu hậu quả và cách khôi phục. Rà lỗi: tổng số lỗi + 3 mức (nghiêm trọng / cảnh báo / thông tin), tab Lỗi NCC / Lỗi chứng từ, lọc cơ sở + loại lỗi, tìm nhanh, tên lỗi ngắn, mỗi lỗi một nút xử lý, sửa ngay tại danh sách và tự cập nhật số lỗi. Không đổi logic Excel, đối chiếu, chống trùng, hoàn tác, dữ liệu. v2026112746: Đối chiếu thanh toán NCC: làm rõ tháng nào ra tháng nấy — màn Nạp dữ liệu có bảng thống kê theo tháng (số phiếu mua, HĐ MISA, tiền) và cảnh báo dòng chưa có Ngày hạch toán; màn Xuất / In đưa bộ chọn tháng lên đầu, tiêu đề tổng tiền và dòng “Phạm vi” ghi rõ đang xem tháng nào hay tất cả các tháng, số NCC / phiếu / HĐ đếm đúng theo phạm vi đang xem. v2026112745: Đối chiếu thanh toán NCC: tách 2 mức theo dõi Zalo — “Đã nhắn Zalo” (xanh dương: đã gửi số liệu đối chiếu cho NCC, chờ phản hồi) và “Đã chốt” (xanh lá: đã đối chiếu thủ công xong, hai bên thống nhất). Thẻ NCC có 2 nút tích nhanh, chip lọc Đã chốt / Đã nhắn chờ chốt / Chưa nhắn Zalo, đầu trang đếm tiến độ; đã chốt thì mặc định đã nhắn; số liệu NCC đổi sau khi tích thì chuyển vàng. v2026112744: Đối chiếu thanh toán NCC: thêm tích xanh “Đã đối chiếu Zalo” cho từng nhà cung cấp — sau khi tự đối chiếu thủ công với NCC qua Zalo, bấm tích ngay trên thẻ NCC (hoặc trong màn chi tiết); thẻ hiện dấu tích xanh cạnh tên, có chip lọc Đã / Chưa đối chiếu Zalo và đếm tiến độ ở đầu trang. Nếu số phiếu mua / HĐ MISA của NCC đổi sau khi tích thì tích chuyển vàng “Cần đối chiếu lại”. v2026112743: Thanh toán NCC: sửa trực tiếp dữ liệu đầu vào ngay trên app — mỗi dòng trong Bảng kê có nút Sửa phiếu mua / Sửa HĐ MISA (ngày, số chứng từ, số HĐ, nhà cung cấp, cơ sở, số tiền, thuế); bấm vào một lỗi ở màn Lỗi & tin Zalo sẽ chuyển tới đúng phiếu sai, cuộn tới dòng, nháy sáng và ghi rõ lý do sai. Dòng đã sửa tay không bị Bổ sung nhanh thêm lại bản gốc. v2026112742: Đề nghị thanh toán NCC: HĐ MISA thừa do NCC xuất lại hóa đơn (sai thông tin) — bấm Giải trình / tích khớp hợp lệ ở từng hóa đơn thừa, ghi giải trình (có nút điền nhanh); hóa đơn đã tích hợp lệ không còn tính là lệch, không bị giữ lại khi chốt, hiện màu xanh và ghi giải trình trong file Excel đối chiếu MISA. v2026112711: 3 biểu mẫu: đầu phiếu thay tên công ty bằng logo MedDental (hình tròn vàng, chim xanh) bên trái, Quốc hiệu – Tiêu ngữ bên phải. v2026112710: 3 biểu mẫu: mục Người ký / phê duyệt — sửa được chức danh và họ tên từng người ký (chọn từ Danh bạ hoặc gõ tay), thêm / xoá người ký; tên in ở ô ký. v2026112709: Biểu mẫu Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: đầu trang gồm tên công ty (CÔNG TY CỔ PHẦN NỤ CƯỜI MỚI VIỆT NAM) bên trái và Quốc hiệu – Tiêu ngữ bên phải. v2026112708: Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: thêm Quốc hiệu – Tiêu ngữ (CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM – Độc lập – Tự do – Hạnh phúc) ở đầu biên bản khi xem trước, in và tải Word. v2026112707: Phiếu tăng ca: nút Lấy từ Giải trình công — tick các ngày của đúng người đó để đưa ngày, giờ vào/ra, nội dung sang phiếu. v2026112706: Phiếu tăng ca / Giải trình công: ô giờ gõ tay kiểu 24h (07:10, 7h10, 0710, 7:10 PM), tự chuẩn hoá và tự tính tổng giờ ngay, không còn kẹt AM/PM như ô giờ của trình duyệt. v2026112705: Phiếu tăng ca: dòng 'Ký & ghi rõ họ tên' cao 96pt để người đề xuất ký tay; Đơn nghỉ phép: dòng Người lập biểu cao hơn. v2026112704: Đơn nghỉ phép / Phiếu tăng ca: cột ký 'Xét duyệt' rộng gần một nửa bề ngang, cao hơn để ký tay thoải mái. v2026112703: Giải trình công / Phiếu tăng ca: thêm nút Dán từ Excel (dán cả bảng hoặc 1 cột: ngày, giờ, nội dung); ô ký cuối cả 3 phiếu giãn dòng rộng hơn để ký tay. v2026112702: Biểu mẫu thêm 3 mục riêng theo file Excel: Giải trình công, Đơn xin nghỉ phép (tự tính số ngày), Phiếu đề xuất tăng ca (tự tính tổng giờ); chọn người từ Danh bạ nhân sự, xuất Word. v2026112226: Trang chủ Smart Dashboard: khối Tổng quan thông minh 4 nhóm (bấm để lọc Trung tâm công việc), Trung tâm công việc có ô tìm kiếm, bỏ số liệu lặp, thêm Hoạt động gần đây lấy từ nhật ký thay đổi. v2026112225: Trang chủ: đổi tiêu đề bảng “Tổng hợp 5 cơ sở” thành “Việc cần xử lý tại từng cơ sở”. v2026112224: Trang chủ: bỏ nhãn đỏ lặp “N cần xử lý ngay” ở thẻ Công việc cần xử lý (đã có trong chú giải); đổi câu chào, câu ghi chú bảng cơ sở và lời nhắc của chú cún từ “quá hạn” thành “cần xử lý ngay” cho khớp tên nhóm. v2026112223: Trang chủ – Cần xử lý: đổi tên các nhóm cho đúng nội dung (Sắp đến hạn → Vật tư sắp hết hạn; Quá hạn / lỗi → Cần xử lý ngay; Cần chú ý → Lỗi và văn bản chờ ký; Đang xử lý → Kỳ kiểm kê đang dở; Theo dõi → Vật tư hạn dùng 1–6 tháng); các dòng Còn ≤ 1 / 3 / 6 tháng thành Vật tư hạn dùng còn ≤ 1 / 3 / 6 tháng; đổi tương ứng ở bảng tổng hợp cơ sở. v2026112222: Cảnh báo nghiệp vụ: đổi tên Đã hết hạn → Vật tư hết hạn, Lỗi báo đang nhắc chưa xử lý → Lỗi nhập liệu/Labo cần xử lý; số liệu chính thành nhãn màu, cơ sở thành chip, mỗi ý một dòng ngắn. v2026112221: Danh sách kiểm kê: bỏ tam giác đỏ lặp ở mọi thẻ, mỗi cơ sở một icon phòng khám với màu nền nhạt riêng, chip Vật tư / CCDC &amp; TSCĐ luôn nằm 1 hàng, ô báo mã chênh lệch gọn. v2026112220: Danh sách kiểm kê: thêm icon cho các chip lọc, chip Vật tư / CCDC &amp; TSCĐ, nhãn Chưa có kỳ và nút Tạo kỳ đầu tiên. v2026112219: Danh sách kiểm kê: đổi sang cùng kiểu thẻ với thẻ kỳ kiểm kê (cùng nhãn trạng thái Hoàn tất / Đang kiểm kê / Có sai lệch, cùng chip Vật tư – CCDC &amp; TSCĐ, thanh tiến độ), bộ lọc dùng chip như màn thư mục. v2026112218: Danh sách kiểm kê (chọn cơ sở): thiết kế lại – 4 ô tổng quan bấm để lọc (Chênh lệch / Đang kiểm / Hoàn tất / Chưa có kỳ), thẻ mỗi cơ sở có ô chữ cái màu riêng, viền và nhãn màu theo trạng thái, số kỳ Vật tư / CCDC &amp; TSCĐ / mã chênh lệch to rõ, thanh tiến độ. v2026112217: màn hình bên trong kỳ kiểm kê: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) giống thẻ ở thư mục, không còn một dòng dài. v2026112216: Sửa tên kỳ kiểm kê: sửa lỗi hộp không hiện khối Cơ sở / Kỳ / Dữ liệu (bị nút × chèn lên đầu hộp), lấy đúng cơ sở của kỳ đang sửa khi nhiều cơ sở trùng tên kỳ, bỏ nút × bị chồng đôi. v2026112215: Sửa tên kỳ kiểm kê: chỉnh theo khối (cơ sở theo thư mục / kỳ tháng-năm / dữ liệu từ ngày-đến ngày), vẫn có Sửa tay tên. v2026112214: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) ở thẻ kỳ và màn hình tạo kỳ mới. v2026112213: tạo kỳ kiểm kê mới: tên tự động Biên bản kiểm kê - Cơ sở - Kỳ MM/YYYY (từ ngày-đến ngày), vẫn sửa được. v2026112212: thiết kế lại thẻ kỳ kiểm kê (gọn hơn, 5 trạng thái, thanh tiến độ mảnh, menu ba chấm: Mở / Đổi tên / Chuyển thư mục / Xóa). v2026112211: Báo lỗi: gỡ chữ phủ lên ô chọn tháng (làm lệch ô), tab Tất cả/Nhập liệu/Labo căn giữa chữ, viền tab rõ hơn. v2026112210: Báo lỗi: giới hạn bề rộng 1080px trên máy tính, 2 nút thêm lỗi thu nhỏ đặt bên phải, nhãn đỏ Quá hạn ở đầu thẻ, ô chọn tháng hiện chữ Chọn kỳ thay vì dấu gạch. v2026112209: sửa lỗi khối Khôi phục bản tạm bị ghim ở đầu trang Cài đặt (xuống cuối trang); gộp Màu sắc và Chủ đề giao diện thành 2 tab, mỗi lưới hiện 6 ô + Xem thêm, Linh vật gập lại, Kiểu hiển thị theo thiết bị đưa xuống dưới Giao diện. v2026112208: sửa lời chào đè lên chuông, số liệu Trang chủ cùng một màu, ô tab đang chọn ở thanh dưới không bị cắt. v2026112207: 5 giao diện Ember đổi bố cục Trang chủ giống ảnh mẫu (chức năng 2 cột thẻ pastel, thẻ số liệu và Cần xử lý tô màu pastel). v2026112206: câu châm ngôn thu gọn trong banner (chữ nhỏ, không đường kẻ, không cần chạm), tự đổi câu mỗi ngày. v2026112205: gộp câu châm ngôn vào banner chào ở Trang chủ (bỏ thẻ ngày riêng). v2026112204: thêm 5 giao diện kiểu Ember (Ember Kem, Sage Xanh Lá, Dawn Hồng Đào, Mist Xanh Sương, Lilac Tím Khói) và thẻ câu châm ngôn mỗi ngày ở Trang chủ. v2026112203: chữ dễ đọc hơn (tab đang chọn, dòng phụ trong banner). v2026112202: mỗi giao diện khác hẳn nhau hơn (kiểu chữ, hoa văn nền, thứ tự các khối, thanh dưới). v2026112201: mỗi giao diện có bố cục riêng, thêm hình động nhẹ. v2026112101: sửa lỗi khởi động (Trang chủ vẽ trước khi module Đối chiếu khai báo → dừng script, mất nút Đối chiếu/Thanh toán). Giao diện điện thoại riêng (Trang chủ: việc cần xử lý, quét QR, lưới chức năng) và nút chuyển Điện thoại / Máy tính trên thanh đầu trang + Cài đặt. Đồng nhất giao diện toàn app theo Trang chủ (v12): chip lọc, thanh tiến độ, bảng, ô nhập, biểu tượng, biểu đồ, nút trong màn quét đổi sang tông đào – nâu espresso. Trang chủ tổng hợp 5 cơ sở: thêm bảng xếp hạng cơ sở (quá hạn, sắp đến hạn, cần chú ý, đang xử lý, trễ lâu nhất, người phụ trách, tự kiểm khớp số), mỗi dòng việc hiện cơ sở / số ngày trễ / người phụ trách, việc quá hạn xếp theo mức trễ, bộ lọc hiện Tất cả cơ sở. Danh bạ nhân sự: chọn người là tự điền biên bản bàn giao, giải trình, ô ký; nhập Excel/CSV theo file mẫu. Giao diện đồng bộ 4 màu. Ký số PDF nâng cấp: ký nhiều người (tuần tự / đồng thời), danh sách nhân sự (nhập tay hoặc tải file mẫu), xem văn bản và kéo chữ ký đến đúng chỗ trước khi ký, thông báo Văn bản cần ký ở Trang chủ, biên bản Excel dùng chung thư viện chữ ký., hiện “đang chờ tại ai” và tiến độ 2 số lẻ, thông báo Trang chủ mở thẳng văn bản cần ký. Mở: Quản trị &amp; tiện ích › Ký số PDF. Sửa lỗi nhập / thêm nhân sự vào Danh bạ (lỗi uid). Ô chọn nhân sự trong biên bản: gõ để tìm theo tên, mã NV, số điện thoại, chức vụ. v14: tinh chỉnh giao diện điện thoại (thanh dưới dán đáy + safe-area, lưới Thao tác nhanh 2 cột (Quét QR là 1 ô), nút Gán dạng viên thuốc, menu bên, chữ phụ đậm hơn).">
-<meta name="app-version" content="2026113008">
+<meta name="app-version" content="2026113009">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script id="bp-v21-th">try{var __t=localStorage.getItem("bp-theme"),__s=localStorage.getItem("kk_skin");if(/^(toon|ivory|slate|aurora|mint|ocean|rose|mono|sunset|forest|lavender|gold|cyber|sky|minimal|folders)$/.test(__t))document.documentElement.setAttribute("data-theme",__t);else if(!/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){localStorage.setItem("bp-theme","minimal");document.documentElement.setAttribute("data-theme","minimal")}}catch(e){}</script>
 <script id="sk-early">try{var __s=localStorage.getItem("kk_skin");if(/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){document.documentElement.setAttribute("data-skin",__s);document.documentElement.removeAttribute("data-theme")}}catch(e){}</script>
@@ -11834,7 +11834,7 @@ function payHomeHtml(){
       +'<button class="btn btn-primary" style="margin-bottom:8px" onclick="document.getElementById(\'payin\').click()">'+icon('upload',17)+'Chọn file Excel</button>'
       +'<button class="btn btn-outline" onclick="A.payTemplate()">'+icon('download',17)+'Tải file Excel mẫu</button></div>';
   }
-  var ms=payMonths();if(PAY.m!=="all"&&!ms.some(function(m){return m[0]===PAY.m;}))PAY.m="all";
+  var ms=payMonths(); /* Keep the explicitly selected period, even if empty. */
   var L=payCompute(),ch=0,nk=0,np=0,nOk=0,giu=0,nZl=0,nZs=0;
   L.forEach(function(g){ch+=g.chot;if(g.chot>0)nk++;if(g.bad)np++;if(g.khop)nOk++;if(payZlOk(g))nZl++;else if(payZsOk(g))nZs++;giu+=g.tong-g.chot+g.extraSum;});
   var tot=ch+giu,pct=tot>0?ch/tot*100:100,pcs=(Math.round(pct*10)/10).toLocaleString('vi-VN');
@@ -18902,8 +18902,8 @@ function I(n,s){return '<svg width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0
 function X(v){return (typeof esc==="function")?esc(v):String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function T(msg){try{toast(msg);}catch(e){}}
 
-/* Payment header: describe the data actually used by the current view.
-   No current-date/file-name inference; no change to filters, formulas or storage. */
+/* Payment header: describe and select the existing PAY.m scope.
+   No current-date/file-name inference; reuse existing filtering and export actions. */
 function periodMonth(d){
   var n=Number(d);
   if(!Number.isInteger(n)||n<10000101||n>99991231)return "";
@@ -18951,13 +18951,50 @@ function periodInfo(mode){
   if(mode==="report"&&PAY.m&&PAY.m!=="all")note+=(note?" ":"")+"Báo cáo tổng hợp mọi tháng, không áp dụng bộ lọc tháng.";
   return {mode:mode,prefix:prefix,label:label,note:note,months:keys,unknown:unknown,count:count,selected:selected,more:more};
 }
+function periodChoices(){
+  var months={},unknown=0;
+  function add(d){var m=periodMonth(d);if(m)months[m]=(months[m]||0)+1;else unknown++;}
+  payAllL().forEach(function(g){
+    g.rows.forEach(function(x){add(x.d);});
+    g.exAll.forEach(function(h){add(h[0]);});
+  });
+  return {months:months,keys:Object.keys(months).sort().reverse(),unknown:unknown};
+}
+function periodPicker(mode){
+  // The spending report is intentionally all-month; never pretend this filter applies there.
+  if(mode==="report")return "";
+  var c=periodChoices(),value=String(PAY.m||"all"),active=value!=="all"&&/^\d{6}$/.test(value)&&periodMonth(Number(value)*100+1),stale=active&&!c.months[value];
+  var options='<option value="all"'+(value==="all"?' selected':'')+'>Tất cả các tháng</option>';
+  if(stale)options+='<option value="'+value+'" selected>Tháng '+X(payMLab(value))+' (chưa có dữ liệu)</option>';
+  var year="";
+  c.keys.forEach(function(m){
+    var y=m.slice(0,4);
+    if(y!==year){if(year)options+='</optgroup>';year=y;options+='<optgroup label="Năm '+y+'">';}
+    options+='<option value="'+m+'"'+(value===m?' selected':'')+'>Tháng '+X(payMLab(m))+'</option>';
+  });
+  if(year)options+='</optgroup>';
+  var hints=[];
+  if(mode==="loaded")hints.push('Kỳ chọn áp dụng cho Rà lỗi và Xuất/In; danh sách dữ liệu đã nạp vẫn hiển thị đầy đủ.');
+  if(stale)hints.push('Kỳ này chưa có dữ liệu. Chọn kỳ khác hoặc Tất cả các tháng để xem lại.');
+  if(active&&c.unknown)hints.push(c.unknown+' dòng chưa xác định kỳ chỉ hiện khi chọn Tất cả các tháng.');
+  if(!c.keys.length&&!active)hints.push(c.unknown?'Cần bổ sung ngày chứng từ để chọn tháng.':'Nạp dữ liệu để có danh sách tháng.');
+  var hint=hints.join(' '),disabled=!c.keys.length&&!active;
+  return '<div class="md-pay-period-picker"><label for="pay-period-select">Chọn kỳ</label><select id="pay-period-select" class="inp"'+(disabled?' disabled':'')+(hint?' aria-describedby="pay-period-help"':'')+' onchange="A.payHeaderMonth(this.value)">'+options+'</select></div>'
+    +(hint?'<div id="pay-period-help" class="md-pay-period-help">'+X(hint)+'</div>':'');
+}
+A.payHeaderMonth=function(m){
+  m=String(m||"all");
+  if(m!=="all"&&(!/^\d{6}$/.test(m)||!periodMonth(Number(m)*100+1)))return;
+  A.payMonth(m);
+  requestAnimationFrame(function(){var el=document.getElementById('pay-period-select');if(el){try{el.focus({preventScroll:true});}catch(e){el.focus();}}});
+};
 function periodHeader(mode){
   var p=periodInfo(mode),basis=mode==="loaded"?"Theo Ngày hạch toán của từng dòng mua hàng và HĐ MISA.":"Theo kỳ đối chiếu đang hiển thị: ưu tiên ngày HĐ MISA đã khớp; nếu chưa có thì lấy ngày phiếu mua.";
-  return '<div id="pay-period-header" class="md-pay-period" role="status" aria-live="polite" data-mode="'+p.mode+'" data-months="'+p.months.join(',')+'" data-unknown="'+p.unknown+'" data-selected="'+p.selected+'">'
-    +'<div class="md-pay-period-main" title="'+X(basis)+'">'+I("cal",17)+'<span><span class="md-pay-period-label">'+X(p.prefix)+': </span><strong>'+X(p.label)+'</strong></span></div>'
-    +(p.note?'<div class="md-pay-period-note'+(p.unknown?' warn':'')+'">'+X(p.note)+'</div>':'')
+  return '<div id="pay-period-header" class="md-pay-period" data-mode="'+p.mode+'" data-months="'+p.months.join(',')+'" data-unknown="'+p.unknown+'" data-selected="'+p.selected+'">'
+    +'<div class="md-pay-period-status" role="status" aria-live="polite"><div class="md-pay-period-main" title="'+X(basis)+'">'+I("cal",17)+'<span><span class="md-pay-period-label">'+X(p.prefix)+': </span><strong>'+X(p.label)+'</strong></span></div>'
+    +(p.note?'<div class="md-pay-period-note'+(p.unknown?' warn':'')+'">'+X(p.note)+'</div>':'')+'</div>'
     +(p.more?'<details class="md-pay-period-more"><summary>Xem đủ '+p.months.length+' tháng</summary><div>'+X(p.more)+'</div></details>':'')
-    +'</div>';
+    +periodPicker(mode)+'</div>';
 }
 
 
@@ -20827,7 +20864,7 @@ if(MQ.addEventListener)MQ.addEventListener('change',sched);
 
 </script>
 
-<!-- MedDental UI system · 2026113008 · presentation only; no persisted data changes -->
+<!-- MedDental UI system · 2026113009 · presentation only; no persisted data changes -->
 <style id="md-ui-css">
 /* Legacy skins use !important. A named component layer gives these aliases a
    deterministic priority without deleting print rules or user-selectable skins. */
@@ -20990,6 +21027,11 @@ body[data-md-ui] #app .md-pay-period-note.warn{color:var(--amber);font-weight:60
 body[data-md-ui] #app .md-pay-period-more{margin-top:4px;color:var(--md-muted);font-size:12px}
 body[data-md-ui] #app .md-pay-period-more>summary{cursor:pointer;color:var(--md-primary);font-weight:700;min-height:28px;padding:3px 0}
 body[data-md-ui] #app .md-pay-period-more>div{padding:4px 0}
+body[data-md-ui] #app .md-pay-period-picker{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:10px;width:100%;max-width:352px;margin-top:8px}
+body[data-md-ui] #app .md-pay-period-picker>label{margin:0;font-size:13px;line-height:1.4;color:var(--md-text);font-weight:700;white-space:nowrap}
+body[data-md-ui] #app #pay-period-select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:44px!important;height:44px!important;margin:0!important;font-size:16px!important;font-weight:600!important;line-height:1.4!important;background-color:var(--md-surface)!important;color:var(--md-primary)!important;border-color:var(--md-edge)!important;text-overflow:ellipsis}
+body[data-md-ui] #app #pay-period-select:disabled{color:var(--md-muted)!important;opacity:.7;cursor:not-allowed}
+body[data-md-ui] #app .md-pay-period-help{max-width:620px;margin-top:5px;font-size:12px;line-height:1.45;color:var(--md-muted);font-weight:400}
 @media(max-width:480px){
   body[data-md-ui] #app .topbar .md-pay-head{gap:6px 10px!important}
   body[data-md-ui] #app .md-pay-head>.pz-rep{width:44px!important;height:44px!important;min-width:44px!important;padding:0!important}
@@ -21075,7 +21117,7 @@ body[data-md-ui][data-md-work="true"] #kk-pet{display:none!important}
 (function(){
 'use strict';
 var body=document.body,app=document.getElementById('app');if(!body||!app)return;
-body.setAttribute('data-md-ui','2026113008');app.classList.add('md-app');
+body.setAttribute('data-md-ui','2026113009');app.classList.add('md-app');
 var frame=0,observer,previousDialog=null,focusReturns=new WeakMap();
 function attr(el,k,v){if(el.getAttribute(k)!==v)el.setAttribute(k,v);}
 function add(el,c){if(!el.classList.contains(c))el.classList.add(c);}
@@ -21175,7 +21217,7 @@ document.addEventListener('keydown',function(e){
     if(list.length){var first=list[0],last=list[list.length-1];if(e.shiftKey&&t===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&t===last){e.preventDefault();first.focus();}}
   }
 });
-window.MD_UI={version:'2026113008',sync:sync};
+window.MD_UI={version:'2026113009',sync:sync};
 })();
 </script>
 
