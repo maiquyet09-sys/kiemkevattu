@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="app-notes" content="v2026113005: Báo lỗi nhập liệu – Labo (máy tính, từ 900px): 5 thẻ KPI bấm để lọc (Nghi vấn MISA tách riêng, không tính vào tổng lỗi), bảng có tiêu đề cố định, sắp xếp cột, tìm kiếm, lọc 2 tầng, phân trang, chọn nhiều + thao tác hàng loạt, ẩn/hiện cột, bấm dòng mở ngăn chi tiết bên phải. Điện thoại, dữ liệu và logic cũ không đổi. v2026113004: Đề nghị thanh toán NCC (máy tính, từ 900px): thống kê 3 nhóm + tiến độ, thanh lọc (cơ sở / đối chiếu / rủi ro / Zalo / số tiền), bảng NCC có tiêu đề cố định, sắp xếp cột, phân trang, chọn nhiều NCC + thanh thao tác hàng loạt (Zalo, chốt, in, Excel), 3 nhóm thu gọn được, bấm dòng mở ngăn chi tiết bên phải; khối xuất / in theo nhóm gọn thành mục mở rộng. Điện thoại không đổi; không đổi logic đối chiếu, chốt Zalo, xuất Excel, dữ liệu. v2026113003: Thanh toán NCC (máy tính): danh sách NCC chuyển từ 2 cột ô vuông sang từng hàng ngang (Tên NCC | Tình trạng | Đã nhắn Zalo / Đã chốt | Số tiền). Điện thoại không đổi. v2026113002: Thanh toán NCC (máy tính): thẻ NCC to và rõ hơn — chữ tên / số tiền lớn hơn, nhãn tình trạng đậm hơn, nút Đã nhắn Zalo / Đã chốt xuống dòng riêng có viền rõ, tiêu đề 3 nhóm có đường kẻ. Điện thoại không đổi. v2026113001: Đề nghị thanh toán NCC — màn Xuất / In tách 3 nhóm: Cần xử lý · Đã chốt và xác nhận với NCC · Khớp công nợ chưa xác nhận NCC. Chọn nhóm rồi In phiếu + bảng kê / DS thanh toán / Phiếu hàng loạt / Đối chiếu MISA chỉ gồm NCC của nhóm đó; thêm nút xuất cả 3 nhóm trong 1 file Excel (mỗi nhóm 1 sheet); danh sách NCC cũng chia 3 mục cùng tên. Không đổi logic đối chiếu, chốt Zalo, dữ liệu. v2026112902: Thanh dưới nút Đối chiếu mở thẻ danh mục Giá vốn và mua hàng thay vì vào thẳng màn đối chiếu doanh thu – xuất kho; danh mục bổ sung thẻ Báo lỗi nhập liệu – Labo. v2026112803: Menu gom Kiểm kê, CCDC/TSCĐ, Tồn kho, HSD và điều chuyển vào nhóm Kho; đưa Nguồn dữ liệu MISA về nhóm Mua hàng &amp; đối chiếu; HSD có gợi ý ưu tiên các lô còn hạn gần nhất, chỉ tham khảo và không tự điều chỉnh tồn. v2026112801: Đề nghị thanh toán NCC — giao diện điện thoại mới: đầu trang gọn (một hàng tiêu đề + thanh 3 bước dính, không còn tiêu đề lặp), thanh đầu trang không bị nội dung đè khi cuộn, linh vật nhỏ hơn không chặn thao tác. Nạp dữ liệu: thống kê lên đầu, 1 nút chính Bổ sung từ file Excel, 2 nút phụ, Nạp theo tháng / Nạp lại toàn bộ thu gọn, nạp lại toàn bộ có hộp xác nhận nêu hậu quả và cách khôi phục. Rà lỗi: tổng số lỗi + 3 mức (nghiêm trọng / cảnh báo / thông tin), tab Lỗi NCC / Lỗi chứng từ, lọc cơ sở + loại lỗi, tìm nhanh, tên lỗi ngắn, mỗi lỗi một nút xử lý, sửa ngay tại danh sách và tự cập nhật số lỗi. Không đổi logic Excel, đối chiếu, chống trùng, hoàn tác, dữ liệu. v2026112746: Đối chiếu thanh toán NCC: làm rõ tháng nào ra tháng nấy — màn Nạp dữ liệu có bảng thống kê theo tháng (số phiếu mua, HĐ MISA, tiền) và cảnh báo dòng chưa có Ngày hạch toán; màn Xuất / In đưa bộ chọn tháng lên đầu, tiêu đề tổng tiền và dòng “Phạm vi” ghi rõ đang xem tháng nào hay tất cả các tháng, số NCC / phiếu / HĐ đếm đúng theo phạm vi đang xem. v2026112745: Đối chiếu thanh toán NCC: tách 2 mức theo dõi Zalo — “Đã nhắn Zalo” (xanh dương: đã gửi số liệu đối chiếu cho NCC, chờ phản hồi) và “Đã chốt” (xanh lá: đã đối chiếu thủ công xong, hai bên thống nhất). Thẻ NCC có 2 nút tích nhanh, chip lọc Đã chốt / Đã nhắn chờ chốt / Chưa nhắn Zalo, đầu trang đếm tiến độ; đã chốt thì mặc định đã nhắn; số liệu NCC đổi sau khi tích thì chuyển vàng. v2026112744: Đối chiếu thanh toán NCC: thêm tích xanh “Đã đối chiếu Zalo” cho từng nhà cung cấp — sau khi tự đối chiếu thủ công với NCC qua Zalo, bấm tích ngay trên thẻ NCC (hoặc trong màn chi tiết); thẻ hiện dấu tích xanh cạnh tên, có chip lọc Đã / Chưa đối chiếu Zalo và đếm tiến độ ở đầu trang. Nếu số phiếu mua / HĐ MISA của NCC đổi sau khi tích thì tích chuyển vàng “Cần đối chiếu lại”. v2026112743: Thanh toán NCC: sửa trực tiếp dữ liệu đầu vào ngay trên app — mỗi dòng trong Bảng kê có nút Sửa phiếu mua / Sửa HĐ MISA (ngày, số chứng từ, số HĐ, nhà cung cấp, cơ sở, số tiền, thuế); bấm vào một lỗi ở màn Lỗi & tin Zalo sẽ chuyển tới đúng phiếu sai, cuộn tới dòng, nháy sáng và ghi rõ lý do sai. Dòng đã sửa tay không bị Bổ sung nhanh thêm lại bản gốc. v2026112742: Đề nghị thanh toán NCC: HĐ MISA thừa do NCC xuất lại hóa đơn (sai thông tin) — bấm Giải trình / tích khớp hợp lệ ở từng hóa đơn thừa, ghi giải trình (có nút điền nhanh); hóa đơn đã tích hợp lệ không còn tính là lệch, không bị giữ lại khi chốt, hiện màu xanh và ghi giải trình trong file Excel đối chiếu MISA. v2026112711: 3 biểu mẫu: đầu phiếu thay tên công ty bằng logo MedDental (hình tròn vàng, chim xanh) bên trái, Quốc hiệu – Tiêu ngữ bên phải. v2026112710: 3 biểu mẫu: mục Người ký / phê duyệt — sửa được chức danh và họ tên từng người ký (chọn từ Danh bạ hoặc gõ tay), thêm / xoá người ký; tên in ở ô ký. v2026112709: Biểu mẫu Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: đầu trang gồm tên công ty (CÔNG TY CỔ PHẦN NỤ CƯỜI MỚI VIỆT NAM) bên trái và Quốc hiệu – Tiêu ngữ bên phải. v2026112708: Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: thêm Quốc hiệu – Tiêu ngữ (CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM – Độc lập – Tự do – Hạnh phúc) ở đầu biên bản khi xem trước, in và tải Word. v2026112707: Phiếu tăng ca: nút Lấy từ Giải trình công — tick các ngày của đúng người đó để đưa ngày, giờ vào/ra, nội dung sang phiếu. v2026112706: Phiếu tăng ca / Giải trình công: ô giờ gõ tay kiểu 24h (07:10, 7h10, 0710, 7:10 PM), tự chuẩn hoá và tự tính tổng giờ ngay, không còn kẹt AM/PM như ô giờ của trình duyệt. v2026112705: Phiếu tăng ca: dòng 'Ký & ghi rõ họ tên' cao 96pt để người đề xuất ký tay; Đơn nghỉ phép: dòng Người lập biểu cao hơn. v2026112704: Đơn nghỉ phép / Phiếu tăng ca: cột ký 'Xét duyệt' rộng gần một nửa bề ngang, cao hơn để ký tay thoải mái. v2026112703: Giải trình công / Phiếu tăng ca: thêm nút Dán từ Excel (dán cả bảng hoặc 1 cột: ngày, giờ, nội dung); ô ký cuối cả 3 phiếu giãn dòng rộng hơn để ký tay. v2026112702: Biểu mẫu thêm 3 mục riêng theo file Excel: Giải trình công, Đơn xin nghỉ phép (tự tính số ngày), Phiếu đề xuất tăng ca (tự tính tổng giờ); chọn người từ Danh bạ nhân sự, xuất Word. v2026112226: Trang chủ Smart Dashboard: khối Tổng quan thông minh 4 nhóm (bấm để lọc Trung tâm công việc), Trung tâm công việc có ô tìm kiếm, bỏ số liệu lặp, thêm Hoạt động gần đây lấy từ nhật ký thay đổi. v2026112225: Trang chủ: đổi tiêu đề bảng “Tổng hợp 5 cơ sở” thành “Việc cần xử lý tại từng cơ sở”. v2026112224: Trang chủ: bỏ nhãn đỏ lặp “N cần xử lý ngay” ở thẻ Công việc cần xử lý (đã có trong chú giải); đổi câu chào, câu ghi chú bảng cơ sở và lời nhắc của chú cún từ “quá hạn” thành “cần xử lý ngay” cho khớp tên nhóm. v2026112223: Trang chủ – Cần xử lý: đổi tên các nhóm cho đúng nội dung (Sắp đến hạn → Vật tư sắp hết hạn; Quá hạn / lỗi → Cần xử lý ngay; Cần chú ý → Lỗi và văn bản chờ ký; Đang xử lý → Kỳ kiểm kê đang dở; Theo dõi → Vật tư hạn dùng 1–6 tháng); các dòng Còn ≤ 1 / 3 / 6 tháng thành Vật tư hạn dùng còn ≤ 1 / 3 / 6 tháng; đổi tương ứng ở bảng tổng hợp cơ sở. v2026112222: Cảnh báo nghiệp vụ: đổi tên Đã hết hạn → Vật tư hết hạn, Lỗi báo đang nhắc chưa xử lý → Lỗi nhập liệu/Labo cần xử lý; số liệu chính thành nhãn màu, cơ sở thành chip, mỗi ý một dòng ngắn. v2026112221: Danh sách kiểm kê: bỏ tam giác đỏ lặp ở mọi thẻ, mỗi cơ sở một icon phòng khám với màu nền nhạt riêng, chip Vật tư / CCDC &amp; TSCĐ luôn nằm 1 hàng, ô báo mã chênh lệch gọn. v2026112220: Danh sách kiểm kê: thêm icon cho các chip lọc, chip Vật tư / CCDC &amp; TSCĐ, nhãn Chưa có kỳ và nút Tạo kỳ đầu tiên. v2026112219: Danh sách kiểm kê: đổi sang cùng kiểu thẻ với thẻ kỳ kiểm kê (cùng nhãn trạng thái Hoàn tất / Đang kiểm kê / Có sai lệch, cùng chip Vật tư – CCDC &amp; TSCĐ, thanh tiến độ), bộ lọc dùng chip như màn thư mục. v2026112218: Danh sách kiểm kê (chọn cơ sở): thiết kế lại – 4 ô tổng quan bấm để lọc (Chênh lệch / Đang kiểm / Hoàn tất / Chưa có kỳ), thẻ mỗi cơ sở có ô chữ cái màu riêng, viền và nhãn màu theo trạng thái, số kỳ Vật tư / CCDC &amp; TSCĐ / mã chênh lệch to rõ, thanh tiến độ. v2026112217: màn hình bên trong kỳ kiểm kê: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) giống thẻ ở thư mục, không còn một dòng dài. v2026112216: Sửa tên kỳ kiểm kê: sửa lỗi hộp không hiện khối Cơ sở / Kỳ / Dữ liệu (bị nút × chèn lên đầu hộp), lấy đúng cơ sở của kỳ đang sửa khi nhiều cơ sở trùng tên kỳ, bỏ nút × bị chồng đôi. v2026112215: Sửa tên kỳ kiểm kê: chỉnh theo khối (cơ sở theo thư mục / kỳ tháng-năm / dữ liệu từ ngày-đến ngày), vẫn có Sửa tay tên. v2026112214: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) ở thẻ kỳ và màn hình tạo kỳ mới. v2026112213: tạo kỳ kiểm kê mới: tên tự động Biên bản kiểm kê - Cơ sở - Kỳ MM/YYYY (từ ngày-đến ngày), vẫn sửa được. v2026112212: thiết kế lại thẻ kỳ kiểm kê (gọn hơn, 5 trạng thái, thanh tiến độ mảnh, menu ba chấm: Mở / Đổi tên / Chuyển thư mục / Xóa). v2026112211: Báo lỗi: gỡ chữ phủ lên ô chọn tháng (làm lệch ô), tab Tất cả/Nhập liệu/Labo căn giữa chữ, viền tab rõ hơn. v2026112210: Báo lỗi: giới hạn bề rộng 1080px trên máy tính, 2 nút thêm lỗi thu nhỏ đặt bên phải, nhãn đỏ Quá hạn ở đầu thẻ, ô chọn tháng hiện chữ Chọn kỳ thay vì dấu gạch. v2026112209: sửa lỗi khối Khôi phục bản tạm bị ghim ở đầu trang Cài đặt (xuống cuối trang); gộp Màu sắc và Chủ đề giao diện thành 2 tab, mỗi lưới hiện 6 ô + Xem thêm, Linh vật gập lại, Kiểu hiển thị theo thiết bị đưa xuống dưới Giao diện. v2026112208: sửa lời chào đè lên chuông, số liệu Trang chủ cùng một màu, ô tab đang chọn ở thanh dưới không bị cắt. v2026112207: 5 giao diện Ember đổi bố cục Trang chủ giống ảnh mẫu (chức năng 2 cột thẻ pastel, thẻ số liệu và Cần xử lý tô màu pastel). v2026112206: câu châm ngôn thu gọn trong banner (chữ nhỏ, không đường kẻ, không cần chạm), tự đổi câu mỗi ngày. v2026112205: gộp câu châm ngôn vào banner chào ở Trang chủ (bỏ thẻ ngày riêng). v2026112204: thêm 5 giao diện kiểu Ember (Ember Kem, Sage Xanh Lá, Dawn Hồng Đào, Mist Xanh Sương, Lilac Tím Khói) và thẻ câu châm ngôn mỗi ngày ở Trang chủ. v2026112203: chữ dễ đọc hơn (tab đang chọn, dòng phụ trong banner). v2026112202: mỗi giao diện khác hẳn nhau hơn (kiểu chữ, hoa văn nền, thứ tự các khối, thanh dưới). v2026112201: mỗi giao diện có bố cục riêng, thêm hình động nhẹ. v2026112101: sửa lỗi khởi động (Trang chủ vẽ trước khi module Đối chiếu khai báo → dừng script, mất nút Đối chiếu/Thanh toán). Giao diện điện thoại riêng (Trang chủ: việc cần xử lý, quét QR, lưới chức năng) và nút chuyển Điện thoại / Máy tính trên thanh đầu trang + Cài đặt. Đồng nhất giao diện toàn app theo Trang chủ (v12): chip lọc, thanh tiến độ, bảng, ô nhập, biểu tượng, biểu đồ, nút trong màn quét đổi sang tông đào – nâu espresso. Trang chủ tổng hợp 5 cơ sở: thêm bảng xếp hạng cơ sở (quá hạn, sắp đến hạn, cần chú ý, đang xử lý, trễ lâu nhất, người phụ trách, tự kiểm khớp số), mỗi dòng việc hiện cơ sở / số ngày trễ / người phụ trách, việc quá hạn xếp theo mức trễ, bộ lọc hiện Tất cả cơ sở. Danh bạ nhân sự: chọn người là tự điền biên bản bàn giao, giải trình, ô ký; nhập Excel/CSV theo file mẫu. Giao diện đồng bộ 4 màu. Ký số PDF nâng cấp: ký nhiều người (tuần tự / đồng thời), danh sách nhân sự (nhập tay hoặc tải file mẫu), xem văn bản và kéo chữ ký đến đúng chỗ trước khi ký, thông báo Văn bản cần ký ở Trang chủ, biên bản Excel dùng chung thư viện chữ ký., hiện “đang chờ tại ai” và tiến độ 2 số lẻ, thông báo Trang chủ mở thẳng văn bản cần ký. Mở: Quản trị &amp; tiện ích › Ký số PDF. Sửa lỗi nhập / thêm nhân sự vào Danh bạ (lỗi uid). Ô chọn nhân sự trong biên bản: gõ để tìm theo tên, mã NV, số điện thoại, chức vụ. v14: tinh chỉnh giao diện điện thoại (thanh dưới dán đáy + safe-area, lưới Thao tác nhanh 2 cột (Quét QR là 1 ô), nút Gán dạng viên thuốc, menu bên, chữ phụ đậm hơn).">
-<meta name="app-version" content="2026113009">
+<meta name="app-version" content="2026113010">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script id="bp-v21-th">try{var __t=localStorage.getItem("bp-theme"),__s=localStorage.getItem("kk_skin");if(/^(toon|ivory|slate|aurora|mint|ocean|rose|mono|sunset|forest|lavender|gold|cyber|sky|minimal|folders)$/.test(__t))document.documentElement.setAttribute("data-theme",__t);else if(!/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){localStorage.setItem("bp-theme","minimal");document.documentElement.setAttribute("data-theme","minimal")}}catch(e){}</script>
 <script id="sk-early">try{var __s=localStorage.getItem("kk_skin");if(/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){document.documentElement.setAttribute("data-skin",__s);document.documentElement.removeAttribute("data-theme")}}catch(e){}</script>
@@ -17421,9 +17421,9 @@ function phone(){try{return mm('(pointer:coarse)').matches&&Math.min(screen.widt
 function btn(){var u=document.getElementById('guser'),b=document.getElementById('vmsw');if(!u)return;
  if(!b){b=document.createElement('button');b.id='vmsw';b.type='button';b.onclick=function(){set(mob?'desktop':'mobile');};u.parentNode.insertBefore(b,u);}
  var t=mob?'Chuyển sang giao diện máy tính':'Chuyển sang giao diện điện thoại';b.innerHTML=mob?IM:IP;b.title=t;b.setAttribute('aria-label',t);}
-function apply(){var m=mode(),ph=phone(),cw=document.documentElement.clientWidth,vp=document.querySelector('meta[name=viewport]'),c=(ph&&m==='desktop')?'width=1100':VP,ns=!ph&&m==='mobile'&&cw>=900;
+function apply(){var m=mode(),ph=phone(),pd=!!(window.PDS&&PDS.isPhoneDetail()),cw=document.documentElement.clientWidth,vp=document.querySelector('meta[name=viewport]'),c=(ph&&m==='desktop'&&!pd)?'width=1100':VP,ns=!ph&&m==='mobile'&&cw>=900;
  if(vp&&vp.getAttribute('content')!==c)vp.setAttribute('content',c);
- mob=ph?m!=='desktop':(m==='mobile'||(m==='auto'&&cw<900));
+ mob=ph?(pd||m!=='desktop'):(m==='mobile'||(m==='auto'&&cw<900));
  if(ns!==sim){sim=ns;sheets(sim);}
  document.documentElement.classList.toggle('sim-mob',sim);document.body.classList.toggle('mob',mob);document.body.classList.toggle('dsk',!mob);btn();}
 function set(v){var was=mob+''+sim;try{localStorage.setItem(K,v);}catch(e){}apply();try{render();}catch(e){}
@@ -17434,7 +17434,7 @@ window.renderSettings=function(){prevS.apply(this,arguments);var w=document.quer
  w.insertAdjacentHTML('afterbegin','<div class="card" style="margin-bottom:12px"><div style="font-weight:700;margin-bottom:2px">Kiểu hiển thị theo thiết bị</div><div style="font-size:12px;color:var(--mut);margin-bottom:12px">Chọn bố cục điện thoại hoặc máy tính, đổi qua lại bất cứ lúc nào. Lựa chọn được nhớ trên thiết bị này.</div><div class="bk-sw">'+o('auto','Tự động','Theo kích thước màn hình')+o('mobile','Điện thoại','Bố cục gọn, nút lớn, thanh điều hướng phía dưới')+o('desktop','Máy tính','Bố cục rộng, thanh menu bên trái')+'</div></div>');};
 var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var was=mob+''+sim;apply();if(was!==mob+''+sim){try{render();}catch(e){}}},250);});
 apply();setTimeout(function(){if(sim)sheets(true);},900);
-return {set:set,mode:mode};
+return {set:set,mode:mode,refresh:apply};
 })();
 </script>
 <style id="sk-css">
@@ -19218,7 +19218,7 @@ var _render=function(){
   var rep=PAY.v==="rep"&&has&&!PAY.sel,det=!!PAY.sel;
   var back=det?"A.paySel('')":rep?"A.payView('')":"A.go('dchub')";
   var body=rep?payRepHtml():det?payDetailHtml(PAY.sel):step===1?(has?loadScreen():payHomeHtml()):step===2?errScreen():payHomeHtml();
-  var title=det?"Chi tiết nhà cung cấp":rep?"Báo cáo chi tiêu":"Đề nghị thanh toán";
+  var title=det?(window.PDS?PDS.title(PAY.sel):"Chi tiết thanh toán"):rep?"Báo cáo chi tiêu":"Đề nghị thanh toán";
   var d=[has,has&&nErr===0,false],lb=["Nạp dữ liệu","Rà lỗi","Xuất / In"];
   var steps=(det||rep)?'':'<nav class="pz-steps" aria-label="Các bước">'+lb.map(function(t,i){
     var on=step===i+1,dis=!has&&i>0,dn=d[i]&&!on;
@@ -20612,7 +20612,7 @@ function row(x){
   return '<tr class="pdt-r'+(sel?' on':'')+'" data-k="'+k+'" onclick="A.pdtOpen(\''+k+'\')"><td class="c" onclick="event.stopPropagation()"><input type="checkbox" aria-label="Chọn '+E(g.short)+'"'+(sel?' checked':'')+' onchange="A.pdtChk(\''+k+'\',this.checked)"></td>'
     +'<td><div class="pdt-n">'+E(g.short)+'</div><div class="pdt-f" title="'+E(g.full)+'">'+E(g.full)+'</div></td>'
     +'<td>'+tag(r[0]+((!g.khop&&g.bad)?" · "+g.bad:""),r[1])+'</td><td>'+tag(rk[0],rk[1])+'</td><td>'+(g.stk?tag("Đủ thông tin","g"):tag("Thiếu STK","r"))+'</td>'
-    +'<td class="m"><b>'+vnd(g.tong)+'</b>'+((held>0&&!g.khop)?'<em>Giữ lại '+vnd(held)+'</em>':'')+'</td><td class="m">'+(g.khop?g.rows.length:g.nOk+'/'+g.rows.length)+'</td>'
+    +'<td class="m"><b>'+vnd(g.tong)+'</b>'+((held>0&&!g.khop)?'<em>Cần đối chiếu '+vnd(held)+'</em>':'')+'</td><td class="m">'+(g.khop?g.rows.length:g.nOk+'/'+g.rows.length)+'</td>'
     +'<td>'+(z===2?tag("Đã chốt","g"):(z===1?tag("Đã nhắn, chờ chốt","s"):tag("Chưa nhắn","n")))+'</td><td class="a" onclick="event.stopPropagation()">'+act(g,z)+'</td></tr>';
 }
 function th(k,t,cls){var on=D.s===k;return '<th class="'+(cls||'')+'" aria-sort="'+(on?(D.d>0?"ascending":"descending"):"none")+'"><button type="button" onclick="A.pdtSort(\''+k+'\')">'+t+'<span aria-hidden="true">'+(on?(D.d>0?"▲":"▼"):"↕")+'</span></button></th>';}
@@ -20710,18 +20710,7 @@ function hist(g){
 function drawer(){
   var old=document.getElementById("pdt-dr-w");if(old)old.remove();
   var g=find(D.dr),root=document.querySelector(".pz-root");if(!g||!root){D.dr="";return;}
-  var z=payZlLv(g),held=g.tong-g.chot+g.extraSum,r=RL[rec(g)],k=g.key;
-  var diff=g.rows.filter(function(x){return x.st!=="ok";}).map(function(x){return '<div class="pdt-li"><b>'+E(x.r[2]||x.r[1]||"—")+'</b> · '+vnd(x.tong)+'<small>'+E(payRowWhy(x)||"Lệch")+'</small></div>';}).join("")
-    +g.extra.map(function(h){return '<div class="pdt-li"><b>'+E(h[2]||h[7])+'</b> · '+vnd(h[6])+'<small>HĐ MISA thừa, không có phiếu mua tương ứng</small></div>';}).join("");
-  var w=document.createElement("div");w.id="pdt-dr-w";
-  w.innerHTML='<div class="pdt-dr-bg" onclick="A.pdtClose()"></div><aside class="pdt-dr" role="dialog" aria-modal="true" aria-label="Chi tiết nhà cung cấp"><div class="pdt-dh"><div class="sp"><h2>'+E(g.short)+'</h2><p>'+E(g.full)+'</p>'+tag(r[0],r[1])+' '+(z===2?tag("Đã chốt","g"):(z===1?tag("Đã nhắn, chờ chốt","s"):tag("Chưa nhắn","n")))+'</div><button type="button" class="pdt-btn" onclick="A.paySel(\''+k+'\')" title="Mở chi tiết toàn trang">Toàn trang</button><button type="button" class="x" id="pdt-dx" aria-label="Đóng" onclick="A.pdtClose()">× Đóng</button></div>'
-    +'<div class="pdt-db"><div class="pdt-ds"><div><span>Tổng đề nghị</span><b>'+vnd(g.tong)+'</b></div><div><span>Chốt được</span><b>'+vnd(g.chot)+'</b></div><div><span>Giữ lại do lệch</span><b>'+vnd(held)+'</b></div><div><span>Phiếu / HĐ khớp</span><b>'+g.nOk+' / '+g.rows.length+'</b></div></div>'
-    +'<section class="pdt-sec"><h3>Thông tin ngân hàng</h3><div class="pdt-kv"><span>Người thụ hưởng</span><b>'+E(g.full)+'</b></div><div class="pdt-kv"><span>Số tài khoản</span><b>'+(g.stk?E(g.stk):'<i style="color:var(--red)">Chưa có</i>')+'</b></div><div class="pdt-kv"><span>Ngân hàng</span><b>'+E(g.bank||"—")+'</b></div><div class="pdt-kv"><span>Chi nhánh</span><b>'+E(g.cn||"—")+'</b></div><button type="button" class="pdt-x" style="margin-top:8px" onclick="A.payFixNcc(\''+k+'\')">✎ '+(g.stk?"Sửa thông tin NCC":"Bổ sung STK / thông tin NCC")+'</button></section>'
-    +'<section class="pdt-sec"><h3>Khoản chênh lệch</h3>'+(diff||'<div style="color:var(--green);font-weight:700">Không có chênh lệch — khớp toàn bộ.</div>')+'</section>'
-    +'<section class="pdt-sec"><h3>Lịch sử thao tác</h3>'+hist(g)+'</section>'+payDetailHtml(k)+'</div>'
-    +'<div class="pdt-df"><button type="button" class="pdt-btn'+(z===2?' on':' p')+'" onclick="A.payZlTog(\''+k+'\',\''+(z===0?'zs':'zl')+'\')">'+(z===0?"Nhắn Zalo":(z===1?"Chốt đối chiếu":"Đã chốt"))+'</button><button type="button" class="pdt-btn" onclick="A.payPrintOne(\''+k+'\')">In phiếu + bảng kê</button><button type="button" class="pdt-btn" onclick="A.payXlsxOne(\''+k+'\')">Xuất Excel</button></div></aside>';
-  document.body.appendChild(w);
-  if(!D.foc){D.foc=true;var x=document.getElementById("pdt-dx");if(x)x.focus();}
+  if(window.PDS)PDS.drawer(g);
 }
 function closeMenu(){var m=document.getElementById("pdt-menu");if(m)m.remove();}
 Object.assign(A,{
@@ -20864,7 +20853,224 @@ if(MQ.addEventListener)MQ.addEventListener('change',sched);
 
 </script>
 
-<!-- MedDental UI system · 2026113009 · presentation only; no persisted data changes -->
+<!-- Supplier-detail workbench: presentation only; calculation/export routines are unchanged. -->
+<style id="pds-css">
+@layer md-pay-detail,md-ui;
+@layer md-pay-detail{
+@media screen{
+body[data-pds-detail="true"] #app>.wrap{max-width:1440px!important;padding-bottom:24px!important}
+body[data-pds-detail="true"] #bnav{display:none!important}
+body[data-pds-detail="true"] #app{padding-bottom:0!important}
+.pds-root,.pds-quick,.pds-modal{color:var(--ink);font-family:inherit;min-width:0;line-height:1.5}
+.pds-root *,.pds-quick *,.pds-modal *{box-sizing:border-box}
+.pds-root{--pd-ac:var(--teal);--pd-soft:var(--teal-bg,var(--card2));padding-bottom:0}
+.pds-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 16px}
+.pds-heading h2{font-size:24px;line-height:1.25;margin:0 0 5px;font-weight:800;color:var(--ink);overflow-wrap:anywhere}
+.pds-heading p{font-size:13px;color:var(--mut);margin:0;overflow-wrap:anywhere}
+.pds-badge{display:inline-flex;align-items:center;gap:5px;max-width:100%;padding:4px 9px;border-radius:7px;background:var(--card2);color:var(--mut);font-size:12px;font-weight:700;line-height:1.4;white-space:normal}
+.pds-badge.good{background:var(--green-bg);color:var(--green)}
+.pds-badge.warn{background:var(--amber-bg);color:var(--amber)}
+.pds-badge.bad{background:var(--red-bg);color:var(--red)}
+.pds-summary{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0 0 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.pds-summary>div{min-width:0;padding:17px 20px}
+.pds-summary>div+div{border-left:1px solid var(--line)}
+.pds-summary dt{font-size:13px;color:var(--mut);font-weight:600}
+.pds-summary dd{margin:3px 0 0;font-size:27px;font-weight:800;line-height:1.3;letter-spacing:-.02em;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pds-summary small{font-size:12px;color:var(--mut)}
+.pds-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-bottom:17px;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:var(--amber-bg);color:var(--amber);font:inherit;cursor:pointer}
+.pds-alert strong{display:block;font-size:14px}.pds-alert small{display:block;font-size:12px;line-height:1.5;margin-top:2px}
+.pds-alert .pds-arrow{font-size:23px;font-weight:600;flex:none}
+.pds-alert.good{background:var(--green-bg);color:var(--green)}
+.pds-tabs{display:flex;gap:4px;padding:0 2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.pds-tab{border:0;border-bottom:3px solid transparent;background:none;color:var(--mut);font:inherit;font-size:14px;font-weight:700;padding:11px 18px;min-height:46px;cursor:pointer}
+.pds-tab[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+.pds-btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:44px!important;width:auto!important;max-width:100%!important;padding:9px 14px!important;margin:0!important;border:1px solid var(--line)!important;border-radius:10px!important;background:var(--card)!important;background-image:none!important;color:var(--teal)!important;font:inherit!important;font-size:13px!important;font-weight:700!important;line-height:1.4!important;box-shadow:none!important;cursor:pointer!important;text-align:center;white-space:normal}
+.pds-btn.primary{background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+.pds-btn.ghost{background:transparent!important;border-color:transparent!important}
+.pds-btn.ellipsis{width:40px!important;min-width:40px!important;padding:0!important;font-size:24px!important}
+.pds-root button:focus-visible,.pds-quick button:focus-visible,.pds-modal button:focus-visible,.pds-root input:focus-visible{outline:3px solid var(--teal)!important;outline-offset:3px!important}
+.pds-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pds-filters{display:flex;gap:7px;flex-wrap:wrap}
+.pds-filter{display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);background:var(--card);color:var(--mut);border-radius:9px;padding:7px 10px;min-height:40px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.pds-filter[aria-pressed="true"]{background:var(--card2);border-color:var(--teal);color:var(--teal)}
+.pds-filter b{font-variant-numeric:tabular-nums}
+.pds-search{min-width:180px;max-width:300px;flex:1;position:relative}
+.pds-search input{display:block;width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:var(--card);color:var(--ink)}
+.pds-table{width:100%!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;border:1px solid var(--line)!important;border-radius:12px;background:var(--card)!important;font-size:13px!important}
+.pds-table th{font-size:11px!important;letter-spacing:0!important;text-transform:none!important;text-align:left!important;white-space:normal!important;padding:10px 10px!important;background:var(--card2)!important;color:var(--mut)!important;border:0!important;font-weight:700!important}
+.pds-table td{padding:12px 10px!important;border:0!important;border-top:1px solid var(--line)!important;background:var(--card)!important;vertical-align:middle!important;overflow-wrap:anywhere!important}
+.pds-table .money{text-align:right!important;font-variant-numeric:tabular-nums!important;font-weight:600;white-space:normal!important;word-break:normal!important}
+.pds-table th.money{font-size:11px!important;font-weight:700!important}
+.pds-table tr.need td:first-child{border-left:3px solid var(--amber)!important;padding-left:7px!important}
+.pds-row-open{display:block;border:0;background:none;padding:0;text-align:left;color:var(--ink);font:inherit;width:100%;cursor:pointer;min-height:42px}
+.pds-row-open strong{font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.pds-row-open small{display:block;color:var(--mut);font-size:12px;margin-top:2px;overflow-wrap:anywhere}
+.pds-row-note{font-size:11px;margin:4px 0 0;color:var(--amber);line-height:1.4}
+.pds-row-note.good{color:var(--green)}
+.pds-cards{display:flex;flex-direction:column;gap:10px}
+.pds-invoice{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px}
+.pds-invoice.need{border-left:3px solid var(--amber);padding-left:10px}
+.pds-invoice-top{display:flex;align-items:flex-start;gap:8px}
+.pds-card-open{display:flex;justify-content:space-between;gap:10px;flex:1;min-width:0;border:0;padding:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:45px}
+.pds-card-open strong{display:block;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.pds-card-open small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pds-card-amount{font-size:16px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pds-invoice-status{display:flex;align-items:flex-start;justify-content:space-between;gap:7px;margin-top:8px}
+.pds-invoice-status small{font-size:12px;color:var(--mut);text-align:right}
+.pds-expanded{margin-top:12px;padding:13px;background:var(--card2);border-radius:10px;font-size:13px}
+.pds-expanded h3{font-size:14px;margin:0 0 10px;font-weight:800}
+.pds-expanded .pds-btn{font-size:12px!important}
+.pds-compare{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:8px 0 14px}
+.pds-compare>div{min-width:0}
+.pds-compare span{display:block;font-size:11px;color:var(--mut)}
+.pds-compare b{display:block;font-size:14px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pds-panel{padding:18px;border:1px solid var(--line);background:var(--card);border-radius:13px;margin:0 0 14px;min-width:0}
+.pds-panel h3{font-size:16px;line-height:1.35;margin:0 0 12px;font-weight:800}
+.pds-kv{display:grid;grid-template-columns:minmax(120px,30%) minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.pds-kv>span{color:var(--mut)}.pds-kv>b{font-weight:600;overflow-wrap:anywhere}
+.pds-pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pds-pay-grid>.pds-panel{margin-bottom:0}
+.pds-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pds-help{color:var(--mut);font-size:12px;line-height:1.5;margin:8px 0}
+.pds-empty{padding:30px 18px;text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:12px;color:var(--mut);font-size:13px}
+.pds-history{list-style:none;padding:0;margin:0}
+.pds-history li{padding:14px 0;border-bottom:1px solid var(--line)}
+.pds-history strong{display:block;font-size:14px}.pds-history span,.pds-history time{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.pds-check{display:flex;justify-content:space-between;gap:12px;padding:8px 0;font-size:13px;border-bottom:1px solid var(--line)}
+.pds-check>span{color:var(--mut)}.pds-check>strong{text-align:right;font-weight:600;overflow-wrap:anywhere}
+.pds-check .good{color:var(--green)}.pds-check .bad{color:var(--red)}
+.pds-footer{position:sticky;bottom:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px -1px 0;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.pds-footer-status{font-size:12px;color:var(--mut)}
+.pds-footer-actions{display:flex;gap:8px}.pds-footer-actions .pds-btn{min-width:150px!important}
+.pds-compact .pds-heading{margin-bottom:10px}
+.pds-compact .pds-alert{padding:10px 12px;margin-bottom:10px}.pds-compact .pds-tabs{margin-bottom:10px}
+.pds-expanded>div[style*="margin:8px 0 2px 30px"]{margin:8px 0 0!important}
+.pds-compact .pds-summary>div{padding:12px}.pds-compact .pds-summary dd{font-size:21px}
+.pds-compact .pds-summary dt{font-size:12px}.pds-compact .pds-summary small{font-size:11px}
+.pds-compact .pds-tabs{justify-content:space-between}.pds-compact .pds-tab{flex:1;padding:10px 5px;font-size:13px}
+.pds-compact .pds-tools{gap:9px}.pds-compact .pds-search{max-width:none;flex-basis:100%}
+.pds-compact .pds-filters{width:100%;gap:5px}.pds-compact .pds-filter{flex:1;justify-content:center;padding:7px 5px;font-size:11px;min-height:44px}
+.pds-compact .pds-pay-grid{grid-template-columns:1fr}.pds-compact .pds-panel{padding:14px}
+.pds-compact .pds-kv{grid-template-columns:110px minmax(0,1fr);gap:8px}
+.pds-compact .pds-footer{display:block;margin-top:12px}
+.pds-compact .pds-footer-status{display:none}.pds-compact .pds-footer-actions{display:grid;grid-template-columns:1fr 1fr}
+.pds-compact .pds-footer-actions .pds-btn{min-width:0!important;min-height:46px!important;font-size:14px!important}
+.pds-compact .pds-search input{font-size:16px}
+.pds-modal .pds-actions{display:grid;gap:10px}.pds-modal .pds-actions .pds-btn{width:100%!important;justify-content:flex-start!important;min-height:48px!important}
+.pds-modal p{font-size:13px;color:var(--mut);margin:0 0 12px}
+.pds-preview-frame{display:block;width:100%;height:65dvh;min-height:300px;border:1px solid var(--line);background:white;border-radius:8px}
+#pdt-dr-w .pdt-dr{width:min(500px,100vw)!important;max-width:100%!important}
+#pdt-dr-w .pdt-dh{gap:10px!important;padding:16px!important;background:var(--card)!important}
+#pdt-dr-w .pdt-dh h2{font-size:19px!important;margin:0!important}
+#pdt-dr-w .pdt-dh p{font-size:12px!important;margin:4px 0 0!important;overflow-wrap:anywhere}
+#pdt-dr-w .pdt-db{padding:16px!important;min-height:0!important;overscroll-behavior:contain}
+#pdt-dr-w .pdt-df{padding:12px 16px max(12px,env(safe-area-inset-bottom))!important;display:block!important;background:var(--card)!important}
+#pdt-dr-w .pdt-df .pds-btn{width:100%!important}
+.pds-quick .pds-summary dd{font-size:22px}.pds-quick .pds-summary>div{padding:12px}
+.pds-quick-issue{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:12px 0;font:inherit;color:var(--ink);cursor:pointer}
+.pds-quick-issue>strong{display:flex;justify-content:space-between;gap:8px;font-size:13px}.pds-quick-issue>small{display:block;color:var(--amber);font-size:12px;margin-top:4px}
+.pds-quick .pds-panel{padding:14px}.pds-quick .pds-panel h3{font-size:14px}
+[data-pds-row]{scroll-margin-top:140px}
+@media(prefers-reduced-motion:reduce){.pds-root *,.pds-quick *{scroll-behavior:auto!important}}
+}
+}
+</style>
+<script id="pds-js">
+(function(){
+'use strict';
+if(typeof payDetailHtml!=='function'||typeof renderPay!=='function'||!window.A)return;
+var S={key:'',scope:'',tab:'invoices',filter:'all',q:'',open:'',compact:null},render0=renderPay,sel0=A.paySel,goRow0=A.payGoRow,open0=A.pdtOpen,lastPhone=false;
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function cmd(name,args){return 'PDS.'+name+'('+(args||[]).map(function(x){return JSON.stringify(x);}).join(',')+')';}
+function button(label,js,cls,extra){return '<button type="button" class="pds-btn '+(cls||'')+'" onclick="'+E(js)+'" '+(extra||'')+'>'+E(label)+'</button>';}
+function money(n){return payF(Number(n)||0)+' đ';}
+function badge(t,tone){return '<span class="pds-badge '+(tone||'')+'">'+E(t)+'</span>';}
+function phone(){try{return matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<900;}catch(e){return false;}}
+function compact(){return phone()||matchMedia('(max-width:899px)').matches;}
+function activeKey(){return PAY.sel||(window.PDT&&PDT.dr)||S.key;}
+function find(k){return payCompute().filter(function(g){return g.key===k;})[0];}
+function docs(g){
+ var a=g.rows.map(function(x,i){var errs=x.note?payNoteErrs(x.note):[],why=[];if(x.st!=='ok')why.push(payRowWhy(x)||PAY_ST[x.st][0]);if(!x.r[0])why.push('Thiếu ngày hạch toán');if(!x.r[7])why.push('Thiếu mã cơ sở');errs.forEach(function(e){why.push(e.d);});
+  return {id:'m'+i,uid:'m:'+payNKey(x.r),kind:'m',i:i,x:x,number:String(x.r[2]||x.r[6]||x.r[1]||'Chưa có số HĐ'),date:x.d,cs:x.r[7]||'Chưa rõ',mua:x.tong,misa:x.h?x.h[6]:null,diff:x.h?x.tong-x.h[6]:null,amount:x.tong,need:why.length>0,why:why.join(' · '),status:x.st==='ok'?(why.length?'Khớp tiền · cần kiểm tra':'Đã khớp'):(PAY_ST[x.st]||['Cần kiểm tra'])[0]};});
+ g.exAll.forEach(function(h,i){var n=payXGet(h),ok=!!(n&&n.ok);a.push({id:'x'+i,uid:'x:'+payHKey(h),kind:'x',i:i,h:h,n:n,number:String(h[2]||h[7]||h[1]||'Chưa có số HĐ'),date:h[0],cs:'HĐ MISA riêng',mua:null,misa:h[6],diff:null,amount:h[6],need:!ok,why:ok?'Đã có giải trình hợp lệ':(n?n.x:'Có trong MISA, chưa có phiếu mua tương ứng'),status:ok?'Đã giải trình hợp lệ':'HĐ MISA chưa có phiếu mua'});});
+ return a;
+}
+function state(g){var a=docs(g);if(S.key!==g.key||S.scope!==String(PAY.m)){S.key=g.key;S.scope=String(PAY.m);S.tab='invoices';S.filter=a.some(function(r){return r.need;})?'need':'all';S.q='';S.open='';}
+ if(PAY.ed&&PAY.ed.indexOf(g.key+'#')===0){var e=PAY.ed.slice(g.key.length+1),r=a.filter(function(x){return x.id===(e[0]==='x'?e:'m'+e);})[0];if(r){S.tab='invoices';S.open=r.uid;}}
+ return a;
+}
+function period(g){if(PAY.m&&PAY.m!=='all')return 'Tháng '+payMLab(PAY.m);var a=g.months||[];return a.length===1?'Tháng '+payMLab(a[0]):a.length?'Tất cả '+a.length+' tháng':'Chưa xác định kỳ';}
+function status(g){var z=payZlLv(g);return badge(z===2?'Đã xác nhận với NCC':z===1?'Đã nhắn · chờ xác nhận':'Chưa xác nhận với NCC',z===2?'good':'');}
+function summary(g){return '<dl class="pds-summary"><div><dt>Tổng phiếu mua</dt><dd>'+money(g.tong)+'</dd><small>'+g.rows.length+' phiếu mua</small></div><div><dt>Đã khớp số tiền</dt><dd>'+money(g.chot)+'</dd><small>'+g.nOk+' / '+g.rows.length+' phiếu mua khớp HĐ</small></div></dl>';}
+function alertHtml(g,a){var need=a.filter(function(r){return r.need;}),badBuy=g.rows.filter(function(x){return x.st!=='ok';}),parts=[];
+ if(badBuy.length)parts.push(badBuy.length+' phiếu mua chưa khớp: '+money(g.tong-g.chot));
+ if(g.extra.length)parts.push(g.extra.length+' HĐ MISA chưa có phiếu mua: '+money(g.extraSum));
+ var nt=g.rows.filter(function(x){return !!x.note||!x.r[0]||!x.r[7];}).length;if(nt)parts.push(nt+' phiếu cần kiểm tra chứng từ/ngày/cơ sở');
+ var shortParts=[];if(badBuy.length)shortParts.push(badBuy.length+' phiếu chưa khớp');if(g.extra.length)shortParts.push(g.extra.length+' HĐ MISA chưa có phiếu mua');if(nt)shortParts.push(nt+' phiếu có lỗi chứng từ/ngày');
+ return '<button type="button" class="pds-alert'+(need.length?'':' good')+'" onclick="'+E(cmd('filter',['need']))+'"><span><strong>'+(need.length?need.length+' mục cần xử lý':'Không còn mục cần xử lý trong dữ liệu')+'</strong><small>'+E((compact()?shortParts:parts).join(' · ')||'Số tiền khớp; trạng thái xác nhận với NCC được theo dõi riêng.')+'</small></span><span class="pds-arrow" aria-hidden="true">›</span></button>';
+}
+function kv(k,v){return '<div class="pds-kv"><span>'+E(k)+'</span><b>'+E(v||'Chưa có')+'</b></div>';}
+function compare(r){return '<div class="pds-compare"><div><span>Phiếu mua</span><b>'+(r.mua==null?'—':money(r.mua))+'</b></div><div><span>Hóa đơn MISA</span><b>'+(r.misa==null?'—':money(r.misa))+'</b></div><div><span>Chênh lệch (mua − MISA)</span><b>'+(r.diff==null?'Chưa đủ cặp':money(r.diff))+'</b></div></div>';}
+function expanded(g,r){var h='<div class="pds-expanded"><h3>Chi tiết hóa đơn '+E(r.number)+'</h3>'+compare(r);
+ h+=kv(r.kind==='m'?'Số phiếu mua':'Chứng từ MISA',r.kind==='m'?r.x.r[1]:r.h[1]);
+ if(r.kind==='m'&&r.x.h)h+=kv('Chứng từ MISA',r.x.h[1]);
+ if(r.why)h+='<p class="pds-help">'+E(r.why)+'</p>';
+ if(r.kind==='x')h+='<p class="pds-help">Đây là HĐ MISA riêng, không tự coi là tiền giữ lại hoặc trừ vào tổng phiếu mua.</p>';
+ var ed=g.key+'#'+(r.kind==='x'?'x':'')+r.i;
+ if(PAY.ed===ed)h+=(r.kind==='m'?payNoteEdHtml(g.key,r.i,r.x.note,'8px 0 0'):payXEdHtml(g.key,r.i,r.n));
+ else h+='<div class="pds-buttons">'+button('Thao tác hóa đơn',cmd('actions',[r.kind,r.i]))+button('Thu gọn',cmd('expand',[r.kind,r.i]),'ghost')+'</div>';
+ return h+'</div>';
+}
+function ledger(g,a){var q=norm(S.q),list=a.filter(function(r){return (r.uid===S.open||(S.filter==='all'||(S.filter==='need'?r.need:!r.need)))&&(!q||norm([r.number,payDs(r.date),r.cs,r.why,r.kind==='m'?r.x.r[1]:r.h[1],r.amount].join(' ')).indexOf(q)>=0);}).sort(function(x,y){return Number(y.need)-Number(x.need)||x.date-y.date||x.number.localeCompare(y.number,'vi',{numeric:true});});
+ if(!list.length)return '<div class="pds-empty">'+(S.q?'Không có hóa đơn phù hợp từ khóa.':S.filter==='need'?'Không có mục cần xử lý trong bộ lọc này.':'Không có hóa đơn trong bộ lọc này.')+'<div class="pds-buttons" style="justify-content:center">'+button('Xem tất cả',cmd('filter',['all']))+'</div></div>';
+ if(compact())return '<div class="pds-cards">'+list.map(function(r){return '<article id="payrow-'+r.id+'" data-pds-row="'+r.id+'" class="pds-invoice'+(r.need?' need':'')+'"><div class="pds-invoice-top"><button type="button" class="pds-card-open" aria-expanded="'+(S.open===r.uid)+'" onclick="'+E(cmd('expand',[r.kind,r.i]))+'"><span><strong>'+E(r.number)+'</strong><small>'+E((r.date?payDs(r.date):'Chưa có ngày')+' · '+r.cs)+'</small></span><span class="pds-card-amount">'+payF(r.amount)+'</span></button>'+button('⋯',cmd('actions',[r.kind,r.i]),'ellipsis','aria-label="Thao tác hóa đơn '+E(r.number)+'"')+'</div><div class="pds-invoice-status">'+badge(r.status,r.need?'warn':'good')+'<small>'+(r.kind==='x'?'Tiền HĐ MISA':'Tiền phiếu mua')+'</small></div>'+(r.need&&r.why?'<div class="pds-row-note">'+E(r.why)+'</div>':'')+(S.open===r.uid?expanded(g,r):'')+'</article>';}).join('')+'</div>';
+ return '<table class="pds-table" aria-label="Đối chiếu hóa đơn nhà cung cấp"><colgroup><col style="width:25%"><col style="width:15%"><col style="width:15%"><col style="width:14%"><col style="width:24%"><col style="width:7%"></colgroup><thead><tr><th scope="col">Hóa đơn / Ngày / Cơ sở</th><th scope="col" class="money">Phiếu mua</th><th scope="col" class="money">HĐ MISA</th><th scope="col" class="money" title="Giá trị phiếu mua trừ giá trị HĐ MISA; chỉ tính khi có đủ hai bên">Chênh lệch</th><th scope="col">Trạng thái</th><th scope="col"><span aria-label="Thao tác">⋯</span></th></tr></thead><tbody>'+list.map(function(r){return '<tr id="payrow-'+r.id+'" data-pds-row="'+r.id+'" class="'+(r.need?'need':'')+'"><td><button type="button" class="pds-row-open" aria-expanded="'+(S.open===r.uid)+'" onclick="'+E(cmd('expand',[r.kind,r.i]))+'"><strong>'+E(r.number)+'</strong><small>'+E((r.date?payDs(r.date):'Chưa có ngày')+' · '+r.cs)+'</small></button></td><td class="money">'+(r.mua==null?'—':payF(r.mua))+'</td><td class="money">'+(r.misa==null?'—':payF(r.misa))+'</td><td class="money">'+(r.diff==null?'—':payF(r.diff))+'</td><td>'+badge(r.status,r.need?'warn':'good')+(r.need&&r.why?'<div class="pds-row-note">'+E(r.why)+'</div>':'')+'</td><td>'+button('⋯',cmd('actions',[r.kind,r.i]),'ellipsis','aria-label="Thao tác hóa đơn '+E(r.number)+'"')+'</td></tr>'+(S.open===r.uid?'<tr><td colspan="6">'+expanded(g,r)+'</td></tr>':'');}).join('')+'</tbody></table>';
+}
+function invoices(g,a){var n=a.filter(function(r){return r.need;}).length,fs=[['need','Cần xử lý',n],['all','Tất cả',a.length],['ok','Không lỗi',a.length-n]];
+ return '<div class="pds-tools"><div class="pds-filters" role="group" aria-label="Lọc hóa đơn">'+fs.map(function(f){return '<button type="button" class="pds-filter" aria-pressed="'+(S.filter===f[0])+'" onclick="'+E(cmd('filter',[f[0]]))+'">'+f[1]+' <b>'+f[2]+'</b></button>';}).join('')+'</div><label class="pds-search"><input id="pds-search" type="search" aria-label="Tìm trong hóa đơn NCC" placeholder="Tìm số HĐ, phiếu, cơ sở…" value="'+E(S.q)+'" oninput="PDS.search(this.value)"></label></div><div id="pds-ledger">'+ledger(g,a)+'</div>';
+}
+function confirmationBox(g){return '<p class="pds-help">Xác nhận lưu theo NCC và toàn bộ dữ liệu đang nạp, không chỉ tháng đang lọc.</p>'+payZlBox(g).replace(/A\.payZlTog\(/g,'PDS.mark(');}
+function payment(g){var C=payDb().cfg,ck=payCheck(g);return '<div class="pds-pay-grid"><section class="pds-panel"><h3>Thông tin nhận thanh toán</h3>'+kv('Người thụ hưởng',g.full)+kv('Số tài khoản',g.stk)+kv('Ngân hàng',g.bank)+kv('Chi nhánh',g.cn)+'<div class="pds-buttons">'+button(g.stk?'Sửa thông tin NCC':'Bổ sung thông tin NCC','A.payFixNcc('+JSON.stringify(g.key)+')')+'</div></section><section class="pds-panel"><h3>Thông tin lập phiếu</h3>'+kv('Người dự trù',payNguoiLap())+kv('Phòng/Ban',C.pb)+kv('Hình thức',C.ht)+kv('Đơn vị',C.dv)+kv('Lý do',payContent(g))+kv('Số hóa đơn',paySoHd(g))+'<div class="pds-buttons">'+button('Xem trước phiếu',cmd('preview',[]),'primary')+'</div></section></div><section class="pds-panel" style="margin-top:14px"><h3>Kiểm tra trước khi trình ký</h3>'+ck.items.map(function(c){return '<div class="pds-check"><span>'+E(c[1])+'</span><strong class="'+(c[0]?'good':'bad')+'">'+E(c[2])+'</strong></div>';}).join('')+'<p class="pds-help">'+E(ck.end)+'</p></section><section class="pds-panel"><h3>Xác nhận với nhà cung cấp</h3><p class="pds-help">Trạng thái này do người dùng xác nhận, độc lập với việc số tiền khớp hoặc đã xuất phiếu. App không tự gửi tin Zalo.</p>'+confirmationBox(g)+'</section>';}
+function history(g){var names={};[g.short,g.full].concat(g.mua.map(function(r){return r[8];}),g.hd.map(function(r){return r[8];})).forEach(function(n){names[payK(n)]=true;});
+ var ev=(db.audit||[]).filter(function(x){if(!x)return false;if(/^pay-zalo/.test(x.type||'')||x.type==='pay-fix')return !!names[payK(x.target)];return x.type==='pay-edit'&&x.after&&Array.isArray(x.after.dong)&&names[payK(x.after.dong[8])];}).slice(-30).reverse();
+ if(!ev.length)return '<div class="pds-empty">Chưa có thao tác được ghi nhận cho NCC này.<p class="pds-help">Chỉ hiển thị sự kiện có trong nhật ký hiện có, không tự tạo lịch sử trước đó.</p></div>';
+ return '<section class="pds-panel"><h3>Nhật ký đã ghi nhận</h3><p class="pds-help">Tối đa 30 sự kiện gần nhất của NCC, không lọc theo tháng. Ghi chú vẫn lưu theo cơ chế hiện có.</p><ol class="pds-history">'+ev.map(function(x){var title=x.type==='pay-edit'?'Sửa dữ liệu chứng từ':x.type==='pay-fix'?'Sửa thông tin NCC / chứng từ':(x.after?'Xác nhận: ':'Bỏ xác nhận: ')+(x.type==='pay-zalo-sms'?'đã nhắn Zalo':'đã chốt đối chiếu');var dt=x.at?new Date(x.at).toLocaleString('vi-VN'):'Không ghi thời gian';return '<li><strong>'+E(title)+'</strong><time>'+E(dt)+'</time>'+(x.by?'<span>'+E(x.by)+'</span>':'')+(x.type==='pay-edit'&&x.after.sua?'<span>'+E(x.after.sua)+'</span>':'')+'</li>';}).join('')+'</ol></section>';
+}
+function full(key){var g=find(key);if(!g){PAY.sel='';return payHomeHtml();}var a=state(g),c=compact();S.compact=c;return '<section class="pds-root'+(c?' pds-compact':'')+'" data-key="'+E(g.key)+'"><header class="pds-heading"><p>'+E(g.full)+'</p></header>'+summary(g)+alertHtml(g,a)+'<nav class="pds-tabs" role="tablist" aria-label="Nội dung chi tiết NCC">'+[['invoices','Hóa đơn'],['payment','Thanh toán'],['history','Lịch sử']].map(function(t){return '<button type="button" class="pds-tab" id="pds-tab-'+t[0]+'" role="tab" aria-controls="pds-content" aria-selected="'+(S.tab===t[0])+'" tabindex="'+(S.tab===t[0]?'0':'-1')+'" onclick="'+E(cmd('tab',[t[0]]))+'">'+t[1]+'</button>';}).join('')+'</nav><div id="pds-content" role="tabpanel" aria-labelledby="pds-tab-'+S.tab+'">'+(S.tab==='payment'?payment(g):S.tab==='history'?history(g):invoices(g,a))+'</div><footer class="pds-footer"><div class="pds-footer-status">'+status(g)+'</div><div class="pds-footer-actions">'+button('Xác nhận Zalo',cmd('zalo',[]))+button('Xuất / In',cmd('exportMenu',[]),'primary')+'</div></footer></section>';}
+function redraw(){var y=window.scrollY;renderPay();window.scrollTo(0,y);}
+function getDoc(kind,i){var g=find(activeKey());return g?{g:g,r:docs(g).filter(function(r){return r.kind===kind&&r.i===+i;})[0]}:null;}
+function closeDialog(id){if(window.MDL)MDL.close(id);}
+function dialog(id,title,html,wide,footer){closeDialog(id);return MDL.open({id:id,title:title,html:'<div class="pds-modal">'+html+'</div>',wide:!!wide,footer:footer});}
+function syncMode(){var active=!!(typeof route!=='undefined'&&route.view==='pay'&&PAY.sel),ph=active&&phone();document.body.setAttribute('data-pds-detail',String(active));if(ph!==lastPhone){lastPhone=ph;if(window.VM&&VM.refresh)VM.refresh();}}
+var API=window.PDS={version:'2026113010',state:S,title:function(k){var g=find(k);return E(g?g.short:'Chi tiết thanh toán');},isPhoneDetail:function(){return !!(typeof route!=='undefined'&&route.view==='pay'&&PAY.sel&&phone());},
+ tab:function(t){if(['invoices','payment','history'].indexOf(t)<0)return;S.tab=t;redraw();var b=document.getElementById('pds-tab-'+t);if(b)b.focus({preventScroll:true});},
+ filter:function(f){S.tab='invoices';S.filter=f;S.q='';S.open='';PAY.ed='';redraw();},
+ search:function(q){S.q=q;var g=find(activeKey()),el=document.getElementById('pds-ledger');if(g&&el)el.innerHTML=ledger(g,docs(g));},
+ expand:function(kind,i){var o=getDoc(kind,i);if(!o||!o.r)return;S.open=S.open===o.r.uid?'':o.r.uid;PAY.ed='';redraw();},
+ actions:function(kind,i){var o=getDoc(kind,i);if(!o||!o.r)return;var r=o.r,k=o.g.key,h='<p>Hóa đơn '+E(r.number)+' · '+E(period(o.g))+'</p>'+compare(r)+'<div class="pds-actions">';h+=button('Xem chi tiết',cmd('action',['expand',kind,i]));if(kind==='m'){h+=button('Sửa phiếu mua',cmd('action',['edit-m',kind,i]));if(r.x.h)h+=button('Sửa HĐ MISA',cmd('action',['edit-mh',kind,i]));h+=button('Ghi lỗi cơ sở / chứng từ',cmd('action',['note',kind,i]));}else{h+=button('Sửa HĐ MISA',cmd('action',['edit-x',kind,i]));h+=button('Giải trình / khớp hợp lệ',cmd('action',['note',kind,i]));}dialog('pds-actions','Thao tác hóa đơn',h+'</div>');},
+ action:function(action,kind,i){var o=getDoc(kind,i);if(!o||!o.r)return;closeDialog('pds-actions');if(action.indexOf('edit-')===0){A.payEdOpen(action.slice(5),o.g.key,+i);return;}S.tab='invoices';S.open=o.r.uid;if(action==='note'){if(kind==='m')A.payNoteEd(o.g.key,+i);else A.payXEd(o.g.key,+i);}else redraw();},
+ openInvoice:function(key,kind,i){var g=find(key);if(!g)return;state(g);S.tab='invoices';S.filter='all';S.q='';var r=docs(g).filter(function(d){return d.kind===kind&&d.i===+i;})[0];S.open=r?r.uid:'';A.paySel(key);if(r)setTimeout(function(){var e=document.getElementById('payrow-'+r.id);if(e)e.scrollIntoView({block:'center'});},80);},
+ full:function(key){var g=find(key);if(g){state(g);S.tab='invoices';S.filter=docs(g).some(function(r){return r.need;})?'need':'all';S.q='';S.open='';}A.paySel(key);},
+ mark:function(key,st){var g=find(key);if(!g)return;if(st==='zl'&&!payZlOk(g)){var n=docs(g).filter(function(r){return r.need;}).length;if(!confirm('Bạn đã đối chiếu và thống nhất số liệu với NCC?\n\nXác nhận áp dụng cho toàn bộ dữ liệu của NCC đang nạp, không chỉ tháng đang lọc.'+(n?'\nCòn '+n+' mục cần xử lý trong phạm vi đang xem.':'')+'\nThao tác này không xác nhận đã thanh toán.'))return;}A.payZlTog(key,st);},
+ zalo:function(){var g=find(activeKey());if(g)dialog('pds-zalo','Xác nhận với nhà cung cấp','<p>Chỉ tích sau khi bạn đã thực hiện. Thao tác này không tự gửi tin Zalo và không đồng nghĩa đã thanh toán.</p>'+confirmationBox(g));},
+ exportMenu:function(){var g=find(activeKey());if(!g)return;dialog('pds-export','Xuất / In · '+g.short,'<p>'+E(period(g))+' · '+g.rows.length+' phiếu mua · '+money(g.tong)+'</p><div class="pds-actions">'+button('Xem trước phiếu và bảng kê',cmd('preview',[]))+button('In phiếu + bảng kê',cmd('exportDo',['print']),'primary')+button('Xuất Excel (phiếu + bảng kê)',cmd('exportDo',['xlsx']))+'</div><p class="pds-help">Giữ nguyên mẫu và điều kiện xuất hiện có. Không tự đánh dấu đã chốt khi xuất/in.</p>');},
+ exportDo:function(kind){var k=activeKey();closeDialog('pds-export');closeDialog('pds-preview');if(kind==='print')A.payPrintOne(k);else A.payXlsxOne(k);},
+ preview:function(){var g=find(activeKey());if(!g)return;closeDialog('pds-export');var doc='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+PAY_PCSS+'body{margin:14px;background:white}.pg{margin-bottom:28px}table{overflow-wrap:anywhere}</style></head><body>'+payPrintDn(g)+payPrintBk(g)+'</body></html>';dialog('pds-preview','Xem trước · '+g.short,'<p>Bản xem dùng đúng nội dung mẫu in hiện có; chưa thực hiện lệnh in.</p><iframe class="pds-preview-frame" title="Xem trước giấy đề nghị và bảng kê" sandbox="" srcdoc="'+E(doc)+'"></iframe>',true,'<div class="pds-buttons">'+button('In phiếu + bảng kê',cmd('exportDo',['print']),'primary')+button('Xuất Excel',cmd('exportDo',['xlsx']))+'</div>');},
+ drawer:function(g){var old=document.getElementById('pdt-dr-w');if(old)old.remove();var a=docs(g),need=a.filter(function(r){return r.need;}),w=document.createElement('div');w.id='pdt-dr-w';w.innerHTML='<div class="pdt-dr-bg" onclick="A.pdtClose()"></div><aside class="pdt-dr" role="dialog" aria-modal="true" aria-label="Xem nhanh nhà cung cấp"><header class="pdt-dh"><div class="sp"><h2>'+E(g.short)+'</h2><p>'+E(period(g))+' · Xem nhanh</p></div><button type="button" id="pdt-dx" class="x" aria-label="Đóng" onclick="A.pdtClose()">× Đóng</button></header><div class="pdt-db pds-quick">'+summary(g)+'<section class="pds-panel"><h3>'+need.length+' mục cần xử lý</h3>'+(need.length?need.slice(0,5).map(function(r){return '<button type="button" class="pds-quick-issue" onclick="'+E(cmd('openInvoice',[g.key,r.kind,r.i]))+'"><strong><span>'+E(r.number)+'</span><span>'+money(r.amount)+'</span></strong><small>'+E(r.why||r.status)+'</small></button>';}).join(''):'<p class="pds-help">Không phát hiện mục cần xử lý trong phạm vi đang xem.</p>')+(need.length>5?'<p class="pds-help">Còn '+(need.length-5)+' mục — mở màn đối chiếu để xem đủ.</p>':'')+'</section><section class="pds-panel"><h3>Thông tin thanh toán</h3>'+badge(g.stk&&g.bank?'Đã có tài khoản và ngân hàng':'Cần bổ sung thông tin',g.stk&&g.bank?'good':'warn')+'<p class="pds-help">'+E(g.full)+'</p>'+button('Sửa thông tin NCC','A.payFixNcc('+JSON.stringify(g.key)+')')+'</section><p class="pds-help">'+status(g)+'</p></div><footer class="pdt-df">'+button('Mở đối chiếu đầy đủ',cmd('full',[g.key]),'primary')+'</footer></aside>';document.body.appendChild(w);if(window.PDT&&!PDT.foc){PDT.foc=true;document.getElementById('pdt-dx').focus();}}
+};
+window.payDetailHtml=payDetailHtml=full;
+window.renderPay=renderPay=function(){syncMode();if(PAY.sel){var dr=document.getElementById('pdt-dr-w');if(dr)dr.remove();}render0.apply(this,arguments);syncMode();var z=document.querySelector('#pds-zalo .mdl-bd'),g=find(activeKey());if(z&&g)z.innerHTML='<div class="pds-modal"><p>Chỉ tích sau khi bạn đã thực hiện. App không tự gửi tin Zalo.</p>'+confirmationBox(g)+'</div>';};
+A.paySel=function(k){if(A.pdtClose)A.pdtClose();sel0.call(A,k);syncMode();};
+A.pdtOpen=function(k){if(compact())API.full(k);else open0.call(A,k);};
+A.payGoRow=function(k,rk,xk){var g=find(k);if(g){state(g);S.tab='invoices';S.filter='all';S.q='';var r=docs(g).filter(function(d){return rk?d.kind==='m'&&payNKey(d.x.r)===rk:d.kind==='x'&&payHKey(d.h)===xk;})[0];S.open=r?r.uid:'';}if(A.pdtClose)A.pdtClose();goRow0.call(A,k,rk,xk);};
+document.addEventListener('keydown',function(e){var el=e.target;if(!el||!el.classList.contains('pds-tab'))return;var tabs=['invoices','payment','history'],i=tabs.indexOf(S.tab);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();API.tab(tabs[(i+(e.key==='ArrowRight'?1:2))%3]);}else if(e.key==='Home'||e.key==='End'){e.preventDefault();API.tab(tabs[e.key==='Home'?0:2]);}});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(typeof route!=='undefined'&&route.view==='pay'&&PAY.sel&&S.compact!==compact())renderPay();},160);});
+try{new MutationObserver(function(){if(typeof route!=='undefined'&&route.view!=='pay'&&document.body.getAttribute('data-pds-detail')==='true')syncMode();}).observe(document.getElementById('app'),{childList:true});}catch(e){}
+if(typeof route!=='undefined'&&route.view==='pay')renderPay();
+})();
+</script>
+
+<!-- MedDental UI system · 2026113010 · presentation only; no persisted data changes -->
 <style id="md-ui-css">
 /* Legacy skins use !important. A named component layer gives these aliases a
    deterministic priority without deleting print rules or user-selectable skins. */
@@ -21117,7 +21323,7 @@ body[data-md-ui][data-md-work="true"] #kk-pet{display:none!important}
 (function(){
 'use strict';
 var body=document.body,app=document.getElementById('app');if(!body||!app)return;
-body.setAttribute('data-md-ui','2026113009');app.classList.add('md-app');
+body.setAttribute('data-md-ui','2026113010');app.classList.add('md-app');
 var frame=0,observer,previousDialog=null,focusReturns=new WeakMap();
 function attr(el,k,v){if(el.getAttribute(k)!==v)el.setAttribute(k,v);}
 function add(el,c){if(!el.classList.contains(c))el.classList.add(c);}
@@ -21217,7 +21423,7 @@ document.addEventListener('keydown',function(e){
     if(list.length){var first=list[0],last=list[list.length-1];if(e.shiftKey&&t===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&t===last){e.preventDefault();first.focus();}}
   }
 });
-window.MD_UI={version:'2026113009',sync:sync};
+window.MD_UI={version:'2026113010',sync:sync};
 })();
 </script>
 
