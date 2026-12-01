@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="app-notes" content="v2026113005: Báo lỗi nhập liệu – Labo (máy tính, từ 900px): 5 thẻ KPI bấm để lọc (Nghi vấn MISA tách riêng, không tính vào tổng lỗi), bảng có tiêu đề cố định, sắp xếp cột, tìm kiếm, lọc 2 tầng, phân trang, chọn nhiều + thao tác hàng loạt, ẩn/hiện cột, bấm dòng mở ngăn chi tiết bên phải. Điện thoại, dữ liệu và logic cũ không đổi. v2026113004: Đề nghị thanh toán NCC (máy tính, từ 900px): thống kê 3 nhóm + tiến độ, thanh lọc (cơ sở / đối chiếu / rủi ro / Zalo / số tiền), bảng NCC có tiêu đề cố định, sắp xếp cột, phân trang, chọn nhiều NCC + thanh thao tác hàng loạt (Zalo, chốt, in, Excel), 3 nhóm thu gọn được, bấm dòng mở ngăn chi tiết bên phải; khối xuất / in theo nhóm gọn thành mục mở rộng. Điện thoại không đổi; không đổi logic đối chiếu, chốt Zalo, xuất Excel, dữ liệu. v2026113003: Thanh toán NCC (máy tính): danh sách NCC chuyển từ 2 cột ô vuông sang từng hàng ngang (Tên NCC | Tình trạng | Đã nhắn Zalo / Đã chốt | Số tiền). Điện thoại không đổi. v2026113002: Thanh toán NCC (máy tính): thẻ NCC to và rõ hơn — chữ tên / số tiền lớn hơn, nhãn tình trạng đậm hơn, nút Đã nhắn Zalo / Đã chốt xuống dòng riêng có viền rõ, tiêu đề 3 nhóm có đường kẻ. Điện thoại không đổi. v2026113001: Đề nghị thanh toán NCC — màn Xuất / In tách 3 nhóm: Cần xử lý · Đã chốt và xác nhận với NCC · Khớp công nợ chưa xác nhận NCC. Chọn nhóm rồi In phiếu + bảng kê / DS thanh toán / Phiếu hàng loạt / Đối chiếu MISA chỉ gồm NCC của nhóm đó; thêm nút xuất cả 3 nhóm trong 1 file Excel (mỗi nhóm 1 sheet); danh sách NCC cũng chia 3 mục cùng tên. Không đổi logic đối chiếu, chốt Zalo, dữ liệu. v2026112902: Thanh dưới nút Đối chiếu mở thẻ danh mục Giá vốn và mua hàng thay vì vào thẳng màn đối chiếu doanh thu – xuất kho; danh mục bổ sung thẻ Báo lỗi nhập liệu – Labo. v2026112803: Menu gom Kiểm kê, CCDC/TSCĐ, Tồn kho, HSD và điều chuyển vào nhóm Kho; đưa Nguồn dữ liệu MISA về nhóm Mua hàng &amp; đối chiếu; HSD có gợi ý ưu tiên các lô còn hạn gần nhất, chỉ tham khảo và không tự điều chỉnh tồn. v2026112801: Đề nghị thanh toán NCC — giao diện điện thoại mới: đầu trang gọn (một hàng tiêu đề + thanh 3 bước dính, không còn tiêu đề lặp), thanh đầu trang không bị nội dung đè khi cuộn, linh vật nhỏ hơn không chặn thao tác. Nạp dữ liệu: thống kê lên đầu, 1 nút chính Bổ sung từ file Excel, 2 nút phụ, Nạp theo tháng / Nạp lại toàn bộ thu gọn, nạp lại toàn bộ có hộp xác nhận nêu hậu quả và cách khôi phục. Rà lỗi: tổng số lỗi + 3 mức (nghiêm trọng / cảnh báo / thông tin), tab Lỗi NCC / Lỗi chứng từ, lọc cơ sở + loại lỗi, tìm nhanh, tên lỗi ngắn, mỗi lỗi một nút xử lý, sửa ngay tại danh sách và tự cập nhật số lỗi. Không đổi logic Excel, đối chiếu, chống trùng, hoàn tác, dữ liệu. v2026112746: Đối chiếu thanh toán NCC: làm rõ tháng nào ra tháng nấy — màn Nạp dữ liệu có bảng thống kê theo tháng (số phiếu mua, HĐ MISA, tiền) và cảnh báo dòng chưa có Ngày hạch toán; màn Xuất / In đưa bộ chọn tháng lên đầu, tiêu đề tổng tiền và dòng “Phạm vi” ghi rõ đang xem tháng nào hay tất cả các tháng, số NCC / phiếu / HĐ đếm đúng theo phạm vi đang xem. v2026112745: Đối chiếu thanh toán NCC: tách 2 mức theo dõi Zalo — “Đã nhắn Zalo” (xanh dương: đã gửi số liệu đối chiếu cho NCC, chờ phản hồi) và “Đã chốt” (xanh lá: đã đối chiếu thủ công xong, hai bên thống nhất). Thẻ NCC có 2 nút tích nhanh, chip lọc Đã chốt / Đã nhắn chờ chốt / Chưa nhắn Zalo, đầu trang đếm tiến độ; đã chốt thì mặc định đã nhắn; số liệu NCC đổi sau khi tích thì chuyển vàng. v2026112744: Đối chiếu thanh toán NCC: thêm tích xanh “Đã đối chiếu Zalo” cho từng nhà cung cấp — sau khi tự đối chiếu thủ công với NCC qua Zalo, bấm tích ngay trên thẻ NCC (hoặc trong màn chi tiết); thẻ hiện dấu tích xanh cạnh tên, có chip lọc Đã / Chưa đối chiếu Zalo và đếm tiến độ ở đầu trang. Nếu số phiếu mua / HĐ MISA của NCC đổi sau khi tích thì tích chuyển vàng “Cần đối chiếu lại”. v2026112743: Thanh toán NCC: sửa trực tiếp dữ liệu đầu vào ngay trên app — mỗi dòng trong Bảng kê có nút Sửa phiếu mua / Sửa HĐ MISA (ngày, số chứng từ, số HĐ, nhà cung cấp, cơ sở, số tiền, thuế); bấm vào một lỗi ở màn Lỗi & tin Zalo sẽ chuyển tới đúng phiếu sai, cuộn tới dòng, nháy sáng và ghi rõ lý do sai. Dòng đã sửa tay không bị Bổ sung nhanh thêm lại bản gốc. v2026112742: Đề nghị thanh toán NCC: HĐ MISA thừa do NCC xuất lại hóa đơn (sai thông tin) — bấm Giải trình / tích khớp hợp lệ ở từng hóa đơn thừa, ghi giải trình (có nút điền nhanh); hóa đơn đã tích hợp lệ không còn tính là lệch, không bị giữ lại khi chốt, hiện màu xanh và ghi giải trình trong file Excel đối chiếu MISA. v2026112711: 3 biểu mẫu: đầu phiếu thay tên công ty bằng logo MedDental (hình tròn vàng, chim xanh) bên trái, Quốc hiệu – Tiêu ngữ bên phải. v2026112710: 3 biểu mẫu: mục Người ký / phê duyệt — sửa được chức danh và họ tên từng người ký (chọn từ Danh bạ hoặc gõ tay), thêm / xoá người ký; tên in ở ô ký. v2026112709: Biểu mẫu Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: đầu trang gồm tên công ty (CÔNG TY CỔ PHẦN NỤ CƯỜI MỚI VIỆT NAM) bên trái và Quốc hiệu – Tiêu ngữ bên phải. v2026112708: Giải trình công / Đơn nghỉ phép / Phiếu tăng ca: thêm Quốc hiệu – Tiêu ngữ (CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM – Độc lập – Tự do – Hạnh phúc) ở đầu biên bản khi xem trước, in và tải Word. v2026112707: Phiếu tăng ca: nút Lấy từ Giải trình công — tick các ngày của đúng người đó để đưa ngày, giờ vào/ra, nội dung sang phiếu. v2026112706: Phiếu tăng ca / Giải trình công: ô giờ gõ tay kiểu 24h (07:10, 7h10, 0710, 7:10 PM), tự chuẩn hoá và tự tính tổng giờ ngay, không còn kẹt AM/PM như ô giờ của trình duyệt. v2026112705: Phiếu tăng ca: dòng 'Ký & ghi rõ họ tên' cao 96pt để người đề xuất ký tay; Đơn nghỉ phép: dòng Người lập biểu cao hơn. v2026112704: Đơn nghỉ phép / Phiếu tăng ca: cột ký 'Xét duyệt' rộng gần một nửa bề ngang, cao hơn để ký tay thoải mái. v2026112703: Giải trình công / Phiếu tăng ca: thêm nút Dán từ Excel (dán cả bảng hoặc 1 cột: ngày, giờ, nội dung); ô ký cuối cả 3 phiếu giãn dòng rộng hơn để ký tay. v2026112702: Biểu mẫu thêm 3 mục riêng theo file Excel: Giải trình công, Đơn xin nghỉ phép (tự tính số ngày), Phiếu đề xuất tăng ca (tự tính tổng giờ); chọn người từ Danh bạ nhân sự, xuất Word. v2026112226: Trang chủ Smart Dashboard: khối Tổng quan thông minh 4 nhóm (bấm để lọc Trung tâm công việc), Trung tâm công việc có ô tìm kiếm, bỏ số liệu lặp, thêm Hoạt động gần đây lấy từ nhật ký thay đổi. v2026112225: Trang chủ: đổi tiêu đề bảng “Tổng hợp 5 cơ sở” thành “Việc cần xử lý tại từng cơ sở”. v2026112224: Trang chủ: bỏ nhãn đỏ lặp “N cần xử lý ngay” ở thẻ Công việc cần xử lý (đã có trong chú giải); đổi câu chào, câu ghi chú bảng cơ sở và lời nhắc của chú cún từ “quá hạn” thành “cần xử lý ngay” cho khớp tên nhóm. v2026112223: Trang chủ – Cần xử lý: đổi tên các nhóm cho đúng nội dung (Sắp đến hạn → Vật tư sắp hết hạn; Quá hạn / lỗi → Cần xử lý ngay; Cần chú ý → Lỗi và văn bản chờ ký; Đang xử lý → Kỳ kiểm kê đang dở; Theo dõi → Vật tư hạn dùng 1–6 tháng); các dòng Còn ≤ 1 / 3 / 6 tháng thành Vật tư hạn dùng còn ≤ 1 / 3 / 6 tháng; đổi tương ứng ở bảng tổng hợp cơ sở. v2026112222: Cảnh báo nghiệp vụ: đổi tên Đã hết hạn → Vật tư hết hạn, Lỗi báo đang nhắc chưa xử lý → Lỗi nhập liệu/Labo cần xử lý; số liệu chính thành nhãn màu, cơ sở thành chip, mỗi ý một dòng ngắn. v2026112221: Danh sách kiểm kê: bỏ tam giác đỏ lặp ở mọi thẻ, mỗi cơ sở một icon phòng khám với màu nền nhạt riêng, chip Vật tư / CCDC &amp; TSCĐ luôn nằm 1 hàng, ô báo mã chênh lệch gọn. v2026112220: Danh sách kiểm kê: thêm icon cho các chip lọc, chip Vật tư / CCDC &amp; TSCĐ, nhãn Chưa có kỳ và nút Tạo kỳ đầu tiên. v2026112219: Danh sách kiểm kê: đổi sang cùng kiểu thẻ với thẻ kỳ kiểm kê (cùng nhãn trạng thái Hoàn tất / Đang kiểm kê / Có sai lệch, cùng chip Vật tư – CCDC &amp; TSCĐ, thanh tiến độ), bộ lọc dùng chip như màn thư mục. v2026112218: Danh sách kiểm kê (chọn cơ sở): thiết kế lại – 4 ô tổng quan bấm để lọc (Chênh lệch / Đang kiểm / Hoàn tất / Chưa có kỳ), thẻ mỗi cơ sở có ô chữ cái màu riêng, viền và nhãn màu theo trạng thái, số kỳ Vật tư / CCDC &amp; TSCĐ / mã chênh lệch to rõ, thanh tiến độ. v2026112217: màn hình bên trong kỳ kiểm kê: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) giống thẻ ở thư mục, không còn một dòng dài. v2026112216: Sửa tên kỳ kiểm kê: sửa lỗi hộp không hiện khối Cơ sở / Kỳ / Dữ liệu (bị nút × chèn lên đầu hộp), lấy đúng cơ sở của kỳ đang sửa khi nhiều cơ sở trùng tên kỳ, bỏ nút × bị chồng đôi. v2026112215: Sửa tên kỳ kiểm kê: chỉnh theo khối (cơ sở theo thư mục / kỳ tháng-năm / dữ liệu từ ngày-đến ngày), vẫn có Sửa tay tên. v2026112214: tên kỳ chia khối (Biên bản kiểm kê - Cơ sở / Kỳ / Dữ liệu) ở thẻ kỳ và màn hình tạo kỳ mới. v2026112213: tạo kỳ kiểm kê mới: tên tự động Biên bản kiểm kê - Cơ sở - Kỳ MM/YYYY (từ ngày-đến ngày), vẫn sửa được. v2026112212: thiết kế lại thẻ kỳ kiểm kê (gọn hơn, 5 trạng thái, thanh tiến độ mảnh, menu ba chấm: Mở / Đổi tên / Chuyển thư mục / Xóa). v2026112211: Báo lỗi: gỡ chữ phủ lên ô chọn tháng (làm lệch ô), tab Tất cả/Nhập liệu/Labo căn giữa chữ, viền tab rõ hơn. v2026112210: Báo lỗi: giới hạn bề rộng 1080px trên máy tính, 2 nút thêm lỗi thu nhỏ đặt bên phải, nhãn đỏ Quá hạn ở đầu thẻ, ô chọn tháng hiện chữ Chọn kỳ thay vì dấu gạch. v2026112209: sửa lỗi khối Khôi phục bản tạm bị ghim ở đầu trang Cài đặt (xuống cuối trang); gộp Màu sắc và Chủ đề giao diện thành 2 tab, mỗi lưới hiện 6 ô + Xem thêm, Linh vật gập lại, Kiểu hiển thị theo thiết bị đưa xuống dưới Giao diện. v2026112208: sửa lời chào đè lên chuông, số liệu Trang chủ cùng một màu, ô tab đang chọn ở thanh dưới không bị cắt. v2026112207: 5 giao diện Ember đổi bố cục Trang chủ giống ảnh mẫu (chức năng 2 cột thẻ pastel, thẻ số liệu và Cần xử lý tô màu pastel). v2026112206: câu châm ngôn thu gọn trong banner (chữ nhỏ, không đường kẻ, không cần chạm), tự đổi câu mỗi ngày. v2026112205: gộp câu châm ngôn vào banner chào ở Trang chủ (bỏ thẻ ngày riêng). v2026112204: thêm 5 giao diện kiểu Ember (Ember Kem, Sage Xanh Lá, Dawn Hồng Đào, Mist Xanh Sương, Lilac Tím Khói) và thẻ câu châm ngôn mỗi ngày ở Trang chủ. v2026112203: chữ dễ đọc hơn (tab đang chọn, dòng phụ trong banner). v2026112202: mỗi giao diện khác hẳn nhau hơn (kiểu chữ, hoa văn nền, thứ tự các khối, thanh dưới). v2026112201: mỗi giao diện có bố cục riêng, thêm hình động nhẹ. v2026112101: sửa lỗi khởi động (Trang chủ vẽ trước khi module Đối chiếu khai báo → dừng script, mất nút Đối chiếu/Thanh toán). Giao diện điện thoại riêng (Trang chủ: việc cần xử lý, quét QR, lưới chức năng) và nút chuyển Điện thoại / Máy tính trên thanh đầu trang + Cài đặt. Đồng nhất giao diện toàn app theo Trang chủ (v12): chip lọc, thanh tiến độ, bảng, ô nhập, biểu tượng, biểu đồ, nút trong màn quét đổi sang tông đào – nâu espresso. Trang chủ tổng hợp 5 cơ sở: thêm bảng xếp hạng cơ sở (quá hạn, sắp đến hạn, cần chú ý, đang xử lý, trễ lâu nhất, người phụ trách, tự kiểm khớp số), mỗi dòng việc hiện cơ sở / số ngày trễ / người phụ trách, việc quá hạn xếp theo mức trễ, bộ lọc hiện Tất cả cơ sở. Danh bạ nhân sự: chọn người là tự điền biên bản bàn giao, giải trình, ô ký; nhập Excel/CSV theo file mẫu. Giao diện đồng bộ 4 màu. Ký số PDF nâng cấp: ký nhiều người (tuần tự / đồng thời), danh sách nhân sự (nhập tay hoặc tải file mẫu), xem văn bản và kéo chữ ký đến đúng chỗ trước khi ký, thông báo Văn bản cần ký ở Trang chủ, biên bản Excel dùng chung thư viện chữ ký., hiện “đang chờ tại ai” và tiến độ 2 số lẻ, thông báo Trang chủ mở thẳng văn bản cần ký. Mở: Quản trị &amp; tiện ích › Ký số PDF. Sửa lỗi nhập / thêm nhân sự vào Danh bạ (lỗi uid). Ô chọn nhân sự trong biên bản: gõ để tìm theo tên, mã NV, số điện thoại, chức vụ. v14: tinh chỉnh giao diện điện thoại (thanh dưới dán đáy + safe-area, lưới Thao tác nhanh 2 cột (Quét QR là 1 ô), nút Gán dạng viên thuốc, menu bên, chữ phụ đậm hơn).">
-<meta name="app-version" content="2026120102">
+<meta name="app-version" content="2026120103">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script id="bp-v21-th">try{var __t=localStorage.getItem("bp-theme"),__s=localStorage.getItem("kk_skin");if(/^(toon|ivory|slate|aurora|mint|ocean|rose|mono|sunset|forest|lavender|gold|cyber|sky|minimal|folders)$/.test(__t))document.documentElement.setAttribute("data-theme",__t);else if(!/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){localStorage.setItem("bp-theme","minimal");document.documentElement.setAttribute("data-theme","minimal")}}catch(e){}</script>
 <script id="sk-early">try{var __s=localStorage.getItem("kk_skin");if(/^(cute|party|pride|kawaii|bear|lavsky|peachy|babyblue|sticker|clay|ember|sage|dawn|mist|lilac)$/.test(__s)){document.documentElement.setAttribute("data-skin",__s);document.documentElement.removeAttribute("data-theme")}}catch(e){}</script>
@@ -6137,7 +6137,7 @@ function mergeDb(d){
     });
     dst.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
   }
-  add(db.periods,d.periods,'p');add(db.handovers,d.handovers,'h');add(db.explains,d.explains,'e');if(!db.att)db.att=[];add(db.att,d.att,'t');
+  add(db.periods,d.periods,'p');add(db.handovers,d.handovers,'h');add(db.explains,d.explains,'e');if(!db.att)db.att=[];add(db.att,d.att,'t');if(!Array.isArray(db.adv))db.adv=[];add(db.adv,d.adv,'a');
   if(!db.assets)db.assets=[];
   (d.assets||[]).forEach(function(x){
     if(!x||!x.id||!Array.isArray(x.items))return;
@@ -8021,6 +8021,7 @@ function render(){
   else if(route.view==="ana"&&window.renderAna)renderAna();
   else if(route.view==="sign"&&window.renderSign)renderSign();
   else if(route.view==="backup"&&window.renderBackup)renderBackup();
+  else if((route.view==='adv'||route.view==='advEdit'||route.view==='advSet')&&window.renderAdv)renderAdv();
   else if(/^att/.test(route.view)&&window.renderAtt)renderAtt();
   renderNav();
   window.scrollTo(0,0);
@@ -21151,6 +21152,486 @@ if(typeof route!=='undefined'&&route.view==='pay')renderPay();
 })();
 </script>
 
+<!-- ===== QUI TAM UNG: de nghi tam ung + giay thanh toan tam ung + theo doi han (3011) ===== -->
+<style id="af-css">
+.af-kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media(min-width:900px){.af-kpis{grid-template-columns:repeat(4,1fr)}}
+.af-kpi{background:var(--card,#fff);border:1px solid var(--line,#e6e2d8);border-radius:14px;padding:10px 12px;min-width:0}
+.af-kpi b{font-size:19px;line-height:1.25;display:block;word-break:break-word}
+.af-kpi small{font-size:12px;color:var(--mut,#7a7f8a);display:block;margin-top:2px}
+.af-kpi.warn b{color:#c0392b}
+.af-kpi.ok b{color:var(--green,#1e7a46)}
+.af-warn{border:1px solid #e8b4b4;background:#fdeeee;border-radius:14px;padding:10px 12px;margin:10px 0}
+.af-warn .wh{display:flex;gap:8px;align-items:center;font-weight:700;color:#a12622}
+.af-warn ul{margin:8px 0 0;padding-left:18px;font-size:13px}
+.af-warn li{margin:3px 0}
+.af-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.af-chip{border:1px solid var(--line,#e6e2d8);background:var(--card,#fff);border-radius:999px;padding:7px 13px;font:inherit;font-size:13px;font-weight:600;color:var(--mut,#7a7f8a);cursor:pointer;white-space:nowrap}
+.af-chip.on{background:var(--teal,#1f4e79);color:#fff;border-color:var(--teal,#1f4e79)}
+.af-chip b{margin-left:4px;font-size:11px;background:rgba(128,128,128,.18);border-radius:8px;padding:0 6px}
+.af-chip.on b{background:rgba(255,255,255,.25)}
+.af-card{margin:10px 0}
+.af-card .af-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.af-code{font-weight:800;color:var(--ink,#22262e)}
+.af-st{font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px}
+.af-st.info{background:#e3edf7;color:#1f4e79}
+.af-st.warn{background:#fdf3dc;color:#9a6b12}
+.af-st.ok{background:#e2f2e7;color:#1e7a46}
+.af-st.mut{background:#eee;color:#6a707a}
+.af-st.crit{background:#fdecec;color:#b2322e}
+.af-due{font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.af-due.over{color:#b2322e}.af-due.today{color:#b2322e}
+.af-due.soon{color:#9a6b12}.af-due.none{color:#9a6b12}
+.af-due.ok{color:var(--mut,#7a7f8a);font-weight:600}
+.af-title{font-size:14.5px;font-weight:600;margin:6px 0 4px;line-height:1.4}
+.af-meta{font-size:12.5px;color:var(--mut,#7a7f8a);display:flex;gap:12px;flex-wrap:wrap}
+.af-meta b{color:var(--ink,#22262e);font-weight:700}
+.af-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line,#e6e2d8)}
+.af-rows{overflow-x:auto;margin:6px 0}
+.af-rowtbl{border-collapse:collapse;min-width:620px;width:100%}
+.af-rowtbl th,.af-rowtbl td{border:1px solid var(--line,#d8d3c8);padding:5px 6px;font-size:13px;vertical-align:middle}
+.af-rowtbl th{background:var(--card2,#eef1f6);font-weight:700;text-align:center;white-space:nowrap}
+.af-rowtbl td input{width:100%;min-width:64px;border:0;background:transparent;font:inherit;color:var(--ink,#22262e);padding:2px 0}
+.af-rowtbl td.num input{text-align:right}
+.af-totalrow td{font-weight:700;background:var(--card2,#f3f5f9)}
+.af-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.af-grid2{grid-template-columns:1fr}}
+.af-note{font-size:12.5px;color:var(--mut,#7a7f8a);line-height:1.5}
+.af-rec{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:8px 0;border-bottom:1px dashed var(--line,#e6e2d8);font-size:13.5px;align-items:center}
+.af-rec:last-child{border-bottom:0}
+.af-rec b{text-align:right}
+.af-rec.chi b{color:#b2322e}.af-rec.hoan b{color:#1e7a46}
+.af-sgrow{display:grid;grid-template-columns:1fr 1fr 36px;gap:8px;align-items:center;margin:8px 0}
+.af-pad{padding-bottom:170px}
+</style>
+<script id="af-js">
+/* ===== Module Quy tam ung: CHUNG TU TAM UNG + GIAY THANH TOAN TAM UNG + theo doi han hoan ung ===== */
+(function(){
+"use strict";
+var AF={tab:"all",q:"",cur:null,settCur:null,fromId:null};
+/* ---------- du lieu ---------- */
+function afDb(){if(!Array.isArray(db.adv))db.adv=[];return db.adv;}
+function afFind(id){var l=afDb();for(var i=0;i<l.length;i++)if(l[i].id===id)return l[i];return null;}
+function afSave(){saveSoon();}
+function afCfg(){return (typeof payDb==="function")?payDb().cfg:{};}
+function afRow(){return {nd:"",dvt:"",sl:"",dg:"",tt:"",hd:"",ma:""};}
+function afNum(v){var n=rcNum(v);return isNaN(n)?0:n;}
+function afRowAmt(r){var t=afNum(r.tt);if(!t)t=afNum(r.sl)*afNum(r.dg);return Math.max(0,t);}
+function afTot(rows){var s=0;(rows||[]).forEach(function(r){s+=afRowAmt(r);});return s;}
+function afMoney(n){return Math.round(n||0).toLocaleString("vi-VN")+" đ";}
+function afFmt(iso){if(!iso)return "";var a=String(iso).split("-");if(a.length!==3)return iso;return a[2]+"/"+a[1]+"/"+a[0];}
+function afParse(iso){if(!iso)return null;var a=String(iso).split("-");if(a.length!==3)return null;var d=new Date(+a[0],+a[1]-1,+a[2]);return isNaN(d)?null:d;}
+function afDays(iso){var a=afParse(iso),t=new Date();t.setHours(0,0,0,0);if(!a)return null;a.setHours(0,0,0,0);return Math.round((a-t)/86400000);}
+function afThangLabel(c){var t=c.thang||"",m=t.match(/^(\d{4})-(\d{2})/);return m?("Tháng "+(+m[2])+" năm "+m[1]):"";}
+var AF_ST={
+ draft:{lb:"Nháp",cls:"mut"},
+ pending:{lb:"Đã trình – chờ cấp",cls:"warn"},
+ issued:{lb:"Đã tạm ứng tiền",cls:"info"},
+ settled:{lb:"Đã hoàn ứng",cls:"ok"},
+ cancel:{lb:"Đã huỷ",cls:"mut"}
+};
+function afSgTu(){var C=afCfg(),pr=db.profile||{};return [
+ {cd:"Tổng giám đốc",ten:C.tgd||"Trần Phương Bình"},
+ {cd:"Phụ trách Kế toán",ten:C.ktt||"Nguyễn Thị Ngọc Anh"},
+ {cd:"Kế toán thanh toán",ten:C.ql||"Nguyễn Văn Đại"},
+ {cd:"Người dự trù",ten:pr.ten||""}];}
+function afSgSet(){var C=afCfg(),pr=db.profile||{};return [
+ {cd:"Trưởng bộ phận",ten:""},
+ {cd:"Tổng giám đốc",ten:C.tgd||"Trần Phương Bình"},
+ {cd:"Kế toán trưởng",ten:C.ktt||"Nguyễn Thị Ngọc Anh"},
+ {cd:"Kế toán thanh toán",ten:C.ql||"Nguyễn Văn Đại"},
+ {cd:"Người dự trù",ten:pr.ten||""}];}
+function afNew(){
+ var C=afCfg(),pr=db.profile||{},now=new Date();
+ var c={id:"tu"+now.getTime().toString(36)+Math.random().toString(36).slice(2,6),
+  code:nextSoVanBan("TU"),sp:"",createdAt:now.getTime(),updatedAt:now.getTime(),
+  status:"draft",ten:pr.ten||"",cv:"",bp:pr.chiNhanh||C.pb||"",lyDo:"",
+  ht:C.ht||"Chuyển khoản",dv:C.dv||"MEDDENTAL",
+  thang:now.getFullYear()+"-"+("0"+(now.getMonth()+1)).slice(-2),
+  rows:[afRow()],han:"",th:"",cmnd:"",tk:"",nh:"",cn:"",
+  ct:{hd:0,bb:0,pk:0},sg:afSgTu(),sett:null};
+ afDb().push(c);return c;
+}
+function afDue(c){
+ if(c.status==="settled"||c.status==="cancel")return null;
+ if(!c.han)return {k:"none",lb:"Chưa đặt hạn hoàn ứng",d:null};
+ var d=afDays(c.han);if(d===null)return null;
+ if(d<0)return {k:"over",lb:"Quá hạn "+(-d)+" ngày",d:d};
+ if(d===0)return {k:"today",lb:"Hôm nay đến hạn",d:d};
+ if(d<=7)return {k:"soon",lb:"Còn "+d+" ngày tới hạn",d:d};
+ return {k:"ok",lb:"Còn "+d+" ngày",d:d};
+}
+function afStats(){
+ var st={n:0,sum:0,warn:0,over:0,soon:0,none:0,done:0,doneSum:0};
+ afDb().forEach(function(c){
+  var d=afDue(c);
+  if(c.status==="pending"||c.status==="issued"||c.status==="draft"){
+   st.n++;st.sum+=afTot(c.rows);
+   if(d){
+    if(d.k==="over"){st.warn++;st.over++;}
+    else if(d.k==="today"){st.warn++;st.soon++;}
+    else if(d.k==="soon"){st.warn++;st.soon++;}
+    else if(d.k==="none"){st.warn++;st.none++;}
+   }
+  }
+  if(c.status==="settled"){st.done++;if(c.sett)st.doneSum+=afTot(c.sett.rows);}
+ });
+ return st;
+}
+function afListFilter(c){
+ if(AF.tab==="active")return c.status==="pending"||c.status==="issued"||c.status==="draft";
+ if(AF.tab==="warn"){var d=afDue(c);return !!d;}
+ if(AF.tab==="done")return c.status==="settled";
+ if(AF.tab==="cancel")return c.status==="cancel";
+ return true;
+}
+function afMatchQ(c){
+ if(!AF.q)return true;
+ var q=norm(AF.q),hay=norm([c.code,c.sp,c.ten,c.bp,c.lyDo,c.th,c.tk].join(" "));
+ return hay.indexOf(q)>=0;
+}
+/* ---------- giao dien: danh sach theo doi ---------- */
+function afTop(t,back,extra){return '<div class="topbar"><div class="trow wrap"><button class="back" onclick="A.go(\''+(back||"reporthub")+'\')">‹</button><div class="ttl">'+t+'</div>'+(extra||"")+'</div><div style="height:10px"></div></div>';}
+function afField(lab,ctrl,wide){return '<label class="lbl">'+lab+'</label>'+(wide?'<div style="margin-bottom:8px">'+ctrl+'</div>':ctrl);}
+function afSetCh(s){var thuc=afTot(s.rows),chi=Math.max(thuc-(+s.daTU||0),0),hoan=Math.max((+s.daTU||0)-thuc-(+s.gBH||0),0);return {thuc:thuc,chi:chi,hoan:hoan};}
+function afCard(c){
+ var d=afDue(c),st=AF_ST[c.status]||AF_ST.draft;
+ var h='<div class="card af-card"><div class="af-top"><span class="af-code">'+esc(c.code||"(chưa mã)")+'</span><span class="af-st '+st.cls+'">'+st.lb+'</span>';
+ if(d)h+='<span class="af-due '+d.k+'">'+icon("clock",13)+' '+d.lb+(c.han?' · '+afFmt(c.han):"")+'</span>';
+ h+='</div><div class="af-title">'+esc(c.ten||"(chưa nhập người dự trù)")+(c.lyDo?' — '+esc(c.lyDo):"")+'</div>';
+ h+='<div class="af-meta"><span>Hình thức: <b>'+esc(c.ht||"—")+'</b></span><span>Đề nghị: <b>'+afMoney(afTot(c.rows))+'</b></span>'+(c.bp?'<span>Phòng: <b>'+esc(c.bp)+'</b></span>':"")+'</div>';
+ if(c.sett&&c.sett.status==="done"){var ch=afSetCh(c.sett);
+  h+='<div class="af-meta" style="margin-top:4px"><span>Thực chi: <b>'+afMoney(ch.thuc)+'</b></span><span>Đã tạm ứng: <b>'+afMoney(+c.sett.daTU||0)+'</b></span>'+(ch.chi>0?'<span style="color:#b2322e">Chi thêm: <b>'+afMoney(ch.chi)+'</b></span>':'')+(ch.hoan>0?'<span style="color:#1e7a46">Hoàn quỹ: <b>'+afMoney(ch.hoan)+'</b></span>':'')+'</div>';}
+ h+='<div class="af-actions">'
+  +'<button class="addbat" onclick="AF.edit(\''+c.id+'\')">'+icon("edit",14)+' Sửa</button>';
+ if(c.status!=="settled"&&c.status!=="cancel")h+='<button class="addbat" style="color:var(--teal,#1f4e79);font-weight:700" onclick="AF.toSet(\''+c.id+'\')">'+icon("swap",14)+' Chuyển sang giấy thanh toán tạm ứng</button>';
+ if((c.status==="pending"||c.status==="draft")&&!c.sett)h+='<button class="addbat" onclick="AF.markIssued(\''+c.id+'\')">'+icon("check",14)+' Đã chi tạm ứng</button>';
+ if(c.sett)h+='<button class="addbat" onclick="AF.openSet(\''+c.id+'\')">'+icon("file",14)+' Mở giấy thanh toán</button>';
+ if(c.status==="cancel")h+='<button class="addbat" onclick="AF.restore(\''+c.id+'\')">Khôi phục</button>';
+ else if(c.status!=="settled")h+='<button class="addbat" onclick="AF.cancel(\''+c.id+'\')">Huỷ phiếu</button>';
+ h+='<button class="addbat" style="color:var(--red,#c0392b)" onclick="AF.del(\''+c.id+'\')">'+icon("trash",14)+' Xoá</button>'
+  +'</div></div>';
+ return h;
+}
+function afList(){
+ var all=afDb(),stats=afStats();
+ var h=afTop("Quỹ tạm ứng","reporthub");
+ h+='<div class="wrap af-pad">';
+ h+='<div class="af-kpis">'
+  +'<div class="af-kpi"><b>'+stats.n+'</b><small>Phiếu đang tạm ứng · '+afMoney(stats.sum)+'</small></div>'
+  +'<div class="af-kpi warn"><b>'+stats.warn+'</b><small>Cần chú ý'+(stats.over?' · '+stats.over+' quá hạn':'')+(stats.soon?' · '+stats.soon+' sắp hạn':'')+(stats.none?' · '+stats.none+' chưa đặt hạn':'')+'</small></div>'
+  +'<div class="af-kpi ok"><b>'+stats.done+'</b><small>Đã hoàn ứng · '+afMoney(stats.doneSum)+'</small></div>'
+  +'<div class="af-kpi"><b>'+all.length+'</b><small>Tổng phiếu trong sổ</small></div></div>';
+ var warns=all.filter(function(c){return !!afDue(c);}).sort(function(a,b){var da=afDue(a),db2=afDue(b);return (da.d==null?999:da.d)-(db2.d==null?999:db2.d);});
+ if(warns.length){
+  h+='<div class="af-warn"><div class="wh">'+icon("bell",16)+' <span>Nhắc hạn hoàn ứng: '+warns.length+' phiếu cần xử lý</span></div><ul>';
+  warns.slice(0,6).forEach(function(c){var d=afDue(c);h+='<li><b>'+esc(c.code||"")+'</b> — '+esc(c.ten||"(chưa nhập tên)")+': '+d.lb+(c.han?' · hạn '+afFmt(c.han):"")+' <button class="addbat" style="padding:2px 10px;margin-left:6px" onclick="AF.edit(\''+c.id+'\')">Mở</button></li>';});
+  if(warns.length>6)h+='<li>… và '+(warns.length-6)+' phiếu nữa dưới danh sách</li>';
+  h+='</ul></div>';
+ }
+ var tabs=[["all","Tất cả"],["active","Đang tạm ứng"],["warn","Cần chú ý"],["done","Đã hoàn ứng"],["cancel","Đã huỷ"]];
+ h+='<div class="af-chips">'+tabs.map(function(t){var n=t[0]==="warn"?stats.warn:(t[0]==="done"?stats.done:0);return '<button class="af-chip'+(AF.tab===t[0]?" on":"")+'" onclick="AF.listTab(\''+t[0]+'\')">'+t[1]+(n?'<b>'+n+'</b>':"")+'</button>';}).join("")+'</div>';
+ h+='<div style="display:flex;gap:8px;margin:8px 0"><input class="inp" placeholder="Tìm mã phiếu, tên người, lý do, số tài khoản…" value="'+esc(AF.q)+'" oninput="AF.setQ(this.value)" style="flex:1;min-width:0"></div>';
+ var rows=all.filter(afListFilter).filter(afMatchQ).sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0);});
+ if(!rows.length)h+='<div class="card" style="padding:26px 16px;text-align:center;color:var(--mut,#7a7f8a)">Chưa có phiếu nào phù hợp. Bấm “Chứng từ tạm ứng” để lập đề nghị mới.</div>';
+ rows.forEach(function(c){h+=afCard(c);});
+ h+='</div><div class="botbar"><div class="botin" style="display:flex;gap:8px"><button class="bcbtn" style="flex:1;background:var(--card);border:1px solid var(--line)" onclick="AF.xlsx()">'+icon("download",18)+' Xuất Excel theo dõi</button><button class="bcbtn bcok" style="flex:1" onclick="AF.new()">'+icon("plus",18)+' Chứng từ tạm ứng</button></div></div>';
+ document.getElementById("app").innerHTML=h;
+}
+/* ---------- form 1: Chung tu tam ung ---------- */
+function afSgRows(sg,kind){
+ return sg.map(function(s,i){return '<div class="af-sgrow"><input class="inp" value="'+esc(s.cd)+'" placeholder="Chức danh ký" oninput="AF.sg('+i+',\'cd\',this.value)"><input class="inp" value="'+esc(s.ten)+'" placeholder="Họ và tên" oninput="AF.sg('+i+',\'ten\',this.value)"><button class="addbat" style="color:var(--red,#c0392b)" onclick="AF.sgDel('+i+')">'+icon("x",13)+'</button></div>';}).join("");
+}
+function afRowsTable(c,kind){
+ var h='<div class="af-rows"><table class="af-rowtbl"><thead><tr><th style="width:34px">STT</th><th>Nội dung</th><th style="width:56px">ĐVT</th><th style="width:56px">SL</th><th style="width:86px">Đơn giá</th><th style="width:96px">Thành tiền</th><th style="width:80px">Số HĐ</th><th style="width:80px">Mã NS</th><th style="width:34px"></th></tr></thead><tbody>';
+ c.rows.forEach(function(r,i){
+  h+='<tr><td style="text-align:center">'+(i+1)+'</td>'
+   +'<td><input value="'+esc(r.nd)+'" placeholder="Nội dung chi" oninput="AF.row('+i+',\'nd\',this.value)"></td>'
+   +'<td><input value="'+esc(r.dvt)+'" oninput="AF.row('+i+',\'dvt\',this.value)"></td>'
+   +'<td><input value="'+esc(r.sl)+'" inputmode="decimal" oninput="AF.row('+i+',\'sl\',this.value)" style="text-align:right"></td>'
+   +'<td><input value="'+esc(r.dg)+'" inputmode="decimal" oninput="AF.row('+i+',\'dg\',this.value)" style="text-align:right"></td>'
+   +'<td><input value="'+esc(r.tt)+'" inputmode="decimal" oninput="AF.row('+i+',\'tt\',this.value)" style="text-align:right"></td>'
+   +'<td><input value="'+esc(r.hd)+'" oninput="AF.row('+i+',\'hd\',this.value)"></td>'
+   +'<td><input value="'+esc(r.ma)+'" oninput="AF.row('+i+',\'ma\',this.value)"></td>'
+   +'<td><button class="addbat" style="color:var(--red,#c0392b)" onclick="AF.rowDel('+i+')" aria-label="Xoá dòng">'+icon("x",13)+'</button></td></tr>';
+ });
+ var tot=afTot(c.rows);
+ h+='<tr class="af-totalrow"><td></td><td colspan="4" style="text-align:right;font-weight:700">TỔNG CỘNG</td><td style="text-align:right"><b id="af-total">'+afMoney(tot)+'</b></td><td colspan="3"></td></tr></tbody></table></div>'
+  +'<button class="addbat" onclick="AF.rowAdd()">'+icon("plus",14)+' Thêm dòng</button>'
+  +'<div class="af-note" style="margin-top:8px"><b>Bằng chữ:</b> <i id="af-words">'+esc(soThanhChu(tot))+'./.</i><br>Thành tiền tự tính từ SL × Đơn giá nếu để trống cột Thành tiền.</div>';
+ return h;
+}
+function afTuEdit(){
+ var c=AF.cur;if(!c){AF.cur=afNew();c=AF.cur;}
+ var d=afDue(c);
+ var h=afTop(c.code||"Chứng từ tạm ứng","adv");
+ h+='<div class="wrap af-pad">';
+ if(d)h+='<div class="af-warn" style="background:#fff;border-color:#e8d9b4"><div class="wh" style="color:#9a6b12">'+icon("bell",16)+' <span>'+d.lb+(c.han?' (hạn '+afFmt(c.han)+')':" — đặt hạn bên dưới để được nhắc")+'</span></div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">1. Người đề nghị</div><div class="af-grid2">'
+  +afField("Họ và tên người dự trù",'<input class="inp" list="afStaff" value="'+esc(c.ten)+'" oninput="AF.f(\'ten\',this.value)" onchange="AF.fillStaff(this.value)">')
+  +afField("Khoa / Phòng",'<input class="inp" value="'+esc(c.bp)+'" oninput="AF.f(\'bp\',this.value)">')
+  +afField("Chức vụ",'<input class="inp" value="'+esc(c.cv)+'" oninput="AF.f(\'cv\',this.value)">')
+  +afField("Đơn vị",'<input class="inp" value="'+esc(c.dv)+'" oninput="AF.f(\'dv\',this.value)">')
+  +afField("Số phiếu (ghi ngoài, nếu có)",'<input class="inp" value="'+esc(c.sp)+'" oninput="AF.f(\'sp\',this.value)">')
+  +afField("Tháng đề nghị",'<input class="inp" value="'+esc(c.thang)+'" oninput="AF.f(\'thang\',this.value)" placeholder="yyyy-mm">')
+  +'</div>'
+  +afField("Lý do tạm ứng",'<textarea class="inp" rows="2" oninput="AF.f(\'lyDo\',this.value)">'+esc(c.lyDo)+'</textarea>',true)
+  +afField("Hình thức tạm ứng",'<div class="af-chips">'+[["Tiền mặt"],["Chuyển khoản"]].map(function(o){return '<button type="button" class="af-chip'+(c.ht===o[0]?" on":"")+'" onclick="AF.f(\'ht\',\''+o[0]+'\')">'+o[0]+'</button>';}).join("")+'</div>',true)
+  +'<datalist id="afStaff">'+(db.staff||[]).filter(function(s){return s&&s.ten&&s.active!==false;}).map(function(s){return '<option value="'+esc(s.ten)+'">';}).join("")+'</datalist>'
+  +afField("Hạn hoàn ứng (dateline thực hiện)",'<input type="date" class="inp" value="'+esc(c.han)+'" oninput="AF.f(\'han\',this.value)">',true)
+  +'</div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">2. Chi tiết các nội dung</div>'+afRowsTable(c,"tu")+'</div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">3. Người thụ hưởng</div><div class="af-grid2">'
+  +afField("Người thụ hưởng",'<input class="inp" value="'+esc(c.th)+'" oninput="AF.f(\'th\',this.value)">')
+  +afField("CMND (nếu trả tiền mặt)",'<input class="inp" value="'+esc(c.cmnd)+'" oninput="AF.f(\'cmnd\',this.value)">')
+  +afField("Số tài khoản NH (nếu chuyển khoản)",'<input class="inp" value="'+esc(c.tk)+'" oninput="AF.f(\'tk\',this.value)">')
+  +afField("Tại ngân hàng",'<input class="inp" value="'+esc(c.nh)+'" oninput="AF.f(\'nh\',this.value)">')
+  +afField("Chi nhánh",'<input class="inp" value="'+esc(c.cn)+'" oninput="AF.f(\'cn\',this.value)">')
+  +'</div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">4. Chứng từ kèm theo (số lượng từng loại)</div><div class="af-grid2">'
+  +afField("1. Hoá đơn VAT",'<input class="inp" inputmode="numeric" value="'+(c.ct.hd||"")+'" oninput="AF.ct(\'hd\',this.value)">')
+  +afField("2. Biên bản giao nhận",'<input class="inp" inputmode="numeric" value="'+(c.ct.bb||"")+'" oninput="AF.ct(\'bb\',this.value)">')
+  +afField("3. Phiếu nhập kho",'<input class="inp" inputmode="numeric" value="'+(c.ct.pk||"")+'" oninput="AF.ct(\'pk\',this.value)">')
+  +'</div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">5. Người ký trình phiếu</div>'+afSgRows(c.sg,"tu")
+  +'<button class="addbat" onclick="AF.sgAdd()">'+icon("plus",14)+' Thêm người ký</button></div>';
+ if(c.status==="pending"||c.status==="draft")h+='<div class="af-actions"><button class="addbat" onclick="AF.markIssued(\''+c.id+'\')">'+icon("check",14)+' Đánh dấu đã chi tạm ứng</button></div>';
+ h+='</div>';
+ h+='<div class="botbar"><div class="botin" style="display:flex;gap:8px"><button class="bcbtn" style="flex:1;background:var(--card);border:1px solid var(--line)" onclick="AF.previewTu()">'+icon("eye",18)+' Xem trước phiếu</button>'
+  +'<button class="bcbtn" style="flex:1;background:var(--card);border:1px solid var(--line)" onclick="AF.wordTu()">'+icon("download",18)+' Tải Word</button>'
+  +(c.status==="issued"||c.status==="settled"
+   ?'<button class="bcbtn bcok" style="flex:1" onclick="AF.toSet(\''+c.id+'\')">'+icon("swap",18)+' Chuyển sang giấy thanh toán tạm ứng</button>'
+   :'<button class="bcbtn bcok" style="flex:1" onclick="AF.submitTu()">'+icon("check",18)+' Trình đề nghị tạm ứng</button>')
+  +'</div></div>';
+ document.getElementById("app").innerHTML=h;
+}
+/* ---------- form 2: Giay thanh toan tam ung ---------- */
+function afSetEdit(){
+ var s=AF.settCur;if(!s)return;var p=afFind(AF.fromId);var ch=afSetCh(s);
+ var h=afTop(s.code||"Giấy thanh toán tạm ứng","adv");
+ h+='<div class="wrap af-pad">';
+ if(p)h+='<div class="card" style="background:#f3f7fc;border-color:#cfe0f2"><div class="af-meta"><span>Về phiếu tạm ứng <b>'+esc(p.code)+'</b></span><span>Người dự trù: <b>'+esc(p.ten||"—")+'</b></span><span>Đã tạm ứng: <b>'+afMoney(s.daTU)+'</b></span></div><div class="af-actions" style="border-top:0;padding-top:6px"><button class="addbat" onclick="AF.edit(\''+p.id+'\')">Về chứng từ tạm ứng</button></div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">1. Người và lý do thanh toán</div><div class="af-grid2">'
+  +afField("Họ và tên người dự trù",'<input class="inp" list="afStaff" value="'+esc(s.ten)+'" oninput="AF.set(\'ten\',this.value)">')
+  +afField("Khoa / Phòng",'<input class="inp" value="'+esc(s.bp)+'" oninput="AF.set(\'bp\',this.value)">')
+  +'</div>'
+  +afField("Lý do thanh toán / hoàn ứng",'<textarea class="inp" rows="2" oninput="AF.set(\'lyDo\',this.value)">'+esc(s.lyDo)+'</textarea>',true)
+  +afField("Hình thức thanh toán",'<div class="af-chips">'+[["Tiền mặt"],["Chuyển khoản"]].map(function(o){return '<button type="button" class="af-chip'+(s.ht===o[0]?" on":"")+'" onclick="AF.set(\'ht\',\''+o[0]+'\')">'+o[0]+'</button>';}).join("")+'</div>',true)
+  +'<datalist id="afStaff">'+(db.staff||[]).filter(function(x){return x&&x.ten&&x.active!==false;}).map(function(x){return '<option value="'+esc(x.ten)+'">';}).join("")+'</datalist></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">2. Chi tiết các nội dung thực chi</div>'+afRowsTable(s,"set")+'</div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">3. Đối chiếu số tiền tạm ứng</div>'
+  +'<div class="af-rec"><span>Số tiền đã tạm ứng</span><b>'+afMoney(s.daTU)+'</b></div>'
+  +'<div class="af-rec"><span>Số tiền giữ lại bảo hành công trình</span><span style="text-align:right"><input class="inp" inputmode="decimal" style="max-width:160px;text-align:right" value="'+(s.gBH||"")+'" oninput="AF.set(\'gBH\',this.value)"></span></div>'
+  +'<div class="af-rec"><span>Tổng chi thực tế</span><b id="af-set-total">'+afMoney(ch.thuc)+'</b></div>'
+  +'<div class="af-rec chi"><span>Số tiền chi thêm (thực chi nhiều hơn tạm ứng)</span><b id="af-chi">'+afMoney(ch.chi)+'</b></div>'
+  +'<div class="af-rec hoan"><span>Số tiền hoàn trả quỹ (thực chi ít hơn tạm ứng, sau giữ lại BH)</span><b id="af-hoan">'+afMoney(ch.hoan)+'</b></div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">4. Người thụ hưởng</div><div class="af-grid2">'
+  +afField("Người thụ hưởng",'<input class="inp" value="'+esc(s.th)+'" oninput="AF.set(\'th\',this.value)">')
+  +afField("CMND (nếu trả tiền mặt)",'<input class="inp" value="'+esc(s.cmnd)+'" oninput="AF.set(\'cmnd\',this.value)">')
+  +afField("Số tài khoản NH",'<input class="inp" value="'+esc(s.tk)+'" oninput="AF.set(\'tk\',this.value)">')
+  +afField("Tại ngân hàng",'<input class="inp" value="'+esc(s.nh)+'" oninput="AF.set(\'nh\',this.value)">')
+  +afField("Chi nhánh",'<input class="inp" value="'+esc(s.cn)+'" oninput="AF.set(\'cn\',this.value)">')
+  +'</div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">5. Chứng từ kèm theo</div><div class="af-grid2">'
+  +afField("1. Hoá đơn VAT",'<input class="inp" inputmode="numeric" value="'+(s.ct.hd||"")+'" oninput="AF.setCt(\'hd\',this.value)">')
+  +afField("2. Biên bản giao nhận",'<input class="inp" inputmode="numeric" value="'+(s.ct.bb||"")+'" oninput="AF.setCt(\'bb\',this.value)">')
+  +afField("3. Phiếu nhập kho",'<input class="inp" inputmode="numeric" value="'+(s.ct.pk||"")+'" oninput="AF.setCt(\'pk\',this.value)">')
+  +'</div></div>';
+ h+='<div class="card"><div class="lbl" style="font-weight:800">6. Người ký giấy thanh toán</div>'+afSgRows(s.sg,"set")
+  +'<button class="addbat" onclick="AF.sgAddSet()">'+icon("plus",14)+' Thêm người ký</button></div>';
+ h+='</div>';
+ h+='<div class="botbar"><div class="botin" style="display:flex;gap:8px"><button class="bcbtn" style="flex:1;background:var(--card);border:1px solid var(--line)" onclick="AF.previewSet()">'+icon("eye",18)+' Xem trước phiếu</button>'
+  +'<button class="bcbtn" style="flex:1;background:var(--card);border:1px solid var(--line)" onclick="AF.wordSet()">'+icon("download",18)+' Tải Word</button>'
+  +'<button class="bcbtn bcok" style="flex:1" onclick="AF.setDone()">'+icon("check",18)+' Hoàn ứng xong — lưu giấy thanh toán</button></div></div>';
+ document.getElementById("app").innerHTML=h;
+}
+/* ---------- in / xuat: 2 mau giay A4 ---------- */
+function afHead(maCode,sp,title,sub){
+ return '<table class="hdrtbl"><tr><td width="50%"><b>MEDDENTAL</b><br>'+maCode+'</td><td width="50%" class="center">'+sp+'</td></tr></table>'
+ +'<h1>'+title+'</h1>'+(sub?'<div class="center it">'+sub+'</div>':'');
+}
+function afInfoRow(l,v){return '<tr><td>'+l+'</td><td>'+esc(v==null?"":v)+'</td></tr>';}
+function afRowsDoc(rows){
+ var h='<table class="b"><tr><th style="width:6%">STT</th><th>Nội dung</th><th style="width:8%">ĐVT</th><th style="width:7%">SL</th><th style="width:12%">Đơn giá</th><th style="width:14%">Thành tiền</th><th style="width:12%">Số HĐ</th><th style="width:10%">Mã NS</th></tr>';
+ rows.forEach(function(r,i){
+  h+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(r.nd)+'</td><td class="c">'+esc(r.dvt)+'</td><td class="c">'+esc(r.sl)+'</td>'
+   +'<td class="r">'+(r.dg?afNum(r.dg).toLocaleString("vi-VN"):"")+'</td><td class="r">'+afRowAmt(r).toLocaleString("vi-VN")+'</td>'
+   +'<td class="c">'+esc(r.hd)+'</td><td class="c">'+esc(r.ma)+'</td></tr>';
+ });
+ var tot=afTot(rows);
+ h+='<tr><td></td><td colspan="4" class="c"><b>TỔNG CỘNG</b></td><td class="r"><b>'+tot.toLocaleString("vi-VN")+'</b></td><td colspan="2"></td></tr></table>';
+ return h;
+}
+function afSign(sg){
+ var h='<table class="sign" width="100%"><tr>';
+ sg.forEach(function(s){h+='<td><b>'+esc(s.cd)+'</b></td>';});
+ h+='</tr><tr>';sg.forEach(function(){h+='<td style="height:54px"></td>';});
+ h+='</tr><tr>';sg.forEach(function(s){h+='<td><b>'+esc(s.ten||"")+'</b></td>';});
+ h+='</tr></table>';return h;
+}
+function afDateRight(){var d=new Date();return '<p class="r it" style="margin-right:24pt">Hà Nội, ngày '+d.getDate()+' tháng '+(d.getMonth()+1)+' năm '+d.getFullYear()+'</p>';}
+function afTuDoc(c){
+ var rows=c.rows||[],tot=afTot(rows);
+ var body=afHead("Mã TƯ: "+esc(c.code||""),"Số phiếu: "+esc(c.sp||""),"CHỨNG TỪ TẠM ỨNG",afThangLabel(c))
+  +'<table class="f">'+afInfoRow("Họ và tên người dự trù:",c.ten)+afInfoRow("Khoa/Phòng:",c.bp)
+  +afInfoRow("Lý do tạm ứng:",c.lyDo)+afInfoRow("Hình thức tạm ứng:",c.ht)+afInfoRow("Đơn vị:",c.dv)
+  +afInfoRow("Thời gian hoàn ứng (hạn thanh toán):",c.han?afFmt(c.han):"")+'</table>'
+  +'<p><b>CHI TIẾT CÁC NỘI DUNG:</b></p>'+afRowsDoc(rows)
+  +'<p><b>Bằng chữ:</b> <i>'+esc(soThanhChu(tot))+'./.</i></p>'
+  +'<p><b>Người thụ hưởng: '+esc(c.th||"")+'</b></p>'
+  +'<p>CMND (Nếu tạm ứng tiền mặt): '+esc(c.cmnd)+'</p>'
+  +'<p>Số tài khoản ngân hàng (Nếu chuyển khoản): '+esc(c.tk)+'</p>'
+  +'<p><b>Tại ngân hàng: '+esc(c.nh)+'</b> &nbsp; Chi nhánh: '+esc(c.cn)+'</p>'
+  +'<p>Chứng từ kèm theo: 1. Hoá đơn VAT: '+esc(c.ct.hd||0)+' &nbsp; 2. Biên bản giao nhận: '+esc(c.ct.bb||0)+' &nbsp; 3. Phiếu nhập kho: '+esc(c.ct.pk||0)+'</p>'
+  +afDateRight()+afSign(c.sg||[]);
+ return docWrap("Chứng từ tạm ứng – "+(c.code||""),body,"A4");
+}
+function afSetDoc(s,p){
+ var ch=afSetCh(s);
+ var body=afHead("Mã TT: "+esc(s.code||""),"Số phiếu: "+esc(s.sp||""),"GIẤY THANH TOÁN TẠM ỨNG",p?afThangLabel(p):"")
+  +'<table class="f">'+afInfoRow("Họ và tên người dự trù:",s.ten)+afInfoRow("Khoa/Phòng:",s.bp)
+  +afInfoRow("Lý do thanh toán:",s.lyDo)+afInfoRow("Hình thức thanh toán:",s.ht)+'</table>'
+  +'<p><b>CHI TIẾT CÁC NỘI DUNG THỰC CHI:</b></p>'+afRowsDoc(s.rows)
+  +'<p><b>Bằng chữ:</b> <i>'+esc(soThanhChu(ch.thuc))+'./.</i></p>'
+  +'<table class="f">'
+  +afInfoRow("Số tiền đã tạm ứng:",afMoney(s.daTU))
+  +afInfoRow("Số tiền giữ lại bảo hành công trình:",afMoney(afNum(s.gBH)))
+  +afInfoRow("Số tiền chi thêm (thực chi nhiều hơn tạm ứng):",afMoney(ch.chi))
+  +afInfoRow("Số tiền hoàn trả quỹ (thực chi ít hơn tạm ứng, sau giữ lại BH):",afMoney(ch.hoan))+'</table>'
+  +'<p><b>Người thụ hưởng: '+esc(s.th||"")+'</b></p><p>CMND (Nếu trả tiền mặt): '+esc(s.cmnd)+'</p>'
+  +'<p>Số tài khoản ngân hàng: '+esc(s.tk)+'</p><p><b>Tại ngân hàng: '+esc(s.nh)+'</b> &nbsp; Chi nhánh: '+esc(s.cn)+'</p>'
+  +'<p>Chứng từ kèm theo: 1. Hoá đơn VAT: '+esc(s.ct.hd||0)+' &nbsp; 2. Biên bản giao nhận: '+esc(s.ct.bb||0)+' &nbsp; 3. Phiếu nhập kho: '+esc(s.ct.pk||0)+'</p>'
+  +afDateRight()+afSign(s.sg||[]);
+ return docWrap("Giấy thanh toán tạm ứng – "+(s.code||""),body,"A4");
+}
+/* ---------- action methods ---------- */
+AF.f=function(k,v){var c=AF.cur;if(!c)return;c[k]=v;c.updatedAt=Date.now();afSave();};
+AF.fillStaff=function(name){var t=norm(name||""),s=null;(db.staff||[]).forEach(function(x){if(!s&&x&&x.active!==false&&norm(x.ten)===t)s=x;});if(!s)return;var c=AF.cur;if(!c)return;if(s.chiNhanh)c.bp=s.chiNhanh;var cv=s.chucVu||(s.ex&&s.ex.chucVu)||"";if(cv)c.cv=cv;afSave();render();};
+AF.ct=function(k,v){var c=AF.cur;if(!c)return;c.ct[k]=afNum(v);afSave();};
+AF.active=function(){return route.view==="advSet"?AF.settCur:AF.cur;};
+AF.row=function(i,k,v){var s=AF.active();if(!s||!s.rows[i])return;s.rows[i][k]=v;s.updatedAt=Date.now();afSave();AF.sumRefresh();};
+AF.rowAdd=function(){var s=AF.active();if(!s)return;s.rows.push(afRow());afSave();render();};
+AF.rowDel=function(i){var s=AF.active();if(!s)return;if(s.rows.length<=1){toast("Cần giữ ít nhất một dòng");return;}s.rows.splice(i,1);afSave();render();};
+AF.sumRefresh=function(){
+ if(route.view==="advSet"&&AF.settCur){var ch=afSetCh(AF.settCur);var e=document.getElementById("af-set-total");if(e)e.textContent=afMoney(ch.thuc);var c1=document.getElementById("af-chi");if(c1)c1.textContent=afMoney(ch.chi);var c2=document.getElementById("af-hoan");if(c2)c2.textContent=afMoney(ch.hoan);return;}
+ var c=AF.cur;if(!c)return;var t=afTot(c.rows);var el=document.getElementById("af-total");if(el)el.textContent=afMoney(t);var w=document.getElementById("af-words");if(w)w.textContent=soThanhChu(t)+"./.";
+};
+AF.sg=function(i,k,v){var s=AF.active();if(s&&s.sg[i]){s.sg[i][k]=v;afSave();}};
+AF.sgDel=function(i){var s=AF.active();if(s&&s.sg){s.sg.splice(i,1);afSave();render();}};
+AF.sgAdd=function(){var s=AF.active();if(!s)return;s.sg.push({cd:"",ten:""});afSave();render();};
+AF.submitTu=function(){
+ var c=AF.cur;if(!c)return;
+ if(!(c.ten||"").trim()){toast("Nhập họ và tên người dự trù trước khi trình");return;}
+ if(!afTot(c.rows)){toast("Nhập ít nhất một nội dung có số tiền đề nghị");return;}
+ if(!c.han)toast("Chưa đặt hạn hoàn ứng: phiếu sẽ nằm trong nhóm “Cần chú ý” cho đến khi đủ hạn");
+ audit("tam-ung",c.code,{status:c.status},{status:"pending"});c.status="pending";c.updatedAt=Date.now();afSave();toast("Đã trình đề nghị tạm ứng");render();
+};
+AF.previewTu=function(){var c=AF.cur;if(!c)return;printPreviewHtml(afTuDoc(c));};
+AF.docTu=function(){return afTuDoc(AF.cur||{});};
+AF.wordTu=function(){var c=AF.cur;if(!c)return;exportDocHtml(afTuDoc(c),"ChungTu_TamUng_"+String(c.code||"").replace(/[^\w]/g,"")+".doc");};
+AF.set=function(k,v){var s=AF.settCur;if(!s)return;s[k]=v;afSave();if(k==="gBH")AF.sumRefresh();};
+AF.setCt=function(k,v){var s=AF.settCur;if(!s)return;s.ct[k]=afNum(v);afSave();};
+AF.setDone=function(){
+ var s=AF.settCur,p=afFind(AF.fromId);
+ if(!s)return;
+ if(!(s.ten||"").trim()){toast("Nhập họ tên người dự trù cho giấy thanh toán");return;}
+ if(!p){toast("Không thấy phiếu tạm ứng gốc — không thể lưu hoàn ứng");return;}
+ s.status="done";s.doneAt=Date.now();p.sett=s;p.status="settled";p.updatedAt=Date.now();
+ audit("tam-ung-thanh-toan",s.code,{parent:p.code},{daTU:s.daTU,thuc:afTot(s.rows)});
+ afSave();toast("Đã lưu giấy thanh toán tạm ứng: phiếu gốc chuyển sang “Đã hoàn ứng”");A.go("adv");
+};
+AF.previewSet=function(){var s=AF.settCur;if(!s)return;printPreviewHtml(afSetDoc(s,afFind(AF.fromId)));};
+AF.docSet=function(){return afSetDoc(AF.settCur||{},afFind(AF.fromId));};
+AF.wordSet=function(){var s=AF.settCur;if(!s)return;exportDocHtml(afSetDoc(s,afFind(AF.fromId)),"GiaThanhToan_TamUng_"+String(s.code||"").replace(/[^\w]/g,"")+".doc");};
+AF.xlsx=function(){
+ if(typeof ExcelJS==="undefined"){kkNeed(["exceljs"],function(){AF.xlsx();});return;}
+ var wb=new ExcelJS.Workbook();var ws=wb.addWorksheet("THEO DOI TAM UNG",{views:[{state:"frozen",ySplit:4}]});
+ var thin={style:"thin",color:{argb:"FF8C96A8"}},bd={top:thin,left:thin,bottom:thin,right:thin};
+ var Ct={horizontal:"center",vertical:"middle",wrapText:true},Lf={horizontal:"left",vertical:"middle",wrapText:true},R={horizontal:"right",vertical:"middle"};
+ ws.mergeCells("A1:L1");ws.getCell("A1").value="MEDDENTAL — THEO DOI TAM UNG (DE NGHI + HOAN UNG)";ws.getCell("A1").font={name:"Times New Roman",size:14,bold:true};ws.getCell("A1").alignment=Ct;
+ ws.mergeCells("A2:L2");var d=new Date();ws.getCell("A2").value="Lập ngày "+d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear();ws.getCell("A2").alignment=Ct;
+ ["STT","Mã phiếu","Người dự trù","Phòng ban","Lý do","Hình thức","Số tạm ứng","Hạn hoàn ứng","Còn lại (ngày)","Trạng thái","Thực chi hoàn ứng","Ghi chú"].forEach(function(h,j){var c=ws.getCell(3,j+1);c.value=h;c.font={name:"Times New Roman",bold:true,color:{argb:"FFFFFFFF"},size:10.5};c.alignment=Ct;c.border=bd;c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF1F4E79"}};});
+ var order={over:0,today:1,soon:2,none:3,ok:4};
+ var rows=afDb().slice().sort(function(a,b){var da=afDue(a),db2=afDue(b);var ka=da?(order[da.k]==null?9:order[da.k]):8,kb=db2?(order[db2.k]==null?9:order[db2.k]):8;return ka-kb||((b.createdAt||0)-(a.createdAt||0));});
+ var r=4,totTU=0,totThuc=0;
+ rows.forEach(function(c,i){
+  var d=afDue(c),ch=c.sett?afSetCh(c.sett):null;
+  var vals=[i+1,c.code||"",c.ten||"",c.bp||"",c.lyDo||"",c.ht||"",afTot(c.rows),c.han?afFmt(c.han):"",d?(d.d==null?"Chưa đặt hạn":String(d.d)):"—",(AF_ST[c.status]||{}).lb||"",ch?ch.thuc:"",d?d.lb:""];
+  vals.forEach(function(v,j){var c2=ws.getCell(r,j+1);c2.value=v;c2.border=bd;c2.font={name:"Times New Roman",size:10.5};c2.alignment=(j===6||j===10)?R:(j===0||j===8||j===9)?Ct:Lf;if(j===6||j===10)c2.numFmt="#,##0";});
+  totTU+=afTot(c.rows);if(ch)totThuc+=ch.thuc;
+  if(d&&(d.k==="over"||d.k==="today"))for(var j=1;j<=12;j++)ws.getCell(r,j).fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFFDECEC"}};
+  r++;
+ });
+ ws.getCell(r,6).value="TỔNG CỘNG";ws.getCell(r,6).font={name:"Times New Roman",bold:true};
+ ws.getCell(r,7).value=totTU;ws.getCell(r,7).numFmt="#,##0";ws.getCell(r,11).value=totThuc;ws.getCell(r,11).numFmt="#,##0";
+ [7,11].forEach(function(j){ws.getCell(r,j).font={name:"Times New Roman",bold:true};});
+ [5,16,20,18,34,12,14,12,12,18,14,22].forEach(function(w,j){ws.getColumn(j+1).width=w;});
+ xlPrint(ws,null,true);
+ payOut(wb,"TheoDoiTamUng_"+d.getFullYear()+("0"+(d.getMonth()+1)).slice(-2)+("0"+d.getDate()).slice(-2)+".xlsx");
+};
+/* ---------- hanh dong chung ---------- */
+AF.rerender=function(){render();};
+AF.listTab=function(t){AF.tab=t;render();};
+AF.setQ=function(v){AF.q=v;render();};
+AF.new=function(){var c=afNew();AF.cur=c;route={view:"advEdit"};render();toast("Nhập chứng từ tạm ứng, nhớ đặt hạn hoàn ứng");};
+AF.edit=function(id){var c=afFind(id);if(!c)return;AF.cur=c;route={view:"advEdit"};render();};
+AF.openSet=function(id){var c=afFind(id);if(!c||!c.sett)return;AF.settCur=c.sett;AF.fromId=id;route={view:"advSet"};render();};
+AF.toSet=function(id){
+ var c=afFind(id);if(!c)return;
+ if(c.sett){AF.openSet(id);return;}
+ var s={id:"tt"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),
+  code:nextSoVanBan("TT"),createdAt:Date.now(),doneAt:0,
+  ten:c.ten,bp:c.bp,cv:c.cv,lyDo:"Hoàn ứng chi phí: "+c.lyDo,ht:c.ht,
+  rows:JSON.parse(JSON.stringify(c.rows||[afRow()])),
+  daTU:afTot(c.rows),gBH:0,
+  th:c.th,cmnd:c.cmnd,tk:c.tk,nh:c.nh,cn:c.cn,
+  ct:Object.assign({hd:0,bb:0,pk:0},c.ct||{}),sg:afSgSet(),status:"draft"};
+ AF.settCur=s;AF.fromId=id;c.sett=s;afSave();route={view:"advSet"};render();
+};
+AF.markIssued=function(id){
+ var c=afFind(id);if(!c)return;
+ if(c.status==="pending"||c.status==="draft"){audit("tam-ung",c.code,{status:c.status},{status:"issued"});c.status="issued";c.updatedAt=Date.now();afSave();toast("Đã đánh dấu: phiếu tạm ứng đã chi tiền");render();}
+};
+AF.cancel=function(id){
+ var c=afFind(id);if(!c)return;
+ if(!confirm("Đánh dấu huỷ phiếu “"+(c.code||id)+"”? Số liệu vẫn giữ trong danh sách."))return;
+ audit("tam-ung",c.code,{status:c.status},{status:"cancel"});c.status="cancel";c.updatedAt=Date.now();afSave();render();
+};
+AF.restore=function(id){
+ var c=afFind(id);if(!c)return;c.status="pending";c.updatedAt=Date.now();afSave();render();
+};
+AF.del=function(id){
+ var c=afFind(id);if(!c)return;
+ if(!confirm("Xoá vĩnh viễn phiếu “"+(c.code||id)+"” và giấy thanh toán kèm theo?"))return;
+ db.adv=afDb().filter(function(x){return x.id!==id;});afSave();render();
+};
+/* ---------- dieu huong man hinh ---------- */
+window.renderAdv=function(){
+ if(route.view==="advEdit"){if(!AF.cur){AF.cur=afNew();}afTuEdit();return;}
+ if(route.view==="advSet"){if(!AF.settCur){AF.listTab("done");afList();return;}afSetEdit();return;}
+ afList();
+};
+window.AF=AF;
+/* ---------- menu: them muc vao nhom Bieu mau hanh chinh ---------- */
+if(typeof navGroups==="function"){
+ var __ng=navGroups;
+ navGroups=function(){
+  var g=__ng.apply(this,arguments);
+  g.forEach(function(gr){
+   if(gr.k==="hs"&&Array.isArray(gr.subs)){
+    var n=afStats().warn;
+    gr.subs.push({cap:"Tạm ứng quỹ"});
+    gr.subs.push({label:"Chứng từ tạm ứng",desc:"Đề nghị tạm ứng và theo dõi hạn hoàn ứng",cnt:n||undefined,hot:!!n,act:"A.drawerClose();A.go('adv')",on:["adv","advEdit"].indexOf(route.view)>=0});
+    gr.subs.push({label:"Giấy thanh toán tạm ứng",desc:"Hoàn ứng chi tiêu sau khi đã tạm ứng",act:"A.drawerClose();AF.listTab('done');A.go('adv')",on:route.view==="advSet"});
+    if(["adv","advEdit","advSet"].indexOf(route.view)>=0)gr.on=true;
+   }
+  });
+  return g;
+ };
+}
+})();
+</script>
+
 <!-- MedDental UI system · 2026113010 · presentation only; no persisted data changes -->
 <style id="md-ui-css">
 /* Legacy skins use !important. A named component layer gives these aliases a
@@ -21504,7 +21985,7 @@ document.addEventListener('keydown',function(e){
     if(list.length){var first=list[0],last=list[list.length-1];if(e.shiftKey&&t===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&t===last){e.preventDefault();first.focus();}}
   }
 });
-window.MD_UI={version:'2026113010',sync:sync};
+window.MD_UI={version:'2026120103',sync:sync};
 })();
 </script>
 
