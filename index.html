@@ -22095,6 +22095,11 @@ window.renderRecon=function(){if(typeof __rr==="function")__rr.apply(this,argume
 .rx-chip.on{background:var(--sky-bg);border-color:var(--sky-ln);color:var(--sky)}
 .rx-chip b{margin-left:5px;font-size:12px}
 .rx-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin-bottom:16px}
+.rx-importbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px}
+.rx-importbar .rx-scope-label{display:flex;gap:10px;align-items:flex-start;font-size:13px}
+.rx-importbar input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--sky)}
+.rx-scope-state{font-size:12px;color:var(--mut);white-space:nowrap}
+@media(max-width:680px){.rx-importbar{align-items:flex-start}.rx-scope-state{white-space:normal}}
 .rx-toolbar .btn{width:auto;display:inline-flex;flex:0 0 auto;margin:0;padding:9px 13px;font-size:13px}
 .rx-case-actions .btn{width:auto;flex:0 0 auto;padding:7px 10px;font-size:12px}
 .rx-drawer-head .btn{width:auto;flex:0 0 auto;padding:8px 12px}
@@ -22172,15 +22177,16 @@ function rxStats(){
  +rxStat("mismatch","Có sai lệch",c.mismatch,"Chênh SL, sai vật tư hoặc thiếu/ thừa phiếu","gray","")
  +'</section>';
 }
-function rxImportScope(){
+function rxImportBar(){
  var checked=!!RC.rxCleanMonth,specific=RC.th!=="Tất cả";
- return '<div class="card rcx-card" style="margin-bottom:12px"><div class="rcsec">Phạm vi khi nhập file</div>'
- +'<label style="display:flex;gap:9px;align-items:flex-start;font-size:13px"><input type="checkbox" style="margin-top:3px" onchange="A.rxImpClean(this.checked)"'+(checked?" checked":"")+'>'
- +'<span><b>Chỉ thay thế dữ liệu của tháng đang chọn</b><div class="rcx-hint">Xóa các dòng cũ thuộc tháng đang lọc trước khi nhập file mới; các tháng khác được giữ nguyên. Chế độ nhập sẽ chuyển thành <b>Bổ sung / điều chỉnh</b>. '
- +(specific?('Đang áp cho <b>Tháng '+esc(RC.th)+'</b>.'):'<b>Hãy chọn một tháng cụ thể ở bộ lọc phía trên; khi đang là “Tất cả tháng”, app sẽ không xóa dữ liệu.</b>')+'</div></span></label></div>';
+ var state=checked?(specific?('Đang bật: làm mới <b>Tháng '+esc(RC.th)+'</b>; giữ nguyên tháng khác.'):'Đang ở “Tất cả tháng”: chưa xóa, hãy chọn một tháng cụ thể.'):'Đang mặc định: thêm / cập nhật, không xóa dữ liệu cũ.';
+ return '<section class="rx-panel rx-importbar"><label class="rx-scope-label"><input type="checkbox" onchange="A.rxImpClean(this.checked)"'+(checked?" checked":"")+'><span><b>Thay thế đúng tháng đang chọn khi nhập file mới</b><div class="rcx-hint">Tích để app xóa các dòng cũ thuộc tháng đang lọc trước khi nạp file; các tháng khác được giữ nguyên. Bỏ tích nếu chỉ muốn bổ sung hoặc sửa dòng trùng.</div></span></label><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="rx-scope-state">'+state+'</span><button class="btn btn-outline" onclick="A.rxPanel(\'import\')">Mở khu nhập liệu</button></div></section>';
+}
+function rxImportNote(){
+ return '<div class="rcx-hint" style="margin-bottom:10px">Nếu muốn làm mới đúng tháng, hãy kiểm tra ô <b>“Thay thế đúng tháng đang chọn”</b> ngay phía trên khu danh sách. Chế độ <b>Thay thế dữ liệu cũ</b> trong bộ chọn bên dưới sẽ xóa toàn bộ dữ liệu, không theo tháng.</div>';
 }
 function rxToolbar(){
- return '<section class="rx-toolbar"><label class="btn btn-primary">↥ Cập nhật dữ liệu từ file<input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="A.rcQuick(this)"></label>'
+ return '<section class="rx-toolbar"><button class="btn btn-primary" onclick="A.rxPanel(\'import\')">↥ Cập nhật dữ liệu từ file</button>'
  +'<button class="btn btn-outline" onclick="A.rcRow(0,-1)">＋ Thêm doanh thu</button>'
  +'<button class="btn btn-outline" onclick="A.rcRefresh()">↻ Đối chiếu lại</button><span class="rx-tool-sep"></span>'
  +'<button class="btn btn-primary" onclick="A.rcExportDiff()">⬇ Xuất danh sách ca lệch</button>'
@@ -22248,7 +22254,7 @@ function rxDetail(){
 function rxPanelBody(){
  var k=RC.rxPanel;if(!k)return "";
  var body="";
- if(k==="import"){body=(A.rcxMonthCard?A.rcxMonthCard():"")+rxImportScope()+rcViewImp();}
+ if(k==="import"){body=(A.rcxMonthCard?A.rcxMonthCard():"")+rxImportNote()+rcViewImp();}
  else if(k==="check"){body=(A.rcxQualityCard?A.rcxQualityCard():"")+rcViewChk();}
  else if(k==="config"){body=rcViewMap();}
  else if(k==="report"){body=(A.rcxLockCard?A.rcxLockCard():"")+(A.rcxExportCard?A.rcxExportCard():"")+rcViewApx();}
@@ -22261,7 +22267,7 @@ function rxRender(){
  var R=rcDb(),t=rcScopeTxt();
  var h='<div class="topbar"><div class="trow wrap"><button class="back" onclick="A.go(\'dchub\')" aria-label="Quay lại">‹</button><h1 class="ttl">Đối chiếu doanh thu – xuất kho</h1></div></div><div class="wrap rx-shell">'
  +'<header class="rx-hero"><div><h2 class="rx-title">Đối chiếu doanh thu – xuất kho</h2><p class="rx-desc">Kiểm tra sự khớp giữa doanh thu dịch vụ và vật tư xuất kho; làm nổi bật ca chưa duyệt, sai lệch số lượng, vật tư chưa đúng định mức và phiếu cần xem lại.</p></div><div class="rx-hero-badge">Đang hoạt động · '+esc(t.cs)+' · '+esc(t.th)+'</div></header>'
- +rxFilters()+rxStats()+rxSearchChips()+rxToolbar()+'<div>'+rxList()+'</div></div>'+rxDetail()+rxPanelBody();
+ +rxFilters()+rxStats()+rxSearchChips()+rxToolbar()+rxImportBar()+'<div>'+rxList()+'</div></div>'+rxDetail()+rxPanelBody();
  document.getElementById("app").innerHTML=h;
 }
 function rxRowMo(r){return r.mo||(rcDate(r.ngay)||{}).m||null;}
