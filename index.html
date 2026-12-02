@@ -22096,12 +22096,47 @@ window.renderRecon=function(){if(typeof __rr==="function")__rr.apply(this,argume
 .rx-chip b{margin-left:5px;font-size:12px}
 .rx-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px;margin-bottom:16px}
 .rx-importbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 14px;margin-bottom:14px}
-.rx-importbar .rx-scope-label{display:flex;gap:10px;align-items:flex-start;font-size:13px}
-.rx-importbar input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:var(--sky)}
+.rx-importbar .rx-scope-label{display:flex;gap:10px;align-items:flex-start;font-size:12.5px}
+.rx-importbar input[type=checkbox]{width:16px;height:16px;margin-top:2px;accent-color:#2563eb}
 .rx-scope-state{font-size:12px;color:var(--mut);white-space:nowrap}
-@media(max-width:680px){.rx-importbar{align-items:flex-start}.rx-scope-state{white-space:normal}}
-.rx-toolbar .btn{width:auto;display:inline-flex;flex:0 0 auto;margin:0;padding:9px 13px;font-size:13px}
-.rx-case-actions .btn{width:auto;flex:0 0 auto;padding:7px 10px;font-size:12px}
+.rx-stat.blue{background:#eff6ff;border-color:#bfdbfe}.rx-stat.red{background:#fef2f2;border-color:#fecaca}.rx-stat.green{background:#f0fdf4;border-color:#bbf7d0}.rx-stat.amber{background:#fffbeb;border-color:#fde68a}.rx-stat.gray{background:#f8fafc;border-color:#e2e8f0}
+.rx-case{background:#fff;border:1px solid #e6ebf1;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.rx-case:hover{border-color:#bfdbfe;box-shadow:0 6px 18px rgba(37,99,235,.07)}
+.rx-cmp-grid{display:grid;grid-template-columns:1.25fr 1.25fr .95fr;gap:10px;margin-top:12px;background:#f8fafc;border:1px solid #eef2f7;border-radius:12px;padding:12px}
+.rx-cell{background:#fff;border:1px solid #eef2f7;border-radius:10px;padding:10px 11px}
+.rx-cell .rx-h{font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:#64748b;font-weight:800;margin-bottom:6px}
+.rx-cell .rx-main{font-size:13px;font-weight:700;color:#0f172a;line-height:1.45}
+.rx-metric{font-size:12px;color:#475569;margin-top:4px}.rx-metric b{color:#0f172a;font-size:13px}
+.rx-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.rx-pill.g{background:#f0fdf4;color:#047857}.rx-pill.a{background:#fffbeb;color:#b45309}.rx-pill.r{background:#fef2f2;color:#b91c1c}.rx-pill.n{background:#f1f5f9;color:#475569}
+.rx-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.rx-main{min-width:0}
+.rx-aside{position:sticky;top:12px}
+.rx-aside-card{background:linear-gradient(180deg,#ffffff,#f8fbff);border:1px solid #dbeafe;border-radius:16px;padding:14px;box-shadow:0 4px 16px rgba(37,99,235,.06)}
+.rx-aside-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:800;color:#1e3a8a;margin-bottom:8px}
+.rx-bot{font-size:28px;margin:4px 0 8px}
+.rx-bullet{display:flex;gap:8px;font-size:12.5px;color:#334155;padding:7px 0;border-top:1px solid #eef2f7;line-height:1.45}
+.rx-bullet b{color:#0f172a}
+.rx-case-top{display:grid;grid-template-columns:minmax(165px,.95fr) minmax(185px,1fr) minmax(185px,1fr) minmax(120px,.72fr) minmax(105px,.68fr);gap:10px;align-items:stretch}
+.rx-case-top>div{min-width:0}
+.rx-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;padding:5px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.35;text-align:center;white-space:normal}
+.rb{border-radius:12px;padding:10px 11px}
+.rb-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+.rb-dt{background:#eff6ff}.rb-dt .rb-h{color:#1d4ed8}.rb-xk{background:#fff7ed}.rb-xk .rb-h{color:#c2410c}.rb-diff.r{background:#fef2f2}.rb-diff.g{background:#f0fdf4}.rb-diff.a{background:#fffbeb}
+.rb-main{font-size:13px;font-weight:700;color:#0f172a;line-height:1.4}
+.rb-sub{font-size:12px;color:#475569;margin-top:4px}
+.rb-big{font-size:20px;font-weight:800;margin-top:3px}
+.rb-diff.r .rb-big{color:#b91c1c}.rb-diff.g .rb-big{color:#047857}.rb-diff.a .rb-big{color:#b45309}
+.rx-case-actions{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:8px}
+.rx-pager{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}
+.rx-page{border:1px solid var(--line);background:#fff;color:var(--mut);border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.rx-page.on{background:var(--sky-bg);border-color:var(--sky-ln);color:var(--sky)}
+@media(max-width:1180px){.rx-layout{grid-template-columns:1fr}.rx-aside{position:static}.rx-case-top{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.rx-case-top{grid-template-columns:1fr}.rx-case-actions{flex-direction:row;justify-content:space-between}}
+.rx-toolbar .btn{width:auto;display:inline-flex;flex:0 0 auto;margin:0;padding:8px 11px;font-size:12.5px}
+@media(max-width:1100px){.rx-cmp-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.rx-cmp-grid{grid-template-columns:1fr}.rx-importbar{align-items:flex-start}.rx-scope-state{white-space:normal}}
+.rx-case-actions .btn{width:100%;flex:0 0 auto;padding:7px 10px;font-size:12px}
 .rx-drawer-head .btn{width:auto;flex:0 0 auto;padding:8px 12px}
 .rx-hero .rx-title{display:none}
 .rx-tool-sep{width:1px;height:24px;background:var(--line);margin:0 4px}
@@ -22109,7 +22144,7 @@ window.renderRecon=function(){if(typeof __rr==="function")__rr.apply(this,argume
 .rx-list-title{font-size:16px;font-weight:800}
 .rx-list-meta{font-size:12px;color:var(--mut)}
 .rx-case{padding:15px;margin-bottom:12px;cursor:pointer}
-.rx-case-top{display:grid;grid-template-columns:minmax(220px,1.35fr) minmax(260px,1fr) minmax(250px,1fr) minmax(180px,.9fr) auto;gap:14px;align-items:start}
+.rx-case-top{display:grid;grid-template-columns:minmax(165px,.95fr) minmax(185px,1fr) minmax(185px,1fr) minmax(120px,.72fr) minmax(105px,.68fr);gap:10px;align-items:stretch}
 .rx-who{display:flex;gap:11px;align-items:center;min-width:0}
 .rx-avatar{width:42px;height:42px;border-radius:14px;background:var(--sky-bg);color:var(--sky);display:flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
 .rx-name{font-weight:800;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -22121,8 +22156,7 @@ window.renderRecon=function(){if(typeof __rr==="function")__rr.apply(this,argume
 .rx-delta span{font-size:12px;color:var(--mut)}
 .rx-delta b{display:block;font-size:15px;color:var(--ink)}
 .rx-delta.r b{color:var(--red)}.rx-delta.a b{color:var(--amber)}.rx-delta.g b{color:var(--green)}
-.rx-case-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.rx-case-actions .btn{padding:7px 10px;font-size:12px}
+.rx-case-actions .btn{width:100%;flex:0 0 auto;padding:7px 10px;font-size:12px}
 .rx-cmp{margin-top:12px}
 .rx-empty{padding:34px 18px;text-align:center;color:var(--mut);background:#fff;border:1px dashed var(--line);border-radius:16px}
 .rx-overlay{position:fixed;inset:0;background:rgba(15,23,42,.46);z-index:80}
@@ -22186,13 +22220,12 @@ function rxImportNote(){
  return '<div class="rcx-hint" style="margin-bottom:10px">Nếu muốn làm mới đúng tháng, hãy kiểm tra ô <b>“Thay thế đúng tháng đang chọn”</b> ngay phía trên khu danh sách. Chế độ <b>Thay thế dữ liệu cũ</b> trong bộ chọn bên dưới sẽ xóa toàn bộ dữ liệu, không theo tháng.</div>';
 }
 function rxToolbar(){
- return '<section class="rx-toolbar"><button class="btn btn-primary" onclick="A.rxPanel(\'import\')">↥ Cập nhật dữ liệu từ file</button>'
- +'<button class="btn btn-outline" onclick="A.rcRow(0,-1)">＋ Thêm doanh thu</button>'
+ return '<section class="rx-toolbar"><button class="btn btn-primary" onclick="A.rcRow(0,-1)">＋ Thêm doanh thu</button>'
+ +'<button class="btn btn-outline" onclick="A.rxPanel(\'import\')">☁ Nhập dữ liệu</button>'
  +'<button class="btn btn-outline" onclick="A.rcRefresh()">↻ Đối chiếu lại</button><span class="rx-tool-sep"></span>'
- +'<button class="btn btn-primary" onclick="A.rcExportDiff()">⬇ Xuất danh sách ca lệch</button>'
  +'<button class="btn btn-outline" onclick="A.rcExport()">⬇ Xuất báo cáo Excel</button>'
+ +'<button class="btn btn-outline" onclick="A.rcExportDiff()">⚠ Xuất danh sách ca lệch</button>'
  +'<span class="rx-tool-sep"></span>'
- +'<button class="btn btn-outline" onclick="A.rxPanel(\'import\')">Nhập liệu</button>'
  +'<button class="btn btn-outline" onclick="A.rxPanel(\'check\')">Kiểm tra dữ liệu</button>'
  +'<button class="btn btn-outline" onclick="A.rxPanel(\'config\')">Cấu hình định mức</button>'
  +'<button class="btn btn-outline" onclick="A.rxPanel(\'report\')">Phụ lục &amp; kỳ đối chiếu</button></section>';
@@ -22201,32 +22234,73 @@ function rxSearchChips(){
  var defs=[[2,"Tất cả"],[1,"Chưa duyệt"],[4,"Đã duyệt"],[3,"Cần xem lại"],[0,"Lệch"]];
  return '<section><div class="rx-searchbar"><input class="inp" type="search" placeholder="Tìm PID, khách hàng, vật tư, số chứng từ, dịch vụ…" value="'+esc(RC.q||"")+'" oninput="A.rxSearch(this.value)"></div><div class="rx-chips">'+defs.map(function(d){return '<button class="rx-chip'+(RC.only===d[0]?" on":"")+'" onclick="A.rcS(4,'+d[0]+')">'+d[1]+'<b>'+(rcListRows(0,d[0],RC.q).length+rcListRows(1,d[0],RC.q).length)+'</b></button>';}).join("")+'</div></section>';
 }
+function rxPill(text,tone){return '<span class="rx-pill '+(tone||"n")+'">'+esc(text||"—")+'</span>';}
+function rxTone(o,d){
+ if(d){if(o.ok||o.T==="KHỚP")return "g";if(o.bad&&(Math.abs(o.Q||0)>1e-9||o.T==="XUẤT SAI VẬT TƯ"))return "r";return "a";}
+ if(o.ok)return "g";if(o.bad&&/SAI VẬT|THIẾU SỐ|CHÊNH|TRÙNG|THỪA XUẤT/i.test(o.P||""))return "r";return "a";
+}
+function xStatus(x){return x.ok?"Hợp lệ":x.fin||x.P||"";}
+function xShort(x){return x.ok?"Khớp":(x.skip?"Bỏ qua":(x.vname||x.ten||x.ma||x.P||""));}
+function rxBody(o,kind,d){
+ var left,right,diff;
+ if(d){
+  left='<div class="rx-main">'+esc(o.ten||o.r.dv||"—")+'</div><div class="rx-metric">SL định mức <b>'+rcQ(o.O||0)+'</b></div>'+(o.r.dt!=null?'<div class="rx-metric">Doanh thu <b>'+rcF(rcNum(o.r.dt))+' đ</b></div>':"");
+  right='<div class="rx-main">'+esc(o.ten||o.r.dv||"—")+'</div><div class="rx-metric">SL xuất <b>'+rcQ(o.P||0)+'</b></div>';
+  diff='<div class="rx-main">'+rcSgn(o.Q||0)+'</div><div class="rx-metric">'+(Math.abs(o.Q||0)>1e-9?(o.Q<0?"Thiếu":"Thừa"):"Khớp")+'</div>'+(o.R?'<div class="rx-metric">Giá trị <b>'+rcSgnF(o.R)+'</b></div>':"");
+ }else{
+  var g=o.g;
+  left=g?('<div class="rx-main">'+esc(g.dv||(g.r&&g.r.dv)||(g.head&&g.head.r&&g.head.r.dv)||g.ten||"Dịch vụ gắn kèm")+'</div><div class="rx-metric">SL định mức <b>'+rcQ(g.need||0)+'</b></div>'):'<div class="rx-main">Chưa có doanh thu gắn với phiếu này</div><div class="rx-metric">Cần kiểm tra khách / PID trước khi duyệt</div>';
+  right='<div class="rx-main">'+esc(o.ten||o.ma||"—")+'</div><div class="rx-metric">SL xuất <b>'+rcQ(o.sl||0)+'</b></div><div class="rx-metric">Giá trị <b>'+rcF(o.val||0)+' đ</b></div><div class="rx-metric">CT '+esc(o.r.so||"—")+' · '+esc(o.r.ngay||"")+'</div>';
+  var q=g?(g.need||0)-(g.got||0):(o.sl||0);
+  diff='<div class="rx-main">'+rcSgn(q)+'</div><div class="rx-metric">'+(g?(q<0?"Thiếu":(q>0?"Thừa":"Khớp")):"Thừa chưa có DT")+'</div><div class="rx-metric">'+esc(xShort(o))+'</div>';
+ }
+ return '<div class="rx-cmp-grid"><div class="rx-cell"><div class="rx-h">'+(d?"Doanh thu / định mức":"Định mức gắn dịch vụ")+'</div>'+left+'</div><div class="rx-cell"><div class="rx-h">Xuất kho thực tế</div>'+right+'</div><div class="rx-cell"><div class="rx-h">Chênh lệch</div>'+diff+'</div></div>';
+}
 function rxCase(o,kind,i){
- var d=kind==="dt",r=o.r,n=d?rcDb().notes[o.nid]||{}:rcDb().notes[o.nid]||{},name=d?String(r.kh||r.dv||"Khách chưa rõ"):String(r.so||r.ten||"Phiếu xuất");
+ var d=kind==="dt",r=o.r,n=rcDb().notes[o.nid]||{},name=d?String(r.kh||r.dv||"Khách chưa rõ"):String(r.so||r.ten||"Phiếu xuất");
  var sub=esc(r.cs||"")+" · "+esc(o.pid||"chưa có PID")+" · "+esc(r.ngay||"");
- var status=d?(o.ok?"Hợp lệ (đã duyệt)":o.none?(o.T||o.why||"Chưa đối chiếu"):(o.fin||o.T||"")):(xStatus(o));
- var cmp=d?rcCmpD(o):rcCmpX(o);
- var rawIndex=d?o.i:o.i,cj=d?o.j:o.i;
- var delta=d?'<div class="rx-delta '+(o.bad?"r":(o.near?"a":(o.ok||o.T==="KHỚP"?"g":"")))+'"><span>Cần<b>'+rcQ(o.O||0)+'</b></span><span>Xuất<b>'+rcQ(o.P||0)+'</b></span><span>Chênh SL<b>'+rcSgn(o.Q||0)+'</b></span>'+(o.R?'<span>Giá trị lệch<b>'+rcSgnF(o.R)+'</b></span>':"")+'</div>'
- :'<div class="rx-delta '+(o.bad?"r":"g")+'"><span>SL xuất<b>'+rcQ(o.sl||0)+'</b></span><span>Giá trị<b>'+rcF(o.val||0)+'</b></span><span>Trạng thái<b style="font-size:12px">'+esc(xShort(o))+'</b></span></div>';
- return '<article class="rx-panel rx-case" data-kind="'+kind+'" data-cj="'+cj+'" data-ci="'+rawIndex+'" data-nid="'+esc(o.nid)+'" onclick="A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')"><div class="rx-case-top"><div><div class="rx-who"><div class="rx-avatar">'+esc((name||"?").slice(0,1).toUpperCase())+'</div><div><div class="rx-name">'+esc(name)+'</div><div class="rx-sub">'+sub+'</div></div></div></div>'
- +'<div><div class="rx-col-title">'+(kind==="dt"?"Doanh thu / định mức":"Phiếu xuất kho")+'</div><div class="rx-quant">'+(d?esc(o.ten||r.dv||"—")+"<br><b>"+rcF(rcNum(r.dt))+" đ</b>":"<b>"+esc(xShort(o))+"</b><br>SL "+rcQ(o.sl||0))+'</div></div>'
- +'<div><div class="rx-col-title">'+(kind==="dt"?"Xuất kho thực tế":"Đối chiếu dịch vụ")+'</div><div class="rx-quant">'+(d?("<b>"+rcQ(o.P||0)+"</b> / cần "+rcQ(o.O||0)):esc(o.ten||o.ma||"—"))+'</div></div>'
- +'<div><div class="rx-col-title">Trạng thái xử lý</div>'+rcBadge(status)+(n.st?'<div class="rx-sub">'+esc(n.st)+'</div>':"")+'</div>'
- +'<div class="rx-case-actions"><button class="btn btn-outline" onclick="event.stopPropagation();A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')">Chi tiết</button><button class="btn btn-outline" onclick="event.stopPropagation();A.rcRow('+(d?0:1)+','+rawIndex+')">Sửa</button><button class="btn btn-outline" style="color:var(--red)" onclick="event.stopPropagation();A.rcRowDel('+(d?0:1)+','+rawIndex+')">Xóa</button></div></div>'
- +'<div class="rx-cmp">'+cmp+'</div>'+delta+'</article>';
- function xStatus(x){return x.ok?"Hợp lệ (đã duyệt)":x.fin||x.P||"";}
- function xShort(x){return x.ok?"Hợp lệ":(x.skip?"Bỏ qua":(x.vname||x.ten||x.ma||x.P||""));}
+ var status=d?(o.ok?"Hợp lệ":(o.bad?"Lệch / cần xử lý":"Cần xử lý")):(o.ok?"Hợp lệ":(o.g?"Khớp theo DT":"Chưa có DT"));
+ var rawIndex=d?o.i:o.i,cj=d?o.j:o.i,tone=rxTone(o,d);
+ var identity='<div><div class="rx-who"><div class="rx-avatar">'+esc((name||"?").slice(0,1).toUpperCase())+'</div><div><div class="rx-name">'+esc(name)+'</div><div class="rx-sub">'+sub+'</div></div></div></div>';
+ var dtBlock,xkBlock,diff;
+ if(d){
+  dtBlock='<div class="rb rb-dt"><div class="rb-h">Doanh thu – định mức</div><div class="rb-main">'+esc(o.ten||r.dv||"—")+'</div><div class="rb-sub">SL dịch vụ '+rcQ(r.sl||0)+' · Cần '+rcQ(o.O||0)+'</div><div class="rb-big">'+rcF(rcNum(r.dt))+' đ</div></div>';
+  xkBlock='<div class="rb rb-xk"><div class="rb-h">Xuất kho thực tế</div><div class="rb-main">'+esc(o.ten||"Chưa có vật tư khớp")+'</div><div class="rb-sub">'+(o.P===""||o.P==null?"Chưa có phiếu xuất":esc(xShort(o)))+'</div><div class="rb-big">'+rcQ(o.P||0)+'</div></div>';
+  var q=o.Q||0;
+  diff='<div class="rb rb-diff '+tone+'"><div class="rb-h">Chênh lệch</div><div class="rb-big">'+rcSgn(q)+'</div><div class="rb-sub">'+(Math.abs(q)>1e-9?(q<0?"Thiếu":"Thừa"):"Khớp")+(o.R?' · '+rcSgnF(o.R):"")+'</div></div>';
+ }else{
+  var g=o.g;
+  dtBlock=g?'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">'+esc(g.dv||(g.r&&g.r.dv)||"—")+'</div><div class="rb-sub">Cần '+rcQ(g.need||0)+' · Đã gộp '+rcQ(g.got||0)+'</div></div>':'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">Chưa có doanh thu</div><div class="rb-sub">Kiểm tra PID / tên khách</div></div>';
+  xkBlock='<div class="rb rb-xk"><div class="rb-h">Xuất kho thực tế</div><div class="rb-main">'+esc(o.ten||o.ma||"—")+'</div><div class="rb-sub">CT '+esc(r.so||"—")+' · '+esc(r.ngay||"")+'</div><div class="rb-big">'+rcQ(o.sl||0)+' · '+rcF(o.val||0)+' đ</div></div>';
+  var q=g?(g.need||0)-(g.got||0):(o.sl||0);
+  diff='<div class="rb rb-diff '+tone+'"><div class="rb-h">Chênh lệch</div><div class="rb-big">'+rcSgn(q)+'</div><div class="rb-sub">'+(g?(q<0?"Thiếu":(q>0?"Thừa":"Khớp")):"Thừa chưa có DT")+'</div></div>';
+ }
+ var action='<div class="rx-case-actions">'+rxPill(status,tone)+(n.st?'<div class="rx-sub">'+esc(n.st)+'</div>':"")+'<button class="btn btn-outline" onclick="event.stopPropagation();A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')">Chi tiết →</button></div>';
+ return '<article class="rx-panel rx-case" data-kind="'+kind+'" data-cj="'+cj+'" data-ci="'+rawIndex+'" data-nid="'+esc(o.nid)+'" onclick="A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')"><div class="rx-case-top">'+identity+dtBlock+xkBlock+diff+action+'</div></article>';
+}
+function rxRows(){
+ return rcListRows(0,RC.only,RC.q).map(function(o){return {kind:"dt",o:o};}).concat(rcListRows(1,RC.only,RC.q).map(function(o){return {kind:"xk",o:o};}))
+ .sort(function(a,b){return (b.o.need?1:0)-(a.o.need?1:0)||(b.o.bad?1:0)-(a.o.bad?1:0)||a.o.i-b.o.i;});
+}
+function rxPager(total,size){
+ var pages=Math.max(1,Math.ceil(total/size)),p=RC.page||1,start=Math.max(1,Math.min(pages-3,p-2)),end=Math.min(pages,start+4),h='<div class="rx-pager"><button class="rx-page" '+(p<=1?"disabled":"")+' onclick="A.rxPage('+(p-1)+')">‹</button>';
+ for(var n=start;n<=end;n++)h+='<button class="rx-page'+(n===p?" on":"")+'" onclick="A.rxPage('+n+')">'+n+'</button>';
+ h+='<button class="rx-page" '+(p>=pages?"disabled":"")+' onclick="A.rxPage('+(p+1)+')">›</button></div>';return h;
 }
 function rxList(){
- var rows=rcListRows(0,RC.only,RC.q).map(function(o){return {kind:"dt",o:o};}).concat(rcListRows(1,RC.only,RC.q).map(function(o){return {kind:"xk",o:o};}));
- rows.sort(function(a,b){return (b.o.need?1:0)-(a.o.need?1:0)||(b.o.bad?1:0)-(a.o.bad?1:0)||a.o.i-b.o.i;});
- var show=rows.slice(0,RC.lim||40);
- var h='<div class="rx-list-head"><div><div class="rx-list-title">Danh sách ca đối chiếu</div><div class="rx-list-meta">'+rows.length+' ca'+(rows.length>(RC.lim||40)?" · đang hiện "+(RC.lim||40):"")+'</div></div><div class="rx-list-meta">Nhấn một ca để xem chi tiết, giải trình và lịch sử.</div></div>';
- if(!show.length)h+='<div class="rx-empty">Không có ca nào trong bộ lọc hiện tại. Hãy đổi trạng thái, tìm kiếm hoặc nhập dữ liệu ở mục Cập nhật dữ liệu từ file.</div>';
+ var rows=rxRows(),size=6;if(!RC.page)RC.page=1;var pages=Math.max(1,Math.ceil(rows.length/size));if(RC.page>pages)RC.page=pages;var start=(RC.page-1)*size,show=rows.slice(start,start+size);
+ var h='<div class="rx-list-head"><div><div class="rx-list-title">Danh sách ca đối chiếu</div><div class="rx-list-meta">Hiển thị '+(show.length?start+1:0)+'–'+(start+show.length)+' trong '+rows.length+' ca</div></div><div class="rx-list-meta">Nhấn một ca để xem chi tiết, giải trình và lịch sử.</div></div>';
+ if(!show.length)h+='<div class="rx-empty">Không có ca nào trong bộ lọc hiện tại. Hãy đổi trạng thái, tìm kiếm hoặc nhập dữ liệu ở mục Nhập dữ liệu.</div>';
  h+=show.map(function(e){return rcListCase(e.o,e.kind);}).join("");
- if(rows.length>show.length)h+='<button class="btn btn-outline" style="margin-top:10px" onclick="A.rcMore()">Xem thêm ('+(rows.length-show.length)+' ca)</button>';
+ if(rows.length>size)h+=rxPager(rows.length,size);
  return h;
+}
+function rxAssistant(Z){
+ var missDT=Z.dt.filter(function(o){return o.first&&o.T==="CHƯA XUẤT KHO";}).length;
+ var noDT=Z.xk.filter(function(x){return x.P==="XUẤT CHƯA CÓ DOANH THU";}).length;
+ var short=Z.dt.filter(function(o){return (o.Q||0)<0;}).length+Z.xk.filter(function(x){return x.g&&(x.g.got||0)<(x.g.need||0);}).length;
+ var over=Z.dt.filter(function(o){return (o.Q||0)>0;}).length+Z.xk.filter(function(x){return x.g&&(x.g.got||0)>(x.g.need||0);}).length;
+ return '<aside class="rx-aside"><div class="rx-aside-card"><div class="rx-aside-title"><span>Trợ lý phát hiện sai lệch</span><span class="rx-pill a">Đề xuất</span></div><div class="rx-bot">🤖</div><div class="rx-bullet"><span>•</span><span>Doanh thu có nhưng chưa xuất kho: <b>'+missDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Xuất kho nhưng chưa có doanh thu: <b>'+noDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng thấp hơn định mức: <b>'+short+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng vượt định mức: <b>'+over+'</b></span></div><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="A.rxTile(\'open\')">Xem gợi ý xử lý →</button></div></aside>';
 }
 function rcListCase(o,kind){return rxCase(o,kind,kind==="xk"?o.i:o.j);}
 function rxNotePanel(sel){
@@ -22247,7 +22321,7 @@ function rxDetail(){
  var meta=fields.map(function(f){var v=r[f];return (v===""||v==null)?'':{k:RC_FLB[f]||f,v:v};}).filter(Boolean);
  return '<div class="rx-overlay" onclick="A.rxCloseSel()"></div><aside class="rx-drawer" role="dialog" aria-modal="true"><div class="rx-drawer-head"><div><div class="rx-drawer-title">Chi tiết ca đối chiếu</div><div class="rx-panel-hint">'+esc(o.cs||"")+' · '+esc(o.pid||"chưa có PID")+'</div></div><button class="btn btn-outline" onclick="A.rxCloseSel()">Đóng</button></div><div class="rx-drawer-body">'
  +'<div class="rx-dgrid">'+meta.map(function(m){return '<div class="rx-ditem"><div class="k">'+esc(m.k)+'</div><div class="v">'+esc(m.v)+'</div></div>';}).join("")+'</div>'
- +'<div class="rx-section">So sánh định mức và xuất kho</div>'+(sel.kind==="dt"?rcCmpD(o):rcCmpX(o))
+ +'<div class="rx-section">So sánh định mức và xuất kho</div>'+rxBody(o,sel.kind,sel.kind==="dt")
  +'<div class="rx-section">Dữ liệu và vật tư liên quan</div>'+(o.g&&o.g.xs&&o.g.xs.length?'<div class="rx-panel" style="padding:12px">'+o.g.xs.map(function(x){return '<div class="rx-row" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><span>'+esc(x.ten||x.ma||"")+' · CT '+esc(x.r.so||"—")+'</span><b>SL '+rcQ(x.sl||0)+'</b></div>';}).join("")+'</div>':'<div class="rx-empty" style="padding:18px">Chưa có phiếu xuất gắn vào ca này.</div>')
  +rxNotePanel(sel)+'</div></aside>';
 }
@@ -22263,11 +22337,11 @@ function rxPanelBody(){
 }
 function rxRender(){
  RC_RES=rcCompute();
- if(RC.rxPanel===undefined)RC.rxPanel="";if(!RC.rxSel)RC.rxSel=null;if(RC.rxInit!==1){RC.only=2;RC.rxInit=1;}
+ if(RC.rxPanel===undefined)RC.rxPanel="";if(!RC.rxSel)RC.rxSel=null;if(RC.page===undefined)RC.page=1;if(RC.rxInit!==1){RC.only=2;RC.rxInit=1;}
  var R=rcDb(),t=rcScopeTxt();
  var h='<div class="topbar"><div class="trow wrap"><button class="back" onclick="A.go(\'dchub\')" aria-label="Quay lại">‹</button><h1 class="ttl">Đối chiếu doanh thu – xuất kho</h1></div></div><div class="wrap rx-shell">'
  +'<header class="rx-hero"><div><h2 class="rx-title">Đối chiếu doanh thu – xuất kho</h2><p class="rx-desc">Kiểm tra sự khớp giữa doanh thu dịch vụ và vật tư xuất kho; làm nổi bật ca chưa duyệt, sai lệch số lượng, vật tư chưa đúng định mức và phiếu cần xem lại.</p></div><div class="rx-hero-badge">Đang hoạt động · '+esc(t.cs)+' · '+esc(t.th)+'</div></header>'
- +rxFilters()+rxStats()+rxSearchChips()+rxToolbar()+rxImportBar()+'<div>'+rxList()+'</div></div>'+rxDetail()+rxPanelBody();
+ +rxFilters()+rxStats()+'<div class="rx-layout"><div class="rx-main">'+rxSearchChips()+rxToolbar()+rxImportBar()+rxList()+'</div>'+rxAssistant(RC_RES)+'</div></div>'+rxDetail()+rxPanelBody();
  document.getElementById("app").innerHTML=h;
 }
 function rxRowMo(r){return r.mo||(rcDate(r.ngay)||{}).m||null;}
@@ -22287,7 +22361,7 @@ if(A.rcQuick){var _rxQuick=A.rcQuick;A.rcQuick=function(inp){if(RC.rxCleanMonth)
 if(A.rcPaste){var _rxPaste=A.rcPaste;A.rcPaste=function(){if(RC.rxCleanMonth){RC.mode="update";RC.rxCleanUsed={};}return _rxPaste.apply(this,arguments);};}
 Object.assign(A,{
  rxImpClean:function(v){RC.rxCleanMonth=!!v;var R=rcDb();R.impPref=R.impPref||{};R.impPref.cleanMonth=!!v;saveSoon();renderRecon();},
- rxTile:function(k){
+ rxTile:function(k){RC.page=1;
   if(k==="total"){RC.side=0;RC.only=2;}
   else if(k==="open"){RC.side=rcSum().needD.length?0:1;RC.only=1;}
   else if(k==="approved"){RC.side=0;RC.only=4;}
@@ -22295,15 +22369,17 @@ Object.assign(A,{
   else if(k==="mismatch"){RC.side=0;RC.only=0;}
   RC.lim=40;renderRecon();
  },
- rxMonthNow:function(){var d=new Date();RC.th=String(d.getMonth()+1);renderRecon();},
- rxMonthStep:function(n){var cur=RC.th==="Tất cả"?new Date().getMonth()+1:+RC.th;cur=((cur-1+n+12)%12)+1;RC.th=String(cur);renderRecon();},
- rxSearch:function(v){RC.q=v;clearTimeout(A._rxT);A._rxT=setTimeout(function(){RC.lim=40;renderRecon();},220);},
+ rxPage:function(n){RC.page=n;renderRecon();},
+ rxMonthNow:function(){RC.page=1;var d=new Date();RC.th=String(d.getMonth()+1);renderRecon();},
+ rxMonthStep:function(n){RC.page=1;var cur=RC.th==="Tất cả"?new Date().getMonth()+1:+RC.th;cur=((cur-1+n+12)%12)+1;RC.th=String(cur);renderRecon();},
+ rxSearch:function(v){RC.page=1;RC.q=v;clearTimeout(A._rxT);A._rxT=setTimeout(function(){RC.lim=40;renderRecon();},220);},
  rxPanel:function(k){RC.rxPanel=(RC.rxPanel===k?"":k);if(k==="import")RC.tab=4;else if(k==="check")RC.tab=2;else if(k==="config")RC.tab=3;else if(k==="report")RC.tab=5;else if(k==="map")RC.tab=6;renderRecon();},
  rxClose:function(){RC.rxPanel="";RC.tab=1;renderRecon();},
  rxOpen:function(kind,cj,ci,nid){RC.rxSel={kind:kind,cj:cj,ci:ci,nid:nid};renderRecon();},
  rxCloseSel:function(){RC.rxSel=null;renderRecon();},
  rxNote:function(kind,cj,k,v){A.rcNote(kind==="dt"?0:1,cj,k,v);}
 });
+if(A.rcS){var _rxS=A.rcS;A.rcS=function(k,v){RC.page=1;return _rxS.apply(this,arguments);};}
 window.renderRecon=rxRender;
 })();
 </script>
