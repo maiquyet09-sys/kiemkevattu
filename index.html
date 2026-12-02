@@ -22185,16 +22185,17 @@ function rcRawFp(){
 }
 window.rcRawFp=rcRawFp;
 function rcAltTokens(v){return String(v||"").split(/[;|,\n]+/).map(norm).filter(Boolean);}
-var _merge=window.rcMergeRecon;
-window.rcMergeRecon=function(src){
-  var n=_merge?_merge.apply(this,arguments):0,R=rcDb();
-  if(!src||typeof src!=="object")return n;
-  /* Gộp cả tên vật tư thay thế và giải trình đã có trên máy cũ, không ghi đè số định mức người đã chỉnh tay. */
-  var by={};R.cfg.forEach(function(c,i){by[norm(c.dv)+"|"+norm(c.ma)+"|"+norm(c.ten)]=i;});
+function cfgMerge(src){
+  var R=rcDb(),n=0;if(!src||typeof src!=="object")return 0;
+  var by={};R.cfg.forEach(function(c,i){by[norm(c.dv)+"|"+norm(c.ma||"")+"|"+norm(c.ten)]=i;});
   (Array.isArray(src.cfg)?src.cfg:[]).forEach(function(c){
-    if(!c||!c.dv)return;var k=norm(c.dv)+"|"+norm(c.ma||"")+"|"+norm(c.ten),ex=R.cfg[by[k]];if(!ex)return;
+    if(!c||!c.dv)return;var k=norm(c.dv)+"|"+norm(c.ma||"")+"|"+norm(c.ten),ex=R.cfg[by[k]];
+    if(!ex){
+      R.cfg.push({dv:String(c.dv),ma:String(c.ma||""),ten:String(c.ten||""),dm:(c.dm===""||c.dm==null||isNaN(+c.dm))?1:+c.dm,alt:String(c.alt||""),gia:+c.gia||0,tol:String(c.tol||"")});
+      by[k]=R.cfg.length-1;n++;return;
+    }
     var set={};rcAltTokens(ex.alt).forEach(function(t){set[t]=1;});
-    rcAltTokens(c.alt).forEach(function(t){if(!set[t]){set[t]=1;}});
+    rcAltTokens(c.alt).forEach(function(t){if(!set[t])set[t]=1;});
     ex.alt=Object.keys(set).join("; ");
     var oldDm=+ex.dm||1,newDm=+c.dm;
     if((ex.dm===""||ex.dm==null||oldDm===1)&&!isNaN(newDm)&&newDm>0)ex.dm=newDm;
@@ -22207,7 +22208,19 @@ window.rcMergeRecon=function(src){
     ["st","g","note","by","at"].forEach(function(f){if(nt[k][f]&&!en[f])en[f]=nt[k][f];});
     if(nt[k].chg&&!en.chg)en.chg=nt[k].chg;n++;
   });
+  ["dm","cs","vt"].forEach(function(m){
+    if(!Array.isArray(src.maps&&src.maps[m]))return;
+    var cur=R.maps[m]||(R.maps[m]=[]),have={};
+    cur.forEach(function(r){var key=(Array.isArray(r)?r.join("|"):String(r)).toLowerCase();have[key]=1;});
+    src.maps[m].forEach(function(r){if(!Array.isArray(r))return;var k=r.join("|").toLowerCase();if(!have[k]){have[k]=1;cur.push(r);n++;}});
+  });
   return n;
+}
+window.rcMergeConfig=cfgMerge;
+var _merge=window.rcMergeRecon;
+window.rcMergeRecon=function(src){
+  var n=_merge?_merge.apply(this,arguments):0;
+  return n+cfgMerge(src);
 };
 var _impReport=window.rcImpReport;
 window.rcImpReport=function(){var rep=_impReport?_impReport.apply(this,arguments):{};try{rep.fp=rcRawFp();}catch(e){}return rep;};
@@ -22225,7 +22238,24 @@ window.rcImpShow=function(rep){
   }catch(e){console.error(e);}
 };
 Object.assign(A,{rcCloseXlsx:rcxReport,rcxMonthCard:rcxMonthCard,rcxQualityCard:rcxQualityCard,rcxExportCard:rcxExportCard,rcxLockCard:rcxLockCard,
-  rcCfgMerge:function(inp){A.rcRestore(inp,"merge");}});
+  rcCfgMerge:function(inp){
+    var f=inp.files&&inp.files[0];if(!f)return;
+    var fr=new FileReader();
+    fr.onerror=function(){toast("Không đọc được file cấu hình");inp.value="";};
+    fr.onload=function(){
+      try{
+        var d=JSON.parse(fr.result),s=d&&(d.recon||d);
+        if(!s||(!Array.isArray(s.cfg)&&!s.notes&&!s.maps))throw new Error("invalid");
+        var n=window.rcMergeConfig(s);
+        if(!store.saveVerified()){toast("Không lưu được cấu hình trên máy này.");inp.value="";return;}
+        audit("recon-config","merge",null,n+" mục cấu hình/giải trình");
+        RC.tab=0;renderRecon();toast("Đã gộp cấu hình đối chiếu: "+n+" mục; không tự thêm dòng doanh thu/xuất kho.");
+      }catch(e){console.error(e);toast("File không phải bản sao lưu đối chiếu hợp lệ.");}
+      inp.value="";
+    };
+    fr.readAsText(f);
+  }
+});
 /* ----- Thang ap dung cho du lieu nhap: tu dong theo ngay hoac gan tay ----- */
 (function(){
  var p=(typeof rcDb==="function"&&rcDb().impPref)||{};
