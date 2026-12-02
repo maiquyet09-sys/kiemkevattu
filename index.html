@@ -22176,7 +22176,53 @@ window.renderRecon=function(){if(typeof __rr==="function")__rr.apply(this,argume
 .rx-drawer .rcnav,.rx-drawer .rcsubnav,.rx-drawer .rcscope{display:none!important}
 .rx-tool-grid{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr));gap:8px;margin-bottom:14px}
 @media(max-width:1100px){.rx-stats{grid-template-columns:repeat(3,1fr)}.rx-case-top{grid-template-columns:1fr 1fr}.rx-filters{grid-template-columns:1fr}.rx-drawer{width:100vw}.rx-tool-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:680px){.rx-stats{grid-template-columns:repeat(2,1fr)}.rx-case-top{grid-template-columns:1fr}.rx-searchbar{grid-template-columns:1fr}.rx-dgrid,.rx-note-row{grid-template-columns:1fr}}
+@media(max-width:680px){
+ .rx-stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+ .rx-stat{padding:11px 12px}
+ .rx-stat:last-child{grid-column:1/-1}
+ .rx-stat .rx-k{font-size:11px;margin-bottom:5px}
+ .rx-stat .rx-v{font-size:23px}
+ .rx-stat .rx-s{font-size:11px;margin-top:5px}
+ .rx-searchbar{grid-template-columns:1fr}
+ .rx-searchbar .inp{min-height:44px}
+ .rx-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+ .rx-chips::-webkit-scrollbar{display:none}
+ .rx-chip{flex:0 0 auto;min-height:38px;display:inline-flex;align-items:center}
+ .rx-toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+ .rx-toolbar .rx-tool-sep{display:none}
+ .rx-toolbar .btn{width:100%;min-height:42px;padding:10px 8px;font-size:12px;line-height:1.25}
+ .rx-importbar{display:grid;grid-template-columns:1fr;gap:10px;padding:12px}
+ .rx-importbar>div{display:grid;grid-template-columns:1fr;gap:8px}
+ .rx-importbar .btn{width:100%;min-height:42px}
+ .rx-list-head{flex-direction:column;align-items:flex-start;gap:4px}
+ .rx-list-title{font-size:15px}
+ .rx-aside-card{padding:12px}
+ .rx-bot{display:none}
+ .rx-aside .btn{min-height:42px}
+ .rx-case-top{display:flex;flex-direction:column;gap:8px}
+ .rx-case{padding:12px;margin-bottom:10px}
+ .rx-who{gap:9px}
+ .rx-avatar{width:38px;height:38px;border-radius:12px;font-size:14px}
+ .rx-name{font-size:14px}
+ .rx-sub{font-size:11.5px}
+ .rb{padding:9px 10px}
+ .rb-h{font-size:10.5px;margin-bottom:5px}
+ .rb-main{font-size:12.5px}
+ .rb-sub{font-size:11.5px}
+ .rb-big{font-size:18px;margin-top:2px}
+ .rx-case-actions{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+ .rx-case-actions .rx-sub{display:none}
+ .rx-pill{max-width:100%;white-space:normal;line-height:1.35;padding:5px 8px}
+ .rx-case-actions .btn{width:auto;min-width:124px;min-height:40px;padding:9px 12px;font-size:12px}
+ .rx-pager{justify-content:space-between}
+ .rx-page{min-height:38px;padding:8px 11px}
+ .rx-dgrid,.rx-note-row{grid-template-columns:1fr}
+ .rx-drawer-head{padding:13px 14px;gap:8px}
+ .rx-drawer-title{font-size:15px}
+ .rx-drawer-body{padding:14px 14px 60px}
+ .rx-ditem{padding:9px 10px}
+}
+@media(max-width:680px){.rx-hero{flex-direction:column;gap:10px}.rx-desc{max-width:100%;font-size:12.5px;line-height:1.5}.rx-hero-badge{white-space:normal;align-self:flex-start;max-width:100%;text-align:left;line-height:1.4}.rx-filters{padding:12px;gap:10px}.rx-month-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rx-month-quick .chip{width:100%;min-height:42px;justify-content:center}}
 </style>
 <script id="rx-recon-js">
 (function(){
@@ -22259,7 +22305,7 @@ function rxBody(o,kind,d){
 function rxCase(o,kind,i){
  var d=kind==="dt",r=o.r,n=rcDb().notes[o.nid]||{},name=d?String(r.kh||r.dv||"Khách chưa rõ"):String(r.so||r.ten||"Phiếu xuất");
  var sub=esc(r.cs||"")+" · "+esc(o.pid||"chưa có PID")+" · "+esc(r.ngay||"");
- var status=d?(o.ok?"Hợp lệ":(o.bad?"Lệch / cần xử lý":"Cần xử lý")):(o.ok?"Hợp lệ":(o.g?"Khớp theo DT":"Chưa có DT"));
+ var status=d?(o.ok?"Hợp lệ":o.bad?"Lệch":"Cần xử lý"):(o.ok?"Hợp lệ":(o.g?"Khớp":"Chưa có DT"));
  var rawIndex=d?o.i:o.i,cj=d?o.j:o.i,tone=rxTone(o,d);
  var identity='<div><div class="rx-who"><div class="rx-avatar">'+esc((name||"?").slice(0,1).toUpperCase())+'</div><div><div class="rx-name">'+esc(name)+'</div><div class="rx-sub">'+sub+'</div></div></div></div>';
  var dtBlock,xkBlock,diff;
