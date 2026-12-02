@@ -22256,6 +22256,26 @@ Object.assign(A,{rcCloseXlsx:rcxReport,rcxMonthCard:rcxMonthCard,rcxQualityCard:
     fr.readAsText(f);
   }
 });
+/* Bổ sung mã vật tư thay thế từ bảng dịch vụ–vật tư của seed; không đổi công thức khớp. */
+(function(){
+ function seedTokens(c){var o={};[c.ma,c.ten,c.alt].forEach(function(s){String(s||"").split(/[;\n|]+/).forEach(function(t){var n=norm(t);if(n)o[n]=1;});});return o;}
+ function enrichSeedCfg(R){
+  if(R.cfgSeedVer===2||!Array.isArray(R.cfg))return 0;
+  var M=R.maps||{};if(!Array.isArray(M.dvvt))return 0;
+  var changed=0;
+  M.dvvt.forEach(function(p){
+   var svc=String(p[0]||"").trim(),code=String(p[1]||"").trim();if(!svc||!code)return;
+   var t=norm(svc),best=null,bs=-1;
+   R.cfg.forEach(function(c){var k=norm(c.dv||"");if(!k)return;var sc=k===t?1000000:(t.indexOf(k)>=0?k.length:-1);if(sc>=0&&sc>=bs){bs=sc;best=c;}});
+   if(!best)return;
+   var have=seedTokens(best),codeN=norm(code);
+   if(!have[codeN]){best.alt=String(best.alt||"").trim();best.alt=(best.alt?best.alt+"; ":"")+code;changed++;}
+  });
+  R.cfgSeedVer=2;return changed;
+ }
+ var _db=typeof rcDb==="function"?rcDb:null;
+ if(_db)window.rcDb=function(){var R=_db.apply(this,arguments);try{if(enrichSeedCfg(R))saveSoon();}catch(e){}return R;};
+})();
 /* ----- Thang ap dung cho du lieu nhap: tu dong theo ngay hoac gan tay ----- */
 (function(){
  var p=(typeof rcDb==="function"&&rcDb().impPref)||{};
@@ -22545,6 +22565,17 @@ function rxStatus(o,d){
 }
 function xStatus(x){return x.ok?"Hợp lệ":x.fin||x.P||"";}
 function xShort(x){return x.ok?"Khớp":(x.skip?"Bỏ qua":(x.vname||x.ten||x.ma||x.P||""));}
+function rxXkExpect(x){return (x.exp||[]).map(function(e){return e.ten;}).filter(Boolean).join(" / ");}
+function rxAcceptButtons(d,o,cj){
+  var h="";
+  if(d&&o.wrong&&o.wrong.length&&o.ri>=0)o.wrong.forEach(function(w,k){
+    h+='<button class="btn btn-outline" onclick="event.stopPropagation();A.rcAcc(0,'+cj+','+k+')" title="Thêm mã/tên này vào danh sách thay thế của dịch vụ">✓ Khớp thủ công «'+esc(w.ten||w.ma||"vật tư")+'»</button>';
+  });
+  if(!d&&o.exp&&o.exp.length)o.exp.forEach(function(e,k){
+    if(e.ri>=0)h+='<button class="btn btn-outline" onclick="event.stopPropagation();A.rcAcc(1,'+cj+','+k+')" title="Thêm mã/tên này vào danh sách thay thế của dịch vụ">✓ Khớp thủ công với «'+esc(e.ten||"dịch vụ")+'»</button>';
+  });
+  return h;
+}
 function rxBody(o,kind,d){
  var left,right,diff;
  if(d){
@@ -22552,8 +22583,8 @@ function rxBody(o,kind,d){
   right='<div class="rx-main">'+esc(o.ten||o.r.dv||"—")+'</div><div class="rx-metric">SL xuất <b>'+rcQ(o.P||0)+'</b></div>';
   diff='<div class="rx-main">'+rcSgn(o.Q||0)+'</div><div class="rx-metric">'+(Math.abs(o.Q||0)>1e-9?(o.Q<0?"Thiếu":"Thừa"):"Khớp")+'</div>'+(o.R?'<div class="rx-metric">Giá trị <b>'+rcSgnF(o.R)+'</b></div>':"");
  }else{
-  var g=o.g;
-  left=g?('<div class="rx-main">'+esc(g.dv||(g.r&&g.r.dv)||(g.head&&g.head.r&&g.head.r.dv)||g.ten||"Dịch vụ gắn kèm")+'</div><div class="rx-metric">SL định mức <b>'+rcQ(g.need||0)+'</b></div>'):'<div class="rx-main">Chưa có doanh thu gắn với phiếu này</div><div class="rx-metric">Cần kiểm tra khách / PID trước khi duyệt</div>';
+  var g=o.g,exp=rxXkExpect(o);
+  left=g?('<div class="rx-main">'+esc(g.dv||(g.r&&g.r.dv)||(g.head&&g.head.r&&g.head.r.dv)||g.ten||"Dịch vụ gắn kèm")+'</div><div class="rx-metric">SL định mức <b>'+rcQ(g.need||0)+'</b></div>'):(exp?'<div class="rx-main">Có DT cho PID, sai vật tư</div><div class="rx-metric">Cần: '+esc(exp)+'</div>':'<div class="rx-main">Chưa có doanh thu gắn với phiếu này</div><div class="rx-metric">Cần kiểm tra khách / PID trước khi duyệt</div>');
   right='<div class="rx-main">'+esc(o.ten||o.ma||"—")+'</div><div class="rx-metric">SL xuất <b>'+rcQ(o.sl||0)+'</b></div><div class="rx-metric">Giá trị <b>'+rcF(o.val||0)+' đ</b></div><div class="rx-metric">CT '+esc(o.r.so||"—")+' · '+esc(o.r.ngay||"")+'</div>';
   var q=g?(g.need||0)-(g.got||0):0;
   diff='<div class="rx-main">'+(g?rcSgn(q):"—")+'</div><div class="rx-metric">'+(g?(q<0?"Thiếu":(q>0?"Thừa":"Khớp")):rxStatus(o,false))+'</div><div class="rx-metric">'+esc(xShort(o))+'</div>';
@@ -22572,14 +22603,14 @@ function rxCase(o,kind,i){
   var q=o.Q||0;
   diff='<div class="rb rb-diff '+tone+'"><div class="rb-h">Chênh lệch</div><div class="rb-big">'+rcSgn(q)+'</div><div class="rb-sub">'+(Math.abs(q)>1e-9?(q<0?"Thiếu":"Thừa"):"Khớp")+(o.R?' · '+rcSgnF(o.R):"")+'</div></div>';
  }else{
-  var g=o.g;
-  dtBlock=g?'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">'+esc(g.dv||(g.head&&g.head.r&&g.head.r.dv)||g.ten||"—")+'</div><div class="rb-sub">Cần '+rcQ(g.need||0)+' · Đã gộp '+rcQ(g.got||0)+'</div></div>':'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">Chưa có doanh thu</div><div class="rb-sub">Kiểm tra PID / tên khách</div></div>';
+  var g=o.g,exp=rxXkExpect(o);
+  dtBlock=g?'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">'+esc(g.dv||(g.head&&g.head.r&&g.head.r.dv)||g.ten||"—")+'</div><div class="rb-sub">Cần '+rcQ(g.need||0)+' · Đã gộp '+rcQ(g.got||0)+'</div></div>':(exp?'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">Có DT cho PID, sai vật tư</div><div class="rb-sub">Cần: '+esc(exp)+'</div></div>':'<div class="rb rb-dt"><div class="rb-h">Doanh thu gắn dịch vụ</div><div class="rb-main">Chưa có doanh thu</div><div class="rb-sub">Kiểm tra PID / tên khách</div></div>');
   xkBlock='<div class="rb rb-xk"><div class="rb-h">Xuất kho thực tế</div><div class="rb-main">'+esc(o.ten||o.ma||"—")+'</div><div class="rb-sub">CT '+esc(r.so||"—")+' · '+esc(r.ngay||"")+'</div><div class="rb-big">'+rcQ(o.sl||0)+' · '+rcF(o.val||0)+' đ</div></div>';
   var q=g?(g.need||0)-(g.got||0):0;
   var sub=g?(q<0?"Thiếu":(q>0?"Thừa":"Khớp")):rxStatus(o,false);
   diff='<div class="rb rb-diff '+tone+'"><div class="rb-h">Chênh lệch</div><div class="rb-big">'+(g?rcSgn(q):"—")+'</div><div class="rb-sub">'+sub+'</div></div>';
  }
- var action='<div class="rx-case-actions">'+rxPill(status,tone)+(n.st?'<div class="rx-sub">'+esc(n.st)+'</div>':"")+'<button class="btn btn-outline" onclick="event.stopPropagation();A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')">Chi tiết →</button></div>';
+ var action='<div class="rx-case-actions">'+rxPill(status,tone)+(n.st?'<div class="rx-sub">'+esc(n.st)+'</div>':"")+rxAcceptButtons(d,o,cj)+'<button class="btn btn-outline" onclick="event.stopPropagation();A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')">Chi tiết →</button></div>';
  return '<article class="rx-panel rx-case" data-kind="'+kind+'" data-cj="'+cj+'" data-ci="'+rawIndex+'" data-nid="'+esc(o.nid)+'" onclick="A.rxOpen(\''+kind+'\','+cj+','+rawIndex+',\''+String(o.nid).replace(/\\/g,"\\\\").replace(/'/g,"\\'")+'\')"><div class="rx-case-top">'+identity+dtBlock+xkBlock+diff+action+'</div></article>';
 }
 function rxRows(){
@@ -22604,7 +22635,8 @@ function rxAssistant(Z){
  var noDT=Z.xk.filter(function(x){return rcIn(x)&&!x.skip&&x.P==="XUẤT CHƯA CÓ DOANH THU";}).length;
  var short=Z.dt.filter(function(o){return o.first&&rcIn(o)&&(o.Q||0)<0;}).length+Z.xk.filter(function(x){return rcIn(x)&&x.g&&(x.g.got||0)<(x.g.need||0);}).length;
  var over=Z.dt.filter(function(o){return o.first&&rcIn(o)&&(o.Q||0)>0;}).length+Z.xk.filter(function(x){return rcIn(x)&&x.g&&(x.g.got||0)>(x.g.need||0);}).length;
- return '<aside class="rx-aside"><div class="rx-aside-card"><div class="rx-aside-title"><span>Trợ lý phát hiện sai lệch</span><span class="rx-pill a">Đề xuất</span></div><div class="rx-bot">🤖</div><div class="rx-bullet"><span>•</span><span>Doanh thu có nhưng chưa xuất kho: <b>'+missDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Xuất kho nhưng chưa có doanh thu: <b>'+noDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng thấp hơn định mức: <b>'+short+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng vượt định mức: <b>'+over+'</b></span></div><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="A.rxTile(\'open\')">Xem gợi ý xử lý →</button></div></aside>';
+ var manual=Z.dt.filter(function(o){return o.first&&rcIn(o)&&o.wrong&&o.wrong.length;}).length+Z.xk.filter(function(x){return rcIn(x)&&!x.skip&&x.exp&&x.exp.length;}).length;
+ return '<aside class="rx-aside"><div class="rx-aside-card"><div class="rx-aside-title"><span>Trợ lý phát hiện sai lệch</span><span class="rx-pill a">Đề xuất</span></div><div class="rx-bot">🤖</div><div class="rx-bullet"><span>•</span><span>Doanh thu có nhưng chưa xuất kho: <b>'+missDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Xuất kho nhưng chưa có doanh thu: <b>'+noDT+'</b></span></div><div class="rx-bullet"><span>•</span><span>Vật tư gợi ý khớp thủ công: <b>'+manual+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng thấp hơn định mức: <b>'+short+'</b></span></div><div class="rx-bullet"><span>•</span><span>Số lượng vượt định mức: <b>'+over+'</b></span></div><button class="btn btn-primary" style="width:100%;margin-top:12px" onclick="A.rxTile(\'open\')">Xem gợi ý xử lý →</button></div></aside>';
 }
 function rcListCase(o,kind){return rxCase(o,kind,kind==="xk"?o.i:o.j);}
 function rxNotePanel(sel){
@@ -22626,6 +22658,7 @@ function rxDetail(){
  return '<div class="rx-overlay" onclick="A.rxCloseSel()"></div><aside class="rx-drawer" role="dialog" aria-modal="true"><div class="rx-drawer-head"><div><div class="rx-drawer-title">Chi tiết ca đối chiếu</div><div class="rx-panel-hint">'+esc(o.cs||"")+' · '+esc(o.pid||"chưa có PID")+'</div></div><button class="btn btn-outline" onclick="A.rxCloseSel()">Đóng</button></div><div class="rx-drawer-body">'
  +'<div class="rx-dgrid">'+meta.map(function(m){return '<div class="rx-ditem"><div class="k">'+esc(m.k)+'</div><div class="v">'+esc(m.v)+'</div></div>';}).join("")+'</div>'
  +'<div class="rx-section">So sánh định mức và xuất kho</div>'+rxBody(o,sel.kind,sel.kind==="dt")
+ +(rxAcceptButtons(sel.kind==="dt",o,sel.cj)?'<div class="rx-section">Gợi ý khớp thủ công</div><div class="rx-panel" style="padding:12px"><div class="rcx-hint">Cùng PID nhưng vật tư chưa nằm trong danh sách thay thế. Nếu thực tế đây là vật tư cùng loại / mã thay thế hợp lệ, bấm để app ghi nhận cấu hình và tính lại đối chiếu.</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">'+rxAcceptButtons(sel.kind==="dt",o,sel.cj)+'</div></div>':"")
  +'<div class="rx-section">Dữ liệu và vật tư liên quan</div>'+(o.g&&o.g.xs&&o.g.xs.length?'<div class="rx-panel" style="padding:12px">'+o.g.xs.map(function(x){return '<div class="rx-row" style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><span>'+esc(x.ten||x.ma||"")+' · CT '+esc(x.r.so||"—")+'</span><b>SL '+rcQ(x.sl||0)+'</b></div>';}).join("")+'</div>':'<div class="rx-empty" style="padding:18px">Chưa có phiếu xuất gắn vào ca này.</div>')
  +rxNotePanel(sel)+'</div></aside>';
 }
