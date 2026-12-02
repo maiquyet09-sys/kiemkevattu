@@ -22146,6 +22146,7 @@ if(!window.A)return;
 var baseRender=window.renderRecon;
 function rxCounts(){
  var Z=RC_RES,R=rcDb(),s=rcSum(),need=s.needD.length+s.needX.length;
+ if(RC.rxCleanMonth===undefined){var ip=R.impPref||{};RC.rxCleanMonth=!!ip.cleanMonth;}
  var approved=s.apprD+Z.xk.filter(function(x){return x.ok;}).length;
  var changed=Object.keys(R.notes||{}).filter(function(k){return R.notes[k]&&R.notes[k].chg;}).length;
  var mismatch=Z.dt.filter(function(o){return o.first&&o.bad&&(Math.abs(o.Q||0)>1e-9||o.T==="XUẤT SAI VẬT TƯ");}).length
@@ -22170,6 +22171,13 @@ function rxStats(){
  +rxStat("review","Cần xem lại",c.review,"Gần khớp hoặc kết quả đổi sau lần nhập","amber","")
  +rxStat("mismatch","Có sai lệch",c.mismatch,"Chênh SL, sai vật tư hoặc thiếu/ thừa phiếu","gray","")
  +'</section>';
+}
+function rxImportScope(){
+ var checked=!!RC.rxCleanMonth,specific=RC.th!=="Tất cả";
+ return '<div class="card rcx-card" style="margin-bottom:12px"><div class="rcsec">Phạm vi khi nhập file</div>'
+ +'<label style="display:flex;gap:9px;align-items:flex-start;font-size:13px"><input type="checkbox" style="margin-top:3px" onchange="A.rxImpClean(this.checked)"'+(checked?" checked":"")+'>'
+ +'<span><b>Chỉ thay thế dữ liệu của tháng đang chọn</b><div class="rcx-hint">Xóa các dòng cũ thuộc tháng đang lọc trước khi nhập file mới; các tháng khác được giữ nguyên. Chế độ nhập sẽ chuyển thành <b>Bổ sung / điều chỉnh</b>. '
+ +(specific?('Đang áp cho <b>Tháng '+esc(RC.th)+'</b>.'):'<b>Hãy chọn một tháng cụ thể ở bộ lọc phía trên; khi đang là “Tất cả tháng”, app sẽ không xóa dữ liệu.</b>')+'</div></span></label></div>';
 }
 function rxToolbar(){
  return '<section class="rx-toolbar"><label class="btn btn-primary">↥ Cập nhật dữ liệu từ file<input type="file" accept=".xlsx,.xls,.csv" style="display:none" onchange="A.rcQuick(this)"></label>'
@@ -22240,7 +22248,7 @@ function rxDetail(){
 function rxPanelBody(){
  var k=RC.rxPanel;if(!k)return "";
  var body="";
- if(k==="import"){body=(A.rcxMonthCard?A.rcxMonthCard():"")+rcViewImp();}
+ if(k==="import"){body=(A.rcxMonthCard?A.rcxMonthCard():"")+rxImportScope()+rcViewImp();}
  else if(k==="check"){body=(A.rcxQualityCard?A.rcxQualityCard():"")+rcViewChk();}
  else if(k==="config"){body=rcViewMap();}
  else if(k==="report"){body=(A.rcxLockCard?A.rcxLockCard():"")+(A.rcxExportCard?A.rcxExportCard():"")+rcViewApx();}
@@ -22256,7 +22264,23 @@ function rxRender(){
  +rxFilters()+rxStats()+rxSearchChips()+rxToolbar()+'<div>'+rxList()+'</div></div>'+rxDetail()+rxPanelBody();
  document.getElementById("app").innerHTML=h;
 }
+function rxRowMo(r){return r.mo||(rcDate(r.ngay)||{}).m||null;}
+function rxCleanSide(side){
+ if(!RC.rxCleanMonth||RC.th==="Tất cả")return;
+ var mo=+RC.th,R=rcDb(),before=R[side].length;
+ R[side]=R[side].filter(function(r){return rxRowMo(r)!==mo;});
+ audit("recon-clean-month",side+" Tháng "+mo,before,R[side].length);saveSoon();
+}
+var _rxApply=window.rcApply;
+window.rcApply=function(side,arr,nt){
+ if(RC.rxCleanMonth&&RC.th!=="Tất cả"){if(!RC.rxCleanUsed)RC.rxCleanUsed={};if(!RC.rxCleanUsed[side]){rxCleanSide(side);RC.rxCleanUsed[side]=1;}}
+ return _rxApply.apply(this,arguments);
+};
+var _rxFile=A.rcFile;A.rcFile=function(inp,kind){if(RC.rxCleanMonth){RC.mode="update";RC.rxCleanUsed={};}return _rxFile.apply(this,arguments);};
+if(A.rcQuick){var _rxQuick=A.rcQuick;A.rcQuick=function(inp){if(RC.rxCleanMonth)RC.rxCleanUsed={};return _rxQuick.apply(this,arguments);};}
+if(A.rcPaste){var _rxPaste=A.rcPaste;A.rcPaste=function(){if(RC.rxCleanMonth){RC.mode="update";RC.rxCleanUsed={};}return _rxPaste.apply(this,arguments);};}
 Object.assign(A,{
+ rxImpClean:function(v){RC.rxCleanMonth=!!v;var R=rcDb();R.impPref=R.impPref||{};R.impPref.cleanMonth=!!v;saveSoon();renderRecon();},
  rxTile:function(k){
   if(k==="total"){RC.side=0;RC.only=2;}
   else if(k==="open"){RC.side=rcSum().needD.length?0:1;RC.only=1;}
