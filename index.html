@@ -21878,10 +21878,11 @@ function rcxInject(){
   var html="";
   if(RC.tab===0)html=rcxSumCard()+rcxLockCard();
   else if(RC.tab===2)html=rcxQualityCard();
-  else if(RC.tab===4)html=rcxExportCard();
+  else if(RC.tab===4)html=rcxMonthCard()+rcxExportCard();
   if(!html)return;
   zone.innerHTML=html;
   if(RC.tab===0){var a=host.querySelector(".rcH");if(a&&a.parentNode)a.parentNode.insertBefore(zone,a.nextSibling);else host.prepend(zone);}
+  else if(RC.tab===4){var first=host.querySelector(".rcacc");if(first&&first.parentNode)first.parentNode.insertBefore(zone,first);else host.appendChild(zone);}
   else host.appendChild(zone);
 }
 /* ---------- Excel tổng hợp cuối kỳ ---------- */
@@ -22019,6 +22020,38 @@ function rcxReport(){
   }catch(e){console.error(e);toast("Không xuất được báo cáo: "+e.message);}
 }
 Object.assign(A,{rcCloseXlsx:rcxReport});
+/* ----- Thang ap dung cho du lieu nhap: tu dong theo ngay hoac gan tay ----- */
+(function(){
+ var p=(typeof rcDb==="function"&&rcDb().impPref)||{};
+ RC.impMode=p.mode||"auto";RC.impMo=+p.mo||(new Date().getMonth()+1);RC.impYr=+p.yr||new Date().getFullYear();
+ function impTag(r){
+  var d=(typeof rcDate==="function")?rcDate(r.ngay):null,m=null;
+  if(RC.impMode==="manual")m=RC.impMo;else m=d?d.m:RC.impMo;
+  if(m){r.mo=+m;r.impYr=RC.impYr;}
+  if(RC.impMode==="manual"&&!r.ngay&&m)r.ngay="01/"+("0"+m).slice(-2)+"/"+RC.impYr;
+ }
+ var _apply=window.rcApply;
+ window.rcApply=function(side,arr,nt){try{(arr||[]).forEach(impTag);}catch(e){console.error(e);}return _apply.apply(this,arguments);};
+ var _compute=window.rcCompute;
+ window.rcCompute=function(){var Z=_compute.apply(this,arguments);try{
+   Z.dt.forEach(function(o){if(o.r&&o.r.mo)o.mo=+o.r.mo;});
+   Z.rows&&Z.rows.forEach(function(o){if(o.r&&o.r.mo)o.mo=+o.r.mo;});
+   Z.xk.forEach(function(x){if(x.r&&x.r.mo)x.mo=+x.r.mo;});
+  }catch(e){}return Z;};
+})();
+A.rcImpSet=function(k,v){
+ if(k==="mode")RC.impMode=v;else if(k==="mo")RC.impMo=+v;else if(k==="yr")RC.impYr=+v;
+ var R=rcDb();R.impPref={mode:RC.impMode,mo:RC.impMo,yr:RC.impYr};saveSoon();renderRecon();
+};
+function rcxMonthCard(){
+ var opts=function(cur){var s="";for(var m=1;m<=12;m++)s+='<option value="'+m+'"'+(m===cur?" selected":"")+'>Tháng '+m+'</option>';return s;};
+ return '<div class="card rcx-card rcx-month"><div class="rcsec">Tháng áp dụng cho dữ liệu nhập</div>'
+ +'<div class="rcx-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">'
+ +'<label class="lbl">Cách gán tháng<select class="inp" onchange="A.rcImpSet(\'mode\',this.value)"><option value="auto"'+(RC.impMode==="auto"?" selected":"")+'>Tự động theo ngày chứng từ</option><option value="manual"'+(RC.impMode==="manual"?" selected":"")+'>Gán tay một tháng cho cả file</option></select></label>'
+ +'<label class="lbl">Tháng gán tay<select class="inp" onchange="A.rcImpSet(\'mo\',this.value)">'+opts(RC.impMo)+'</select></label>'
+ +'<label class="lbl">Năm<select class="inp" onchange="A.rcImpSet(\'yr\',this.value)">'+[2025,2026,2027,2028].map(function(y){return '<option value="'+y+'"'+(y===RC.impYr?" selected":"")+'>'+y+'</option>';}).join("")+'</select></label>'
+ +'</div><div class="rcx-hint">Chọn <b>Tự động</b>: app lấy tháng từ cột ngày chứng từ; dòng thiếu ngày hợp lệ sẽ rơi vào tháng gán tay. Chọn <b>Gán tay</b>: toàn bộ dòng trong lần nhập được gán vào tháng/năm đã chọn, tiện khi nhập số liệu gộp cuối tháng không có ngày từng dòng.</div></div>';
+}
 /* ----- Khoa ky sau Hoan thanh: chan sua dong/gia tri, mo lai phai co ly do ----- */
 function rcxLocked(cs,mo){if(!cs||!mo||cs==="Tất cả")return false;try{var R=rcDb(),k=kyKey(cs,mo),rec=R.kyst&&R.kyst[k];return !!(rec&&rec.st==="Hoàn thành"&&rec.lock!==false);}catch(e){return false;}}
 function rcxRowLocked(side,r){if(!r)return false;var mo=r.mo||(rcDate(r.ngay)||{}).m;return rcxLocked(r.cs,mo);}
