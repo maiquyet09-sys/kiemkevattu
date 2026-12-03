@@ -23218,5 +23218,71 @@ window.MD_UI={version:'2026120103',sync:sync};
 })();
 </script>
 
+<script id="rc-ask-alias-js">
+/* Hỏi xác nhận trước khi thêm tên/mã vật tư mới vào định mức (không tự đổi cấu hình) */
+(function(){
+"use strict";
+if(typeof window.renderRecon!=="function")return;
+var prev=window.renderRecon,asked={},busy=false;
+function toks(s){return norm(s).split(/[^0-9a-z]+/).filter(function(w){return w&&(w.length>1||/\d/.test(w));});}
+function sim(a,b){
+  var A=toks(a),B=toks(b),u={},c=0;
+  A.concat(B).forEach(function(w){u[w]=1;});
+  A.forEach(function(w,i){if(B.indexOf(w)>=0&&A.indexOf(w)===i)c++;});
+  var n=Object.keys(u).length;return n?c/n:0;
+}
+function pending(){
+  var R=rcDb(),Z=window.RC_RES,out={};
+  if(!Z||!Z.dt)return [];
+  var no=R.aliasNo||{};
+  Z.dt.forEach(function(c){
+    if(!c.first||c.ri<0||!c.wrong||!c.wrong.length)return;
+    var row=R.cfg[c.ri];if(!row)return;
+    c.wrong.forEach(function(w){
+      if(sim(w.ten||w.ma,row.ten||row.ma)<0.6)return;
+      var have=rcTok(row),add=[];
+      [w.ma,w.ten].forEach(function(t){t=String(t||"").trim();var n=norm(t);if(n&&!have[n]&&add.indexOf(t)<0)add.push(t);});
+      if(!add.length)return;
+      var k=c.ri+"|"+norm(w.ma)+"|"+norm(w.ten);
+      if(no[k]||asked[k])return;
+      var o=out[k]=out[k]||{k:k,ri:c.ri,add:add,ten:w.ten,ma:w.ma,n:0};
+      o.n++;
+    });
+  });
+  return Object.keys(out).map(function(k){return out[k];});
+}
+function ask(){
+  if(busy)return;busy=true;
+  try{
+    var list=pending();
+    for(var i=0;i<list.length;i++){
+      var p=list[i],R=rcDb(),row=R.cfg[p.ri];
+      if(!row)continue;
+      asked[p.k]=1;
+      var ok=confirm("Phát hiện vật tư xuất kho có tên/mã khác định mức ("+p.n+" ca đang báo lệch).\n\nĐịnh mức: «"+(row.ten||row.ma)+"» (dịch vụ: "+row.dv+")\nĐã xuất: «"+(p.ten||p.ma)+"»"+(p.ma?" · mã "+p.ma:"")+"\n\nĐây có phải CÙNG 1 LOẠI vật tư không?\nOK = thêm vào định mức (áp dụng cho mọi khách).\nHủy = giữ nguyên, không đổi gì và không hỏi lại.");
+      if(ok){
+        var before=row.alt||"";
+        row.alt=(before?before+"; ":"")+p.add.join("; ");
+        try{audit("recon-cfg","alt/"+p.ri,before,row.alt);}catch(_){}
+        saveSoon();
+        toast("Đã thêm vào định mức: "+p.add.join(", "));
+        busy=false;
+        setTimeout(function(){window.renderRecon();},0);
+        return;
+      }else{
+        R.aliasNo=R.aliasNo||{};R.aliasNo[p.k]=1;saveSoon();
+      }
+    }
+  }catch(e){console.error(e);}
+  busy=false;
+}
+window.renderRecon=function(){
+  var r=prev.apply(this,arguments);
+  try{setTimeout(ask,350);}catch(_){}
+  return r;
+};
+})();
+</script>
+
 </body>
 </html>
