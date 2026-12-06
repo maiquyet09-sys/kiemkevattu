@@ -24328,6 +24328,8 @@ YEP.v3tpl=function(){if(!need("export"))return;var b=window.YEP3_TPL;if(!b){toas
 .rd-rg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.rd-rg fieldset{border:1px solid var(--rd-line);border-radius:14px;padding:10px 14px 12px;margin:0;min-width:0}.rd-rg legend{font-weight:700;font-size:13px;padding:0 6px;color:var(--teal)}
 .rd-ck{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:13.5px;line-height:1.35;cursor:pointer}.rd-ck input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--teal);flex:none}
 @media(max-width:700px){.rd-rg{grid-template-columns:1fr}}
+.rd-sg{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,var(--rd-soft),var(--card))}.rd-sg .ic{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;font-size:20px;border:1px solid var(--rd-line);flex:none}.rd-sg .t{flex:1 1 240px;min-width:0}.rd-sg .t b{display:block;font-size:14.5px}.rd-sg .t span{font-size:13px;color:var(--mut)}
+@media(max-width:700px){.rd-sg .yp-b{width:100%;justify-content:center}}
 </style>
 <script id="yep-rd-js">
 (function(){"use strict";
@@ -24436,10 +24438,26 @@ function repPick(panel){
   first.insertAdjacentElement("afterend",box);
   Array.prototype.forEach.call(box.querySelectorAll("input[type=checkbox]"),function(c){c.onchange=function(){var g=c.getAttribute("data-g"),k=c.getAttribute("data-k");(g==="pdf"?U.pdf:U.xl)[k]=c.checked;rpMsg("");};});
   $("#rdAll",box).onclick=function(){U.pdf={};U.xl={};Array.prototype.forEach.call(box.querySelectorAll("input[type=checkbox]"),function(c){c.checked=true;});rpMsg("");};}
+/* Gợi ý thông minh (Tổng quan): chỉ ĐỌC dữ liệu, chọn 1 việc ưu tiên nhất và nút chuyển tới đúng mục. Không ghi gì. */
+function suggest(panel){
+  if($(".rd-sg",panel))return;var C=window.YEP&&YEP.calc;if(!C||!C.recs)return;
+  var y=db.yep,p=(y&&y.plan)||{},R=C.recs(),E=R.E||[],Q=E.filter(function(e){return e.c;}),U5=Q.filter(function(e){return e.sc.total==null;}),sup=(y&&y.sup)||[],g,
+  fin=p.final&&p.final.rid;
+  if(!(p.guests>0)||!(p.target>0))g={t:"Hoàn thiện kế hoạch",d:"Chưa nhập "+(!(p.guests>0)?"số khách":"")+(!(p.guests>0)&&!(p.target>0)?" và ":"")+(!(p.target>0)?"ngân sách mục tiêu":"")+" — cần để kiểm tra sức chứa, số bàn và vượt ngân sách.",b:"Đi đến kế hoạch",to:"plan"};
+  else if(!sup.length||!E.length)g={t:"Thêm địa điểm khảo sát",d:"Chưa có nhà cung cấp hoặc phòng/sảnh nào để so sánh.",b:"Đi đến nhà cung cấp",to:"sup"};
+  else if(Q.length<2)g={t:"Bổ sung báo giá",d:"Mới có "+Q.length+" phòng/sảnh có báo giá. Cần bổ sung báo giá từ ít nhất 2 phòng/sảnh để có phương án so sánh tốt hơn.",b:"Đi đến nhà cung cấp",to:"sup"};
+  else if(U5.length)g={t:"Chấm điểm đánh giá",d:U5.length+" phòng/sảnh đã có báo giá nhưng chưa chấm đủ 5 tiêu chí nên chưa được xếp hạng chất lượng.",b:"Đi đến nhà cung cấp",to:"sup"};
+  else if(R.best&&fin!==R.best.r.id)g={t:"Đã có phương án đề xuất",d:"",nm:(R.best.sp?R.best.sp.name+" · ":"")+R.best.r.name,b:"Xem & chốt phương án",to:"cmp"};
+  else if(fin)g={t:"Phương án đã chốt",d:"Có thể xuất báo cáo hoặc rà lại chi phí nếu báo giá thay đổi.",b:"Đi đến báo cáo",to:"rep"};
+  else g={t:"Rà lại điều kiện",d:"Chưa có phương án đủ điều kiện (sức chứa, số bàn, ngân sách). Xem chi tiết rủi ro ở màn so sánh.",b:"Xem so sánh",to:"cmp"};
+  var box=el("div","card rd-sg"),t=el("div","t"),b=el("button","yp-b p");
+  box.setAttribute("role","note");box.appendChild(el("div","ic","💡"));
+  var h=el("b");h.textContent="Gợi ý thông minh · "+g.t;t.appendChild(h);var d=el("span");d.textContent=g.nm?"Phương án tốt nhất hiện tại: "+g.nm+".":g.d;t.appendChild(d);box.appendChild(t);
+  b.type="button";b.textContent=g.b+" ›";b.onclick=function(){YEP.go(g.to);};box.appendChild(b);panel.appendChild(box);}
 function decorate(){
   var panel=document.getElementById("ypPanel"),root=$(".yp");if(!panel||!root)return;
   var g=$(".yp-tab.on"),s=$(".yp-sub.on");root.setAttribute("data-g",g?g.id.replace("ypt_",""):"");root.setAttribute("data-t",s?s.id.replace("yps_",""):"");
-  if(s&&s.id==="yps_dash")progress(panel);
+  if(s&&s.id==="yps_dash"){progress(panel);suggest(panel);}
   if(s&&s.id==="yps_v3")wizard(panel);
   if(g&&g.id==="ypt_g4"&&(!s||s.id==="yps_cmp"))compare(panel);
   if(g&&g.id==="ypt_g5")repPick(panel);}
